@@ -62,13 +62,13 @@ export function ReviewsTab({ onExpired }: { onExpired: () => void }) {
           <tbody>
             {reviews.map((r) => (
               <tr key={r.id}>
-                <td>{r.approved ? '✅ Đã duyệt' : '⏳ Chờ duyệt'}</td>
-                <td>{fmtTime(r.created_at)}</td>
-                <td>{r.product_slug ? <a href={`/san-pham/${r.product_slug}`} target='_blank' rel='noreferrer'>{r.product_slug}</a> : '---'}</td>
-                <td>{r.name}</td>
-                <td>{r.rating}★</td>
-                <td>{r.content}</td>
-                <td className='nowrap'>
+                <td data-label='Trạng thái'>{r.approved ? '✅ Đã duyệt' : '⏳ Chờ duyệt'}</td>
+                <td data-label='Thời gian'>{fmtTime(r.created_at)}</td>
+                <td data-label='Sản phẩm'>{r.product_slug ? <a href={`/san-pham/${r.product_slug}`} target='_blank' rel='noreferrer'>{r.product_slug}</a> : '---'}</td>
+                <td data-label='Khách'>{r.name}</td>
+                <td data-label='Sao'>{r.rating}★</td>
+                <td data-label='Nội dung'>{r.content}</td>
+                <td data-label='Thao tác' className='nowrap'>
                   <button type='button' className='btn btn-outline btn-sm' onClick={() => act(r.id, 'PATCH', !r.approved)}>
                     {r.approved ? 'Ẩn' : 'Duyệt'}
                   </button>{' '}

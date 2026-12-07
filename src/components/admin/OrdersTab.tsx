@@ -85,19 +85,19 @@ export function OrdersTab({ onExpired }: { onExpired: () => void }) {
             <tbody>
               {list.map((o) => (
                 <tr key={o.code}>
-                  <td>{o.code}</td>
-                  <td>{fmtTime(o.created_at)}</td>
-                  <td>{show(o.customer.name)}<br /><a href={`tel:${o.customer.phone}`}>{show(o.customer.phone)}</a></td>
-                  <td>
+                  <td data-label='Mã'>{o.code}</td>
+                  <td data-label='Thời gian'>{fmtTime(o.created_at)}</td>
+                  <td data-label='Người đặt'>{show(o.customer.name)}<br /><a href={`tel:${o.customer.phone}`}>{show(o.customer.phone)}</a></td>
+                  <td data-label='Giao'>
                     {show(o.customer.recipientName)} – {show(o.customer.recipientPhone)}<br />
                     {show(o.customer.address)}, {show(o.customer.district)}<br />
                     {show(o.customer.deliveryDate)} {o.customer.deliveryTime}
                     {o.customer.cardMessage && <><br /><i>Thiệp: {o.customer.cardMessage}</i></>}
                     {o.customer.note && <><br /><i>Ghi chú: {o.customer.note}</i></>}
                   </td>
-                  <td>{o.items.map((i) => `${i.qty} × ${i.name}`).join(', ')}</td>
-                  <td>{formatPrice(o.total)}</td>
-                  <td>
+                  <td data-label='Sản phẩm'>{o.items.map((i) => `${i.qty} × ${i.name}`).join(', ')}</td>
+                  <td data-label='Tổng'>{formatPrice(o.total)}</td>
+                  <td data-label='Trạng thái'>
                     <select aria-label={`Trạng thái đơn ${o.code}`} value={o.status || 'new'} onChange={(e) => setStatus(o.code, e.target.value)} className={`status status-${o.status || 'new'}`}>
                       {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                     </select>

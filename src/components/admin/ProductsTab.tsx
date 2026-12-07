@@ -144,19 +144,19 @@ export function ProductsTab({ onExpired }: { onExpired: () => void }) {
               {list.map((p) => (
                 <tr key={p.slug} className={p.active === false ? 'inactive' : undefined}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <td><img src={productImage(p, 160)} alt='' width={56} height={56} loading='lazy' /></td>
-                  <td>
+                  <td data-label='Ảnh'><img src={productImage(p, 160)} alt='' width={56} height={56} loading='lazy' /></td>
+                  <td data-label='Tên'>
                     <a href={`/san-pham/${p.slug}`} target='_blank' rel='noreferrer'>{p.name}</a>
                     {p.featured && <span className='tag'>Nổi bật</span>}
                     {!p.imageId && <span className='tag tag-muted'>Ảnh minh hoạ</span>}
                   </td>
-                  <td>{catName(p.category)}</td>
-                  <td className='nowrap'>
+                  <td data-label='Danh mục'>{catName(p.category)}</td>
+                  <td data-label='Giá' className='nowrap'>
                     {formatPrice(p.price)}
                     {p.oldPrice && <><br /><del className='muted'>{formatPrice(p.oldPrice)}</del></>}
                   </td>
-                  <td>{p.active === false ? 'Đang ẩn' : 'Đang bán'}</td>
-                  <td className='nowrap'>
+                  <td data-label='Hiển thị'>{p.active === false ? 'Đang ẩn' : 'Đang bán'}</td>
+                  <td data-label='Thao tác' className='nowrap'>
                     <button type='button' className='btn btn-outline btn-sm' onClick={() => { setNotice(''); setEditing({ original: p.slug, form: toForm(p) }) }}>Sửa</button>{' '}
                     <button type='button' className='btn btn-outline btn-sm' onClick={() => toggleActive(p)}>{p.active === false ? 'Hiện' : 'Ẩn'}</button>{' '}
                     <button type='button' className='link-btn' onClick={() => remove(p)}>Xoá</button>
