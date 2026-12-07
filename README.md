@@ -41,11 +41,11 @@ npm run build && npm start   # chạy bản production
 | GET | `/anh/<id>-<slug>.webp?w=600` | Ảnh sản phẩm đã tải lên |
 | POST | `/api/contact` | Gửi liên hệ |
 
-API admin nhận cookie phiên hoặc header `Authorization: Bearer <ADMIN_TOKEN>`.
+API admin nhận cookie phiên (đăng nhập bằng `PASSWORD`) hoặc header `Authorization: Bearer <ADMIN_TOKEN>` cho script.
 
 ## Trang quản trị `/quan-tri`
 
-- Đăng nhập bằng mật khẩu = biến `ADMIN_TOKEN` (Render → service `ban-hoa` → Environment). Đổi giá trị này là mọi phiên cũ bị đăng xuất.
+- Đăng nhập bằng mật khẩu = biến `PASSWORD` (Render → service `ban-hoa` → Environment); chưa đặt `PASSWORD` thì dùng `ADMIN_TOKEN`. Đổi `PASSWORD` hoặc `ADMIN_TOKEN` là mọi phiên cũ bị đăng xuất.
 - **Sản phẩm**: thêm / sửa / ẩn / xoá, tải ảnh, giá bán + giá gốc, nổi bật, thứ tự. Đường dẫn tự tạo từ tên tiếng Việt.
 - **Đơn hàng**: lọc và đổi trạng thái (Mới → Đã xác nhận → Đang giao → Hoàn thành / Đã huỷ).
 - **Đánh giá**: duyệt / ẩn / xoá. Chỉ đánh giá đã duyệt mới hiện trên web và JSON-LD.

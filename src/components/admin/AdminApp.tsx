@@ -83,7 +83,7 @@ export function AdminApp() {
           {error && <small id='login-err' className='err' role='alert'>{error}</small>}
         </label>
         <button className='btn btn-primary btn-block' disabled={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
-        <p className='muted'>Mật khẩu là biến môi trường <code>ADMIN_TOKEN</code> trên Render.</p>
+        <p className='muted'>Mật khẩu là biến môi trường <code>PASSWORD</code> trên Render.</p>
       </form>
     )
   }

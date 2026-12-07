@@ -19,6 +19,9 @@ services:
           property: connectionString
       - key: ADMIN_TOKEN
         generateValue: true
+      # Mật khẩu đăng nhập /quan-tri, tự đặt trong Dashboard -> Environment
+      - key: PASSWORD
+        sync: false
       - key: NEXT_PUBLIC_SITE_URL
         sync: false
       - key: GOOGLE_SITE_VERIFICATION

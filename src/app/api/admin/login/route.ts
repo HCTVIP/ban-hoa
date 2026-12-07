@@ -1,4 +1,4 @@
-import { checkPassword, cookieHeader, SESSION_MAX_AGE, sessionValue } from '@/lib/auth'
+import { adminPassword, checkPassword, cookieHeader, SESSION_MAX_AGE, sessionValue } from '@/lib/auth'
 import { clean, clientIp, rateLimited } from '@/lib/validate'
 
 export const dynamic = 'force-dynamic'
@@ -7,7 +7,7 @@ export async function POST(req: Request) {
   if (rateLimited(`login:${clientIp(req)}`, 5, 5 * 60_000)) {
     return Response.json({ error: 'Sai mật khẩu quá nhiều lần, vui lòng thử lại sau 5 phút.' }, { status: 429 })
   }
-  if (!process.env.ADMIN_TOKEN) return Response.json({ error: 'Chưa cấu hình ADMIN_TOKEN trên máy chủ' }, { status: 503 })
+  if (!adminPassword()) return Response.json({ error: 'Chưa cấu hình biến PASSWORD trên máy chủ' }, { status: 503 })
   let body: Record<string, unknown> = {}
   try {
     body = await req.json()
