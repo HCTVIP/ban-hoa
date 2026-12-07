@@ -1,0 +1,39 @@
+import { site } from '@/config/site'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ContactForm } from '@/components/ContactForm'
+import { pageMeta } from '@/lib/seo'
+
+export const metadata = pageMeta({
+  title: `Liên hệ đặt hoa – Hotline ${site.phone}`,
+  description: `Liên hệ ${site.name}: ${site.address.street}, ${site.address.district}, ${site.address.city}. Hotline ${site.phone}, mở cửa ${site.openingHours.opens}–${site.openingHours.closes} hằng ngày.`,
+  path: '/lien-he'
+})
+
+export default function ContactPage() {
+  const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.district}, ${site.address.city}`)
+  return (
+    <div className='container'>
+      <Breadcrumbs items={[{ name: 'Liên hệ', path: '/lien-he' }]} />
+      <div className='section cart-layout'>
+        <div className='prose'>
+          <h1>Liên hệ {site.name}</h1>
+          <address style={{ fontStyle: 'normal' }}>
+            <p><strong>Địa chỉ:</strong> {site.address.street}, {site.address.district}, {site.address.city}</p>
+            <p><strong>Hotline / Zalo:</strong> <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+            <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p><strong>Giờ mở cửa:</strong> {site.openingHours.days}, {site.openingHours.opens} – {site.openingHours.closes}</p>
+          </address>
+          <p>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target='_blank' rel='noopener noreferrer'>
+              Xem đường đi trên Google Maps
+            </a>
+          </p>
+        </div>
+        <div>
+          <h2>Gửi yêu cầu tư vấn</h2>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,72 @@
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { categories, getCategory } from '@/data/categories'
+import { productsByCategory } from '@/data/products'
+import { posts } from '@/data/posts'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ProductCard } from '@/components/ProductCard'
+import { JsonLd } from '@/components/JsonLd'
+import { faqJsonLd, itemListJsonLd, pageMeta } from '@/lib/seo'
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return categories.map((c) => ({ category: c.slug }))
+}
+
+type Props = { params: Promise<{ category: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const c = getCategory((await params).category)
+  if (!c) return {}
+  return pageMeta({ title: c.seoTitle, description: c.metaDescription, path: `/${c.slug}` })
+}
+
+export default async function CategoryPage({ params }: Props) {
+  const c = getCategory((await params).category)
+  if (!c) notFound()
+  const items = productsByCategory(c.slug)
+  const related = posts.filter((p) => p.related.includes(c.slug))
+
+  return (
+    <div className='container'>
+      <Breadcrumbs items={[{ name: c.name, path: `/${c.slug}` }]} />
+      <header className='section prose' style={{ paddingBottom: 16 }}>
+        <h1>{c.name}</h1>
+        <p>{c.intro}</p>
+      </header>
+
+      <div className='grid'>
+        {items.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 2} />)}
+      </div>
+
+      <section className='section prose'>
+        {c.guide.map((g) => (
+          <div key={g.heading}>
+            <h2>{g.heading}</h2>
+            <p>{g.body}</p>
+          </div>
+        ))}
+        {related.length > 0 && (
+          <>
+            <h2>Bài viết hữu ích</h2>
+            <ul>
+              {related.map((p) => <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>)}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <section className='prose faq' aria-labelledby='faq'>
+        <h2 id='faq'>Hỏi đáp về {c.name.toLowerCase()}</h2>
+        {c.faqs.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+      <JsonLd data={[itemListJsonLd(items), faqJsonLd(c.faqs)]} />
+    </div>
+  )
+}
