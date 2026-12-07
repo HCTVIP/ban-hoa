@@ -23,7 +23,7 @@ export const categories: Category[] = [
   {
     slug: 'hoa-sinh-nhat',
     name: 'Hoa sinh nhật',
-    seoTitle: 'Hoa sinh nhật đẹp, giao nhanh 2h tại TP.HCM',
+    seoTitle: 'Hoa sinh nhật đẹp, giao nhanh 2h TP.HCM',
     metaDescription:
       'Đặt hoa sinh nhật đẹp tại TP.HCM: bó hoa hướng dương, hoa hồng pastel, giỏ hoa đồng tiền. Tặng thiệp viết tay, giao nhanh 2 giờ nội thành.',
     intro:
@@ -48,7 +48,7 @@ export const categories: Category[] = [
   {
     slug: 'hoa-khai-truong',
     name: 'Hoa khai trương',
-    seoTitle: 'Kệ hoa khai trương đẹp, giá tốt – giao tận nơi TP.HCM',
+    seoTitle: 'Kệ hoa khai trương đẹp, giao tận nơi TP.HCM',
     metaDescription:
       'Kệ hoa khai trương 1 tầng, 2 tầng sang trọng, ghi băng rôn miễn phí. Giao và lắp đặt tận nơi tại TP.HCM, đúng giờ khai trương.',
     intro:
@@ -73,7 +73,7 @@ export const categories: Category[] = [
   {
     slug: 'hoa-tinh-yeu',
     name: 'Hoa tình yêu',
-    seoTitle: 'Hoa tình yêu, hoa hồng đỏ tặng người yêu – giao nhanh TP.HCM',
+    seoTitle: 'Hoa tình yêu, hoa hồng tặng người yêu TP.HCM',
     metaDescription:
       'Bó hoa hồng đỏ, tulip, hộp hoa trái tim tặng người yêu dịp kỷ niệm, Valentine, 8/3, 20/10. Giao hoa bí mật, đúng giờ tại TP.HCM.',
     intro:
@@ -92,7 +92,7 @@ export const categories: Category[] = [
   {
     slug: 'hoa-cuoi',
     name: 'Hoa cưới',
-    seoTitle: 'Hoa cưới cầm tay cô dâu đẹp, đặt trước tại TP.HCM',
+    seoTitle: 'Hoa cưới cầm tay cô dâu đẹp tại TP.HCM',
     metaDescription:
       'Hoa cưới cầm tay cô dâu: hồng trắng, baby trắng, cát tường pastel. Thiết kế theo váy cưới và concept tiệc, giao đúng giờ rước dâu.',
     intro:
@@ -111,7 +111,7 @@ export const categories: Category[] = [
   {
     slug: 'hoa-chia-buon',
     name: 'Hoa chia buồn',
-    seoTitle: 'Kệ hoa chia buồn, vòng hoa tang lễ – giao nhanh TP.HCM',
+    seoTitle: 'Kệ hoa chia buồn, vòng hoa tang lễ TP.HCM',
     metaDescription:
       'Kệ hoa chia buồn, vòng hoa viếng tang lễ trang nghiêm, tông trắng – tím. Ghi băng rôn miễn phí, giao nhanh đến nhà tang lễ tại TP.HCM.',
     intro:
@@ -130,7 +130,7 @@ export const categories: Category[] = [
   {
     slug: 'lan-ho-diep',
     name: 'Lan hồ điệp',
-    seoTitle: 'Chậu lan hồ điệp đẹp, sang trọng – giao tận nơi TP.HCM',
+    seoTitle: 'Chậu lan hồ điệp đẹp, giao tận nơi TP.HCM',
     metaDescription:
       'Chậu lan hồ điệp trắng, vàng, tím 3–10 cành làm quà tặng, chúc mừng, trang trí Tết. Hoa bền 1–2 tháng, giao tận nơi tại TP.HCM.',
     intro:

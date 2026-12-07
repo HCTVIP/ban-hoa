@@ -7,7 +7,7 @@ import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: `Khu vực giao hoa tận nơi tại ${site.city}`,
-  description: `Danh sách khu vực ${site.name} giao hoa tận nơi tại ${site.city}: ${areas.map((a) => a.name).join(', ')}. Giao nhanh, miễn phí từ 500K.`,
+  description: `${site.name} giao hoa tận nơi ${areas.length} khu vực ${site.city}: Quận 1, Quận 3, Quận 7, Bình Thạnh, Thủ Đức… Xem thời gian giao từng khu, miễn phí từ 500K.`,
   path: '/khu-vuc-giao-hoa'
 })
 

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { formatPrice, site } from '@/config/site'
 import { areaPath, areas, type Area } from '@/data/areas'
-import { categories } from '@/data/categories'
+import { categories, getCategory } from '@/data/categories'
 import type { Product } from '@/data/products'
 import { Breadcrumbs } from './Breadcrumbs'
 import { Icon, type IconName } from './Icon'
@@ -65,6 +65,7 @@ export function areaFaqs(a: Area) {
     { q: `Shop có giao hoa tận nơi tại ${a.name} không?`, a: `Có. ${site.name} giao hoa tận nơi tại ${a.name}, thời gian giao dự kiến ${a.eta} kể từ khi xác nhận đơn.` },
     { q: `Phí giao hoa đến ${a.name} là bao nhiêu?`, a: `Miễn phí với đơn từ ${formatPrice(site.shipping.freeFrom)}; đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)}.` },
     { q: `Có giao hoa khai trương, hoa chia buồn gấp tại ${a.name} không?`, a: 'Có. Shop ưu tiên đơn gấp, gọi xác nhận ngay và giao trong khung giờ sớm nhất có thể.' },
+    { q: `Cần lưu ý gì khi gửi hoa đến ${a.name}?`, a: a.tip },
     { q: 'Đặt hoa bằng cách nào?', a: `Chọn mẫu trên website và đặt hàng, hoặc gọi/nhắn Zalo ${site.phone}. Shop gọi xác nhận trước khi cắm hoa.` }
   ]
 }
@@ -72,21 +73,21 @@ export function areaFaqs(a: Area) {
 export function AreaPage({ area, reviews, products }: { area: Area; reviews: ReviewRecord[]; products: Product[] }) {
   const path = areaPath(area)
   const faqs = areaFaqs(area)
+  const popularCats = area.popular.slice(0, 3).map((slug) => getCategory(slug)!).filter(Boolean)
+  const otherCats = categories.filter((c) => !popularCats.includes(c))
+  const nearby = area.nearby.map((slug) => areas.find((a) => a.slug === slug)).filter((a): a is Area => !!a)
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Khu vực giao hoa', path: '/khu-vuc-giao-hoa' }, { name: `Shop hoa tươi ${area.name}`, path }]} />
       <header className='page-head'>
         <p className='eyebrow'>Giao hoa tận nơi · {area.eta}</p>
-        <h1>Shop hoa tươi {area.name} – Giao hoa nhanh {area.eta}</h1>
-        <p className='lead'>
-          {site.name} nhận cắm và giao hoa tươi tận nơi tại {area.name} ({area.highlight}). Hoa sinh nhật, hoa khai trương, hoa tình yêu,
-          hoa chia buồn, lan hồ điệp – đặt online hoặc gọi {site.phone}.
-        </p>
+        <h1>Shop hoa tươi {area.name}</h1>
+        <p className='lead'>{area.intro}</p>
       </header>
       <ContactBox areaName={area.name} />
       <UspGrid title={`Vì sao nên đặt hoa tại ${site.name}?`} />
 
-      {categories.map((c) => {
+      {popularCats.map((c) => {
         const items = products.filter((p) => p.category === c.slug).slice(0, 4)
         if (!items.length) return null
         return (
@@ -98,25 +99,28 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
         )
       })}
 
+      <p className='see-more'>
+        Danh mục khác:{' '}
+        {otherCats.map((c, i) => (
+          <span key={c.slug}>{i > 0 && ' · '}<Link href={`/${c.slug}`}>{c.name}</Link></span>
+        ))}
+      </p>
+
       <article className='section prose'>
-        <h2>Shop hoa tươi {area.name} – hoa đẹp, giao nhanh</h2>
+        <h2>Nơi khách hay gửi hoa tại {area.name}</h2>
+        <p>Shop thường giao hoa đến {area.highlight}. Một số địa điểm quen thuộc:</p>
+        <ul>
+          {area.places.map((p) => <li key={p}>{p}</li>)}
+        </ul>
+        <h2>Lưu ý khi giao hoa {area.name}</h2>
+        <p>{area.tip}</p>
         <p>
-          Bạn cần một bó hoa tặng sinh nhật, kệ hoa chúc mừng khai trương hay vòng hoa chia buồn tại {area.name}? {site.name} nhận đặt hoa
-          online và giao tận nơi trong khu vực {area.highlight}. Hoa được cắm trong ngày, chụp ảnh gửi bạn duyệt trước khi giao.
-        </p>
-        <h2>Giao hoa {area.name} – đúng hẹn, tận tay người nhận</h2>
-        <p>
-          Thời gian giao dự kiến đến {area.name} là {area.eta} kể từ khi xác nhận đơn. Bạn có thể chọn khung giờ giao cụ thể khi đặt hàng;
-          với kệ hoa khai trương, shop giao trước giờ khai trương để kịp dựng kệ và chỉnh băng rôn.
-        </p>
-        <h2>Mẫu hoa đa dạng cho mọi dịp</h2>
-        <p>
-          Shop có đủ mẫu {categories.map((c) => c.name.toLowerCase()).join(', ')}. Ngoài mẫu có sẵn, bạn có thể gửi ảnh mẫu tham khảo hoặc
-          ngân sách mong muốn, florist sẽ tư vấn và cắm theo yêu cầu.
+          Thời gian giao dự kiến đến {area.name} là {area.eta} kể từ khi xác nhận đơn. Hoa được cắm trong ngày, chụp ảnh gửi bạn duyệt
+          trước khi giao.
         </p>
         <h2>Cách đặt hoa giao {area.name}</h2>
         <ol>
-          <li>Chọn mẫu hoa trên website và bấm <strong>Đặt hoa ngay</strong>.</li>
+          <li>Chọn mẫu hoa trên website và bấm <strong>Đặt hoa ngay</strong>, hoặc gọi/nhắn Zalo {site.phone}.</li>
           <li>Điền thông tin người nhận tại {area.name}, ngày giờ giao và lời nhắn trên thiệp.</li>
           <li>Shop gọi xác nhận, gửi ảnh hoa thực tế và giao tận nơi.</li>
         </ol>
@@ -138,12 +142,13 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
       <Reviews reviews={reviews} title={`Khách hàng nói gì về ${site.name}`} />
 
       <nav className='section' aria-labelledby='other-areas'>
-        <h2 id='other-areas'>Khu vực giao hoa khác</h2>
+        <h2 id='other-areas'>Khu vực gần {area.name}</h2>
         <ul className='chip-list'>
-          {areas.filter((a) => a.slug !== area.slug).map((a) => (
+          {nearby.map((a) => (
             <li key={a.slug}><Link href={areaPath(a)}>Shop hoa tươi {a.name}</Link></li>
           ))}
         </ul>
+        <p className='see-more'><Link href='/khu-vuc-giao-hoa' className='link-arrow'>Tất cả khu vực giao hoa <Icon name='arrow' size={16} /></Link></p>
       </nav>
 
       <JsonLd

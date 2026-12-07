@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta({
-  title: 'Cẩm nang hoa tươi – Ý nghĩa, cách chọn và chăm sóc hoa',
+  title: 'Cẩm nang hoa tươi: ý nghĩa, cách chọn, chăm sóc',
   description: `Cẩm nang từ ${site.name}: ý nghĩa các loài hoa, cách chọn hoa theo dịp, mẹo giữ hoa tươi lâu và chăm sóc lan hồ điệp.`,
   path: '/blog'
 })

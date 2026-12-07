@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta({
-  title: `Giới thiệu ${site.name}`,
+  title: `Về ${site.name} – tiệm hoa tươi ${site.city}`,
   description: `${site.name} – tiệm hoa tươi tại ${site.address.district}, ${site.address.city}. Cắm hoa thủ công, hoa nhập mới mỗi ngày, giao tận nơi.`,
   path: '/gioi-thieu'
 })

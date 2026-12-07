@@ -15,7 +15,7 @@ import { floristJsonLd, websiteJsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} – ${site.tagline}`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} – ${site.tagline}`, template: `%s | Ban Mai` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name }],

@@ -12,7 +12,7 @@ import { ContactBox, UspGrid } from '@/components/AreaPage'
 import { areaPath, areas } from '@/data/areas'
 
 export const metadata = pageMeta({
-  title: `Shop hoa tươi ${site.city} – Đặt hoa online, giao nhanh 2h | ${site.name}`,
+  title: `Shop hoa tươi ${site.city} – Đặt hoa online, giao nhanh 2h | Ban Mai`,
   description: site.description,
   path: '/',
   absoluteTitle: true

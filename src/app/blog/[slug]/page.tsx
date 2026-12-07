@@ -4,10 +4,13 @@ import { absoluteUrl, site } from '@/config/site'
 import { getCategory } from '@/data/categories'
 import { getPost, posts } from '@/data/posts'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ProductCard } from '@/components/ProductCard'
+import { getProducts } from '@/lib/catalog'
 import { JsonLd } from '@/components/JsonLd'
 import { floristId, pageMeta } from '@/lib/seo'
 
 export const dynamicParams = false
+export const revalidate = 600
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }))
@@ -29,6 +32,9 @@ export default async function PostPage({ params }: Props) {
   const p = getPost((await params).slug)
   if (!p) notFound()
   const url = absoluteUrl(`/blog/${p.slug}`)
+  const all = await getProducts()
+  const picks = p.related.flatMap((slug) => all.filter((x) => x.category === slug).slice(0, 2)).slice(0, 4)
+  const more = posts.filter((x) => x.slug !== p.slug && x.related.some((r) => p.related.includes(r))).slice(0, 3)
 
   return (
     <div className='container'>
@@ -55,6 +61,18 @@ export default async function PostPage({ params }: Props) {
           </ul>
         </aside>
       </article>
+      {picks.length > 0 && (
+        <section className='section' aria-labelledby='post-picks'>
+          <h2 id='post-picks'>Mẫu hoa gợi ý</h2>
+          <div className='grid'>{picks.map((x) => <ProductCard key={x.slug} p={x} />)}</div>
+        </section>
+      )}
+      {more.length > 0 && (
+        <nav className='section prose' aria-labelledby='post-more'>
+          <h2 id='post-more'>Bài viết liên quan</h2>
+          <ul>{more.map((x) => <li key={x.slug}><Link href={`/blog/${x.slug}`}>{x.title}</Link></li>)}</ul>
+        </nav>
+      )}
       <JsonLd
         data={{
           '@context': 'https://schema.org',

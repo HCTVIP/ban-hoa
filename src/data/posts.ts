@@ -151,6 +151,191 @@ export const posts: Post[] = [
         ]
       }
     ]
+  },
+  {
+    slug: 'chon-hoa-sinh-nhat-theo-nguoi-nhan',
+    title: 'Chọn hoa sinh nhật theo người nhận: mẹ, người yêu, sếp',
+    description:
+      'Gợi ý chọn hoa sinh nhật cho mẹ, người yêu, bạn bè, đồng nghiệp và sếp: loại hoa, màu sắc, kích thước bó và ngân sách phù hợp.',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    related: ['hoa-sinh-nhat', 'hoa-tinh-yeu', 'lan-ho-diep'],
+    sections: [
+      {
+        heading: 'Tặng mẹ: nhẹ nhàng, bền lâu',
+        paragraphs: [
+          'Mẹ thường thích hoa giữ được lâu để cắm trong nhà. Hoa cẩm chướng, hoa hồng màu hồng nhạt, cúc mẫu đơn hoặc một chậu lan hồ điệp nhỏ là lựa chọn an toàn.',
+          'Nên chọn bó vừa tay hoặc giỏ hoa để mẹ dễ đặt lên bàn, không cần bình.'
+        ]
+      },
+      {
+        heading: 'Tặng người yêu: màu sắc nói thay lời',
+        paragraphs: [
+          'Hồng đỏ thể hiện tình yêu say đắm, hồng phấn nhẹ nhàng hơn, phù hợp giai đoạn mới quen. Nếu người nhận thích sự khác biệt, thử tulip, cát tường hoặc baby trắng phối hồng kem.',
+          'Một tấm thiệp viết tay ngắn thường được nhớ lâu hơn một bó hoa thật to.'
+        ]
+      },
+      {
+        heading: 'Tặng đồng nghiệp, bạn bè: gọn, tươi, vui',
+        paragraphs: [
+          'Bó hướng dương, cúc tana hoặc hoa mix màu tươi hợp với không khí văn phòng. Kích thước vừa phải để người nhận mang về bằng xe máy.'
+        ]
+      },
+      {
+        heading: 'Tặng sếp, đối tác: trang trọng, lịch sự',
+        paragraphs: [
+          'Lan hồ điệp hoặc giỏ hoa hồng tông trắng – vàng – cam tạo cảm giác sang trọng. Ghi tên công ty hoặc người gửi rõ ràng trên thiệp để người nhận biết ai gửi.'
+        ]
+      },
+      {
+        heading: 'Đặt hoa sinh nhật trước bao lâu?',
+        paragraphs: [
+          'Bó hoa thông thường nên đặt trước vài giờ; mẫu đặc biệt, số lượng lớn hoặc hoa nhập nên đặt trước 1–2 ngày để shop chuẩn bị đủ hoa.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'loi-chuc-tren-thiep-hoa',
+    title: 'Lời chúc trên thiệp hoa: mẫu ngắn gọn cho từng dịp',
+    description:
+      'Mẫu lời chúc viết trên thiệp hoa sinh nhật, khai trương, chúc mừng và chia buồn: ngắn gọn, đúng mực, dễ chỉnh theo người nhận.',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    related: ['hoa-sinh-nhat', 'hoa-khai-truong', 'hoa-chia-buon'],
+    sections: [
+      {
+        heading: 'Nguyên tắc chung',
+        paragraphs: [
+          'Thiệp hoa nhỏ, nên viết 1–3 câu. Ghi rõ người nhận ở đầu và người gửi ở cuối. Tránh viết tắt và biệt danh nếu người nhận là cấp trên hoặc đối tác.'
+        ]
+      },
+      {
+        heading: 'Thiệp hoa sinh nhật',
+        paragraphs: [
+          '"Chúc mừng sinh nhật! Mong một năm mới thật nhiều niềm vui và sức khoẻ." – phù hợp hầu hết người nhận.',
+          '"Gửi mẹ yêu: cảm ơn mẹ vì tất cả. Chúc mẹ luôn khoẻ và vui." – dành cho mẹ.'
+        ]
+      },
+      {
+        heading: 'Băng rôn kệ hoa khai trương',
+        paragraphs: [
+          'Băng rôn thường gồm 2 dòng: dòng chúc ("Chúc mừng khai trương – Hồng phát", "Khai trương hồng phát – Vạn sự như ý") và dòng người gửi (tên công ty hoặc cá nhân).',
+          'Gửi shop tên người gửi chính xác, có dấu, để in đúng ngay lần đầu.'
+        ]
+      },
+      {
+        heading: 'Thiệp và băng rôn chia buồn',
+        paragraphs: [
+          'Dùng lời trang trọng, ngắn: "Thành kính phân ưu", "Vô cùng thương tiếc", kèm tên người gửi. Không dùng biểu tượng cảm xúc hay lời lẽ suồng sã.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'gui-hoa-chia-buon-dung-cach',
+    title: 'Gửi hoa chia buồn: chọn màu hoa, băng rôn, thời điểm',
+    description:
+      'Hướng dẫn gửi kệ hoa, vòng hoa chia buồn: chọn màu hoa phù hợp, ghi băng rôn, thời điểm giao và thông tin cần báo cho shop.',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    related: ['hoa-chia-buon'],
+    sections: [
+      {
+        heading: 'Chọn màu hoa',
+        paragraphs: [
+          'Hoa chia buồn thường dùng tông trắng, vàng nhạt, tím hoặc xanh. Hoa cúc, hồng trắng, lan và ly trắng là những loại phổ biến. Nên tránh tông đỏ rực hoặc nhiều màu sặc sỡ.'
+        ]
+      },
+      {
+        heading: 'Kệ hoa hay vòng hoa?',
+        paragraphs: [
+          'Kệ hoa đứng trang trọng, phù hợp cơ quan, công ty gửi. Vòng hoa và giỏ hoa nhỏ gọn hơn, phù hợp cá nhân hoặc khi không gian nhà tang lễ hạn chế.'
+        ]
+      },
+      {
+        heading: 'Thời điểm giao',
+        paragraphs: [
+          'Nên giao trong thời gian viếng, trước giờ động quan (di quan). Hỏi gia đình hoặc xem cáo phó để biết lịch, rồi báo shop khung giờ cụ thể.'
+        ]
+      },
+      {
+        heading: 'Thông tin cần báo cho shop',
+        paragraphs: [
+          'Tên người mất, địa chỉ nhà tang lễ hoặc tư gia, số phòng viếng (nếu có), nội dung băng rôn và tên người gửi. Shop sẽ chụp ảnh khi kệ hoa đã đặt đúng vị trí.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'chon-hoa-cuoi-cam-tay',
+    title: 'Chọn hoa cưới cầm tay: hợp váy, hợp mùa, bền suốt tiệc',
+    description:
+      'Cách chọn hoa cưới cầm tay cho cô dâu theo kiểu váy, tông màu tiệc và thời tiết; nên đặt trước bao lâu và cách giữ hoa tươi suốt buổi lễ.',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    related: ['hoa-cuoi', 'hoa-tinh-yeu'],
+    sections: [
+      {
+        heading: 'Chọn theo kiểu váy',
+        paragraphs: [
+          'Váy bồng xoè hợp bó tròn đầy đặn. Váy suông, đuôi cá hợp bó dáng dài hoặc thả rủ. Váy đơn giản có thể đi cùng bó hoa nhiều lớp để tạo điểm nhấn.'
+        ]
+      },
+      {
+        heading: 'Chọn theo tông màu tiệc',
+        paragraphs: [
+          'Hỏi trước màu chủ đạo của tiệc và hoa trang trí để bó cầm tay hài hoà. Trắng – xanh lá luôn an toàn; hồng phấn, kem, cam đào hợp tiệc ngoài trời.'
+        ]
+      },
+      {
+        heading: 'Thời tiết TP.HCM và độ bền của hoa',
+        paragraphs: [
+          'Trời nóng làm hoa mỏng cánh nhanh héo. Ưu tiên hồng, lan, cẩm chướng, cát tường; hạn chế loại cánh quá mỏng nếu tổ chức ngoài trời buổi trưa.'
+        ]
+      },
+      {
+        heading: 'Đặt trước và giữ hoa trong ngày cưới',
+        paragraphs: [
+          'Nên đặt hoa cưới trước ít nhất 3–7 ngày để chọn được hoa đúng màu. Trong ngày cưới, để hoa nơi mát, tránh nắng trực tiếp và cầm ở phần cuống đã bọc.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'kinh-nghiem-dat-hoa-online',
+    title: 'Kinh nghiệm đặt hoa online: tránh nhận hoa khác ảnh',
+    description:
+      'Cách đặt hoa online an toàn: kiểm tra ảnh thật, hỏi kích thước, hẹn giờ giao, ghi địa chỉ chính xác và những thông tin nên gửi cho shop.',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    related: ['hoa-sinh-nhat', 'hoa-khai-truong', 'hoa-tinh-yeu'],
+    sections: [
+      {
+        heading: 'Hỏi kích thước và loại hoa cụ thể',
+        paragraphs: [
+          'Ảnh mẫu có thể chụp cận nên khó đoán kích thước. Hãy hỏi chiều cao, số bông chính và loại hoa thay thế nếu hoa trong mẫu hết.'
+        ]
+      },
+      {
+        heading: 'Yêu cầu ảnh thực tế trước khi giao',
+        paragraphs: [
+          'Shop uy tín sẽ chụp ảnh hoa đã cắm để bạn xem trước khi giao. Đây là cách đơn giản nhất để chắc chắn hoa nhận được giống ý bạn.'
+        ]
+      },
+      {
+        heading: 'Ghi địa chỉ và khung giờ rõ ràng',
+        paragraphs: [
+          'Ghi số nhà, hẻm, tên tòa nhà, tầng, số điện thoại người nhận và khung giờ giao. Với tặng bất ngờ, dặn shop không báo tên người gửi khi gọi.'
+        ]
+      },
+      {
+        heading: 'Kiểm tra phí giao và cách thanh toán',
+        paragraphs: [
+          'Hỏi trước phí giao theo khu vực và mức miễn phí giao (nếu có). Nên giữ lại tin nhắn xác nhận đơn để đối chiếu khi cần.'
+        ]
+      }
+    ]
   }
 ]
 

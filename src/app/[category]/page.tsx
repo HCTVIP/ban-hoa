@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props) {
   if (area) {
     return pageMeta({
       title: `Shop hoa tươi ${area.name} – Giao hoa nhanh ${area.eta}`,
-      description: `Shop hoa tươi ${area.name}, ${site.city}: hoa sinh nhật, khai trương, tình yêu, chia buồn, lan hồ điệp. Giao tận nơi ${area.eta}, miễn phí từ 500K. Gọi ${site.phone}.`,
+      description: `Shop hoa tươi ${area.name}, ${site.city}: ${area.popular.slice(0, 3).map((c) => getCategory(c)?.name.toLowerCase()).join(', ')}. Giao tận nơi ${area.eta}, gửi ảnh thật trước khi giao.`,
       path: areaPath(area)
     })
   }
