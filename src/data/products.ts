@@ -1,4 +1,5 @@
 import type { CategorySlug } from './categories'
+import { shopProducts } from './shop-products'
 
 export interface Product {
   slug: string
@@ -10,7 +11,7 @@ export interface Product {
   details: string
   flowers: string[]
   size: string
-  /** ID ảnh Unsplash (ảnh minh hoạ). Dùng khi chưa tải ảnh thật lên (imageId). */
+  /** Ảnh có sẵn: đường dẫn ảnh tĩnh "/hoa/<slug>" (public/hoa/<slug>-{300,600,1200}.webp) hoặc ID ảnh Unsplash (minh hoạ). Dùng khi chưa tải ảnh lên (imageId). */
   photo?: string
   /** ID ảnh shop tự tải lên qua trang quản trị (lưu trong DB) */
   imageId?: number
@@ -21,11 +22,8 @@ export interface Product {
   updatedAt: string
 }
 
-/**
- * Dữ liệu sản phẩm BAN ĐẦU – chỉ dùng để nạp vào DB lần đầu (và khi build/dev không có DB).
- * Sau khi deploy, quản lý sản phẩm tại /quan-tri. Đọc sản phẩm qua src/lib/catalog.ts.
- */
-export const seedProducts: Product[] = [
+/** Sản phẩm mẫu ban đầu (ảnh Unsplash minh hoạ) */
+const sampleProducts: Product[] = [
   // ---- Hoa sinh nhật ----
   {
     slug: 'bo-hoa-huong-duong-nang-mai',
@@ -281,10 +279,35 @@ export const seedProducts: Product[] = [
   }
 ]
 
+/** Danh mục shop chưa có ảnh thật → tạm giữ sản phẩm mẫu */
+const KEEP_SAMPLE_CATEGORIES: CategorySlug[] = ['hoa-cuoi', 'lan-ho-diep']
+
+/** Sản phẩm mẫu sẽ bị ẩn (active = false) trên DB đang chạy khi chuyển sang sản phẩm thật */
+export const retiredSampleSlugs = sampleProducts.filter((p) => !KEEP_SAMPLE_CATEGORIES.includes(p.category)).map((p) => p.slug)
+
+/**
+ * Dữ liệu sản phẩm BAN ĐẦU – chỉ dùng để nạp vào DB (và khi build/dev không có DB).
+ * Sau khi deploy, quản lý sản phẩm tại /quan-tri. Đọc sản phẩm qua src/lib/catalog.ts.
+ */
+export const seedProducts: Product[] = [
+  ...shopProducts,
+  ...sampleProducts.filter((p) => KEEP_SAMPLE_CATEGORIES.includes(p.category))
+]
+
 /** URL ảnh Unsplash (tự resize, WebP/AVIF) */
 export const photoUrl = (id: string, w = 600, h = w) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`
 
-/** URL ảnh sản phẩm: ảnh shop tải lên nếu có, nếu không dùng ảnh Unsplash */
+/** Ảnh tĩnh có sẵn 3 cỡ: chọn cỡ nhỏ nhất ≥ w */
+const localSize = (w: number) => (w <= 300 ? 300 : w <= 600 ? 600 : 1200)
+export const isLocalPhoto = (photo?: string) => Boolean(photo?.startsWith('/'))
+
+/** URL ảnh sản phẩm: ảnh shop tải lên → ảnh tĩnh của shop → ảnh Unsplash minh hoạ */
 export const productImage = (p: Pick<Product, "slug" | "photo" | "imageId">, w = 600) =>
-  p.imageId ? `/anh/${p.imageId}-${p.slug}.webp?w=${w}` : p.photo ? photoUrl(p.photo, w) : "/icon.svg"
+  p.imageId
+    ? `/anh/${p.imageId}-${p.slug}.webp?w=${w}`
+    : isLocalPhoto(p.photo)
+      ? `${p.photo}-${localSize(w)}.webp`
+      : p.photo
+        ? photoUrl(p.photo, w)
+        : "/icon.svg"

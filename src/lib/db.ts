@@ -1,7 +1,7 @@
 import { Pool } from 'pg'
 import { promises as fs } from 'fs'
 import path from 'path'
-import { seedProducts, type Product } from '@/data/products'
+import { retiredSampleSlugs, seedProducts, type Product } from '@/data/products'
 
 /**
  * Lớp lưu trữ:
@@ -262,10 +262,18 @@ export async function deleteReview(id: number) {
 
 // ---------------- Sản phẩm & ảnh ----------------
 
-/** Nạp sản phẩm mẫu vào DB đúng 1 lần (xoá sản phẩm mẫu sau đó sẽ không bị nạp lại) */
+/**
+ * Nạp sản phẩm vào DB, mỗi phiên bản dữ liệu đúng 1 lần (xoá sản phẩm sau đó sẽ không bị nạp lại).
+ * v2: thêm sản phẩm thật của shop, ẩn (không xoá) sản phẩm mẫu đã thay thế.
+ */
+const SEED_VERSION = 'products_seeded_v2'
 async function seedOnce(p: Pool) {
-  const { rowCount } = await p.query("SELECT 1 FROM settings WHERE key = 'products_seeded'")
+  const { rowCount } = await p.query('SELECT 1 FROM settings WHERE key = $1', [SEED_VERSION])
   if (rowCount) return
+  const { rowCount: hadV1 } = await p.query("SELECT 1 FROM settings WHERE key = 'products_seeded'")
+  if (hadV1) {
+    await p.query('UPDATE products SET active = false WHERE slug = ANY($1::text[])', [retiredSampleSlugs])
+  }
   for (const [i, x] of seedProducts.entries()) {
     await p.query(
       `INSERT INTO products (slug, name, category, price, old_price, short, details, flowers, size, photo, featured, active, sort, updated_at)
@@ -274,6 +282,7 @@ async function seedOnce(p: Pool) {
     )
   }
   await p.query("INSERT INTO settings (key, value) VALUES ('products_seeded', now()::text) ON CONFLICT DO NOTHING")
+  await p.query('INSERT INTO settings (key, value) VALUES ($1, now()::text) ON CONFLICT DO NOTHING', [SEED_VERSION])
 }
 
 interface ProductRow {

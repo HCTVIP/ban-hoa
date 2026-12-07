@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { formatPrice } from '@/config/site'
 import { categories } from '@/data/categories'
-import { productImage, type Product } from '@/data/products'
+import { isLocalPhoto, productImage, type Product } from '@/data/products'
 import { slugify } from '@/lib/product-input'
 import { adminFetch, isExpired } from './AdminApp'
 
@@ -148,7 +148,7 @@ export function ProductsTab({ onExpired }: { onExpired: () => void }) {
                   <td data-label='Tên'>
                     <a href={`/san-pham/${p.slug}`} target='_blank' rel='noreferrer'>{p.name}</a>
                     {p.featured && <span className='tag'>Nổi bật</span>}
-                    {!p.imageId && <span className='tag tag-muted'>Ảnh minh hoạ</span>}
+                    {!p.imageId && !isLocalPhoto(p.photo) && <span className='tag tag-muted'>Ảnh minh hoạ</span>}
                   </td>
                   <td data-label='Danh mục'>{catName(p.category)}</td>
                   <td data-label='Giá' className='nowrap'>
