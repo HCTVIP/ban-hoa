@@ -11,7 +11,10 @@ export const metadata = pageMeta({
 export default function CartPage() {
   return (
     <div className='container'>
-      <h1 className='section' style={{ paddingBottom: 0 }}>Giỏ hàng</h1>
+      <header className='page-head'>
+        <p className='eyebrow'>Thanh toán</p>
+        <h1>Giỏ hàng</h1>
+      </header>
       <CartView />
     </div>
   )

@@ -11,6 +11,7 @@ import { AddToCart } from '@/components/cart/AddToCart'
 import { pageMeta, productJsonLd } from '@/lib/seo'
 import { approvedReviews, reviewStats } from '@/lib/db'
 import { Reviews, Stars } from '@/components/reviews/Reviews'
+import { Icon } from '@/components/Icon'
 
 // dynamicParams mặc định (true): slug lạ -> notFound(). Không dùng false vì lỗi NoFallbackError khi revalidatePath (Next 15)
 // Trang tĩnh, tự làm mới mỗi 5 phút để cập nhật đánh giá mới được duyệt
@@ -52,6 +53,7 @@ export default async function ProductPage({ params }: Props) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={productImage(p, 900)} srcSet={`${productImage(p, 600)} 600w, ${productImage(p, 900)} 900w`} sizes='(max-width: 860px) 100vw, 560px' alt={`${p.name} – ${c.name} ${site.city}`} width={600} height={600} fetchPriority='high' />
         <div>
+          <p className='eyebrow'>{c.name}</p>
           <h1>{p.name}</h1>
           {stats.count > 0 && (
             <p className='rating-summary'>
@@ -64,10 +66,10 @@ export default async function ProductPage({ params }: Props) {
           <p>{p.short}</p>
           <AddToCart slug={p.slug} />
           <ul className='perks'>
-            <li>🚚 Giao nhanh 2 giờ nội thành {site.city}</li>
-            <li>💌 Tặng thiệp viết tay miễn phí</li>
-            <li>📸 Gửi ảnh thực tế trước khi giao</li>
-            <li>📞 Hỗ trợ: <a href={`tel:${site.phoneE164}`}>{site.phone}</a></li>
+            <li><Icon name='truck' size={18} /> Giao nhanh 2 giờ nội thành {site.city}</li>
+            <li><Icon name='gift' size={18} /> Tặng thiệp viết tay miễn phí</li>
+            <li><Icon name='camera' size={18} /> Gửi ảnh thực tế trước khi giao</li>
+            <li><Icon name='phone' size={18} /> <span>Hỗ trợ: <a href={`tel:${site.phoneE164}`}>{site.phone}</a></span></li>
           </ul>
           <dl className='specs'>
             <dt>Thành phần</dt>

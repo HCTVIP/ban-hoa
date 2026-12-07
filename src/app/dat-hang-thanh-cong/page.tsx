@@ -14,7 +14,8 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
   const code = (ma || '').replace(/[^A-Z0-9]/gi, '').slice(0, 20)
   return (
     <div className='container section prose' style={{ textAlign: 'center', margin: '0 auto' }}>
-      <h1>🌸 Đặt hàng thành công!</h1>
+      <p className='eyebrow' style={{ justifyContent: 'center' }}>Cảm ơn bạn</p>
+      <h1>Đặt hàng thành công!</h1>
       {code && <p>Mã đơn hàng của bạn: <strong>{code}</strong></p>}
       <p>
         {site.name} sẽ gọi xác nhận trong ít phút. Cần hỗ trợ gấp, vui lòng gọi{' '}

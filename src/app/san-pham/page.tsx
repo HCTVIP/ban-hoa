@@ -19,10 +19,16 @@ export default async function ProductsPage() {
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Tất cả mẫu hoa', path: '/san-pham' }]} />
-      <h1 className='section' style={{ paddingBottom: 0 }}>Tất cả mẫu hoa tươi</h1>
+      <header className='page-head'>
+        <p className='eyebrow'>Bảng giá · {all.length} mẫu</p>
+        <h1>Tất cả mẫu hoa tươi</h1>
+      </header>
       {categories.map((c) => (
-        <section key={c.slug} className='section' aria-labelledby={`h-${c.slug}`}>
-          <h2 id={`h-${c.slug}`}><Link href={`/${c.slug}`}>{c.name}</Link></h2>
+        <section key={c.slug} className='section-tight' aria-labelledby={`h-${c.slug}`}>
+          <div className='section-head'>
+            <h2 id={`h-${c.slug}`}>{c.name}</h2>
+            <Link href={`/${c.slug}`} className='link-arrow'>Xem danh mục</Link>
+          </div>
           <div className='grid'>
             {all.filter((p) => p.category === c.slug).map((p) => <ProductCard key={p.slug} p={p} />)}
           </div>

@@ -4,6 +4,7 @@ import { areaPath, areas, type Area } from '@/data/areas'
 import { categories } from '@/data/categories'
 import type { Product } from '@/data/products'
 import { Breadcrumbs } from './Breadcrumbs'
+import { Icon, type IconName } from './Icon'
 import { ProductCard } from './ProductCard'
 import { JsonLd } from './JsonLd'
 import { Reviews } from './reviews/Reviews'
@@ -12,39 +13,49 @@ import { absoluteUrl } from '@/config/site'
 import type { ReviewRecord } from '@/lib/db'
 
 export const usps = [
-  ['Giao nhanh, đúng giờ', 'Nội thành giao trong khoảng 2 giờ, hẹn giờ chính xác theo yêu cầu.'],
-  [`Miễn phí giao từ ${formatPrice(site.shipping.freeFrom)}`, `Đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} nội thành.`],
-  ['Tặng thiệp & băng rôn', 'Viết thiệp tay, in băng rôn kệ hoa miễn phí.'],
-  ['Gửi ảnh thực tế', 'Chụp ảnh hoa trước khi giao để bạn duyệt.'],
-  ['Hoa tươi mỗi ngày', 'Hoa nhập mới mỗi sáng, cắm thủ công.'],
-  ['Thanh toán linh hoạt', 'Tiền mặt khi nhận hoặc chuyển khoản.']
-] as const
+  ['truck', 'Giao nhanh, đúng giờ', 'Nội thành giao trong khoảng 2 giờ, hẹn giờ chính xác theo yêu cầu.'],
+  ['wallet', `Miễn phí giao từ ${formatPrice(site.shipping.freeFrom)}`, `Đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} nội thành.`],
+  ['gift', 'Tặng thiệp & băng rôn', 'Viết thiệp tay, in băng rôn kệ hoa miễn phí.'],
+  ['camera', 'Gửi ảnh thực tế', 'Chụp ảnh hoa trước khi giao để bạn duyệt.'],
+  ['leaf', 'Hoa tươi mỗi ngày', 'Hoa nhập mới mỗi sáng, cắm thủ công.'],
+  ['card', 'Thanh toán linh hoạt', 'Tiền mặt khi nhận hoặc chuyển khoản.']
+] as const satisfies readonly (readonly [IconName, string, string])[]
 
 export function ContactBox({ areaName }: { areaName?: string }) {
   const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.district}, ${site.address.city}`)
   return (
     <aside className='contact-box' aria-label='Thông tin liên hệ'>
-      <p className='contact-title'>Đặt hoa {areaName ? `giao ${areaName}` : ''} – liên hệ ngay</p>
-      <p>📍 {site.address.street}, {site.address.district}, {site.address.city}</p>
-      <p>🕗 {site.openingHours.days}: {site.openingHours.opens} – {site.openingHours.closes}</p>
+      <div>
+        <p className='eyebrow'>Đặt hoa nhanh</p>
+        <p className='contact-title'>Đặt hoa {areaName ? `giao ${areaName}` : ''} – liên hệ ngay</p>
+        <p><Icon name='pin' size={16} /> {site.address.street}, {site.address.district}, {site.address.city}</p>
+        <p><Icon name='clock' size={16} /> {site.openingHours.days}: {site.openingHours.opens} – {site.openingHours.closes}</p>
+      </div>
       <div className='buy-actions'>
-        <a className='btn btn-primary' href={`tel:${site.phoneE164}`}>📞 Gọi {site.phone}</a>
-        <a className='btn btn-zalo' href={site.zalo} target='_blank' rel='noopener noreferrer'>Nhắn Zalo</a>
-        <a className='btn btn-outline' href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target='_blank' rel='noopener noreferrer'>Chỉ đường</a>
+        <a className='btn btn-primary' href={`tel:${site.phoneE164}`}><Icon name='phone' size={18} /> Gọi {site.phone}</a>
+        <a className='btn btn-zalo' href={site.zalo} target='_blank' rel='noopener noreferrer'><Icon name='chat' size={18} /> Nhắn Zalo</a>
+        <a className='btn btn-outline' href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target='_blank' rel='noopener noreferrer'><Icon name='pin' size={18} /> Chỉ đường</a>
       </div>
     </aside>
   )
 }
 
-export function UspGrid({ title }: { title: string }) {
+export function UspGrid({ title, dark = false }: { title: string; dark?: boolean }) {
   return (
-    <section className='section' aria-labelledby='usp-h'>
-      <h2 id='usp-h'>{title}</h2>
-      <ul className='usp-grid'>
-        {usps.map(([t, d]) => (
-          <li key={t}><strong>✅ {t}</strong><span>{d}</span></li>
-        ))}
-      </ul>
+    <section className={dark ? 'usp-band' : 'section'} aria-labelledby='usp-h'>
+      <div className={dark ? 'container' : undefined}>
+        <p className='eyebrow'>Lời hứa của tiệm</p>
+        <h2 id='usp-h'>{title}</h2>
+        <ul className='usp-grid'>
+          {usps.map(([icon, t, d]) => (
+            <li key={t}>
+              <Icon name={icon} size={26} />
+              <strong>{t}</strong>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }
@@ -64,7 +75,8 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Khu vực giao hoa', path: '/khu-vuc-giao-hoa' }, { name: `Shop hoa tươi ${area.name}`, path }]} />
-      <header className='section' style={{ paddingBottom: 12 }}>
+      <header className='page-head'>
+        <p className='eyebrow'>Giao hoa tận nơi · {area.eta}</p>
         <h1>Shop hoa tươi {area.name} – Giao hoa nhanh {area.eta}</h1>
         <p className='lead'>
           {site.name} nhận cắm và giao hoa tươi tận nơi tại {area.name} ({area.highlight}). Hoa sinh nhật, hoa khai trương, hoa tình yêu,
@@ -81,7 +93,7 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
           <section key={c.slug} className='section' aria-labelledby={`c-${c.slug}`}>
             <h2 id={`c-${c.slug}`}>{c.name} {area.name} bán chạy</h2>
             <div className='grid'>{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            <p className='see-more'><Link href={`/${c.slug}`}>Xem thêm {c.name.toLowerCase()} →</Link></p>
+            <p className='see-more'><Link href={`/${c.slug}`} className='link-arrow'>Xem thêm {c.name.toLowerCase()} <Icon name='arrow' size={16} /></Link></p>
           </section>
         )
       })}

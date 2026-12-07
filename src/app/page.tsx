@@ -6,6 +6,7 @@ import { featuredProducts, getProducts } from '@/lib/catalog'
 import { posts } from '@/data/posts'
 import { ProductCard } from '@/components/ProductCard'
 import { JsonLd } from '@/components/JsonLd'
+import { Icon } from '@/components/Icon'
 import { faqJsonLd, pageMeta } from '@/lib/seo'
 import { ContactBox, UspGrid } from '@/components/AreaPage'
 import { areaPath, areas } from '@/data/areas'
@@ -27,104 +28,176 @@ const homeFaqs = [
 
 export const revalidate = 600
 
+const fmtDate = (d: string) => new Date(d).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
+
 export default async function HomePage() {
   const [featured, all] = await Promise.all([featuredProducts(), getProducts()])
+  // Lưới 4 cột: lấy đủ 8 mẫu (mẫu nổi bật trước, thêm mẫu khác cho chẵn hàng)
+  const picks = [...featured, ...all.filter((p) => !featured.some((f) => f.slug === p.slug))].slice(0, 8)
+  const spotlight = featured[0]
+  const story = all[5] || featured[1]
   return (
     <>
       <section className='hero'>
-        <div className='container'>
-          <div>
-            <h1>Shop hoa tươi {site.city} – giao hoa nhanh 2 giờ</h1>
+        <div className='container hero-grid'>
+          <div className='hero-copy'>
+            <h1>
+              <span className='h1-kicker'>Shop hoa tươi {site.city} · {site.address.district}</span>
+              Hoa cắm <em>mỗi sáng</em>, giao tận tay trong 2 giờ.
+            </h1>
             <p className='lead'>
-              {site.name} cắm hoa mới mỗi ngày: hoa sinh nhật, kệ hoa khai trương, hoa tình yêu, hoa cưới, hoa chia buồn và lan hồ điệp.
-              Đặt online trong 1 phút, giao tận tay người nhận.
+              {site.name} cắm hoa mới mỗi ngày cho sinh nhật, khai trương, kỷ niệm, cưới hỏi và chia buồn. Đặt online trong 1 phút, shop gọi xác nhận
+              và gửi ảnh thật trước khi giao.
             </p>
             <div className='buy-actions'>
-              <Link href='/san-pham' className='btn btn-primary'>Xem tất cả mẫu hoa</Link>
-              <a href={`tel:${site.phoneE164}`} className='btn btn-outline'>Gọi {site.phone}</a>
+              <Link href='/san-pham' className='btn btn-primary btn-lg'>Chọn mẫu hoa <Icon name='arrow' size={18} /></Link>
+              <a href={`tel:${site.phoneE164}`} className='btn btn-outline btn-lg'><Icon name='phone' size={18} /> {site.phone}</a>
             </div>
-            <ul className='usp'>
-              <li>Hoa tươi mới mỗi ngày</li>
-              <li>Giao nhanh 2 giờ</li>
-              <li>Tặng thiệp viết tay</li>
-              <li>Gửi ảnh trước khi giao</li>
-            </ul>
+            <dl className='hero-facts'>
+              <div><dt>2 giờ</dt><dd>giao nội thành</dd></div>
+              <div><dt>{formatPrice(site.shipping.freeFrom).replace(/\.000₫$/, 'k')}</dt><dd>miễn phí giao từ</dd></div>
+              <div><dt>Ảnh thật</dt><dd>gửi trước khi giao</dd></div>
+            </dl>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photoUrl(site.heroPhoto, 900, 700)} alt={`Tiệm hoa tươi ${site.name} tại ${site.city}`} width={900} height={700} fetchPriority='high' />
+          <div className='hero-visual'>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photoUrl(site.heroPhoto, 760, 950)} alt={`Hoa tươi cắm tại ${site.name}, ${site.city}`} width={760} height={950} fetchPriority='high' />
+            {spotlight && (
+              <Link href={`/san-pham/${spotlight.slug}`} className='hero-note'>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={productImage(spotlight, 160)} alt='' width={64} height={64} />
+                <span>
+                  <small>Mẫu của tuần</small>
+                  <strong>{spotlight.name}</strong>
+                  <span className='price'>{formatPrice(spotlight.price)}</span>
+                </span>
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 
-      <div className='container'>
-        <UspGrid title={`Vì sao nên đặt hoa tại ${site.name}?`} />
+      <div className='ticker' aria-hidden='true'>
+        <div className='ticker-track'>
+          {[0, 1].map((k) => (
+            <span key={k}>
+              {categories.map((c) => <span key={c.slug}>{c.name} <i>✦</i> </span>)}
+            </span>
+          ))}
+        </div>
       </div>
 
       <section className='section container' aria-labelledby='cats'>
-        <h2 id='cats'>Danh mục hoa tươi</h2>
-        <div className='cat-grid'>
-          {categories.map((c) => {
+        <div className='section-head'>
+          <div>
+            <p className='eyebrow'>Chọn theo dịp</p>
+            <h2 id='cats'>Danh mục hoa tươi</h2>
+          </div>
+          <Link href='/san-pham' className='link-arrow'>Tất cả mẫu hoa <Icon name='arrow' size={16} /></Link>
+        </div>
+        <ol className='cat-grid'>
+          {categories.map((c, i) => {
             const first = all.find((p) => p.category === c.slug)
+            const count = all.filter((p) => p.category === c.slug).length
             return (
-              <Link key={c.slug} href={`/${c.slug}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {first && <img src={productImage(first, 300)} alt={c.name} width={300} height={300} loading='lazy' />}
-                {c.name}
-              </Link>
+              <li key={c.slug}>
+                <Link href={`/${c.slug}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {first && <img src={productImage(first, 600)} alt='' width={600} height={600} loading='lazy' />}
+                  <span className='cat-num'>{String(i + 1).padStart(2, '0')}</span>
+                  <span className='cat-name'>{c.name}</span>
+                  <span className='cat-count'>{count} mẫu <Icon name='arrow' size={14} /></span>
+                </Link>
+              </li>
             )
           })}
-        </div>
+        </ol>
       </section>
 
       <section className='section container' aria-labelledby='featured'>
-        <h2 id='featured'>Mẫu hoa bán chạy</h2>
+        <div className='section-head'>
+          <div>
+            <p className='eyebrow'>Bộ sưu tập</p>
+            <h2 id='featured'>Mẫu hoa nổi bật</h2>
+          </div>
+          <Link href='/san-pham' className='link-arrow'>Xem tất cả <Icon name='arrow' size={16} /></Link>
+        </div>
         <div className='grid'>
-          {featured.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 2} />)}
+          {picks.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
       </section>
 
-      <section className='section container prose' aria-labelledby='about'>
-        <h2 id='about'>Vì sao chọn {site.name}?</h2>
-        <p>
-          Chúng tôi là tiệm hoa tươi tại {site.address.district}, {site.address.city}, chuyên cắm hoa theo yêu cầu cho mọi dịp: sinh nhật, kỷ niệm,
-          khai trương, đám cưới, chia buồn. Hoa được nhập mới mỗi sáng, cắm thủ công bởi florist nhiều năm kinh nghiệm.
-        </p>
-        <p>
-          Shop giao hoa tận nơi tại {site.areaServed.join(', ')}. Mỗi đơn hàng đều được chụp ảnh gửi bạn trước khi giao và kèm thiệp viết tay miễn phí.
-        </p>
+      <UspGrid title={`Vì sao nên đặt hoa tại ${site.name}?`} dark />
+
+      <section className='section container story' aria-labelledby='about'>
+        {story && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={productImage(story, 900)} alt={`Hoa cắm thủ công tại ${site.name}`} width={900} height={900} loading='lazy' />
+        )}
+        <div className='prose'>
+          <p className='eyebrow'>Về tiệm</p>
+          <h2 id='about'>Vì sao chọn {site.name}?</h2>
+          <blockquote>Hoa được nhập mới mỗi sáng và cắm thủ công theo từng đơn — không cắm sẵn, không để qua đêm.</blockquote>
+          <p>
+            Chúng tôi là tiệm hoa tươi tại {site.address.district}, {site.address.city}, chuyên cắm hoa theo yêu cầu cho mọi dịp: sinh nhật, kỷ niệm,
+            khai trương, đám cưới, chia buồn.
+          </p>
+          <p>
+            Shop giao hoa tận nơi tại {site.areaServed.join(', ')}. Mỗi đơn hàng đều được chụp ảnh gửi bạn trước khi giao và kèm thiệp viết tay miễn phí.
+          </p>
+          <Link href='/gioi-thieu' className='link-arrow'>Câu chuyện của tiệm <Icon name='arrow' size={16} /></Link>
+        </div>
       </section>
 
       <section className='section container' aria-labelledby='areas'>
-        <h2 id='areas'>Giao hoa tận nơi tại {site.city}</h2>
+        <div className='section-head'>
+          <div>
+            <p className='eyebrow'>Khu vực giao</p>
+            <h2 id='areas'>Giao hoa tận nơi tại {site.city}</h2>
+          </div>
+          <Link href='/khu-vuc-giao-hoa' className='link-arrow'>Xem thời gian giao <Icon name='arrow' size={16} /></Link>
+        </div>
         <ul className='chip-list'>
           {areas.map((a) => (
             <li key={a.slug}><Link href={areaPath(a)}>Shop hoa tươi {a.name}</Link></li>
           ))}
         </ul>
-        <div style={{ marginTop: 20 }}><ContactBox /></div>
+        <div className='spaced'><ContactBox /></div>
       </section>
 
       <section className='section container' aria-labelledby='blog'>
-        <h2 id='blog'>Cẩm nang hoa tươi</h2>
-        <div className='grid'>
-          {posts.slice(0, 4).map((p) => (
-            <article key={p.slug} className='card'>
-              <div className='card-body'>
-                <h3><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
-                <p className='muted'>{p.description}</p>
-              </div>
+        <div className='section-head'>
+          <div>
+            <p className='eyebrow'>Cẩm nang</p>
+            <h2 id='blog'>Mẹo chọn &amp; giữ hoa tươi</h2>
+          </div>
+          <Link href='/blog' className='link-arrow'>Tất cả bài viết <Icon name='arrow' size={16} /></Link>
+        </div>
+        <div className='post-grid'>
+          {posts.slice(0, 4).map((p, i) => (
+            <article key={p.slug} className='post-card'>
+              <p className='post-meta'>{String(i + 1).padStart(2, '0')} · {fmtDate(p.updatedAt)}</p>
+              <h3><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
+              <p className='muted'>{p.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className='section container prose faq' aria-labelledby='faq'>
-        <h2 id='faq'>Câu hỏi thường gặp</h2>
-        {homeFaqs.map((f) => (
-          <details key={f.q}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+      <section className='section container faq-wrap' aria-labelledby='faq'>
+        <div>
+          <p className='eyebrow'>Hỏi đáp</p>
+          <h2 id='faq'>Câu hỏi thường gặp</h2>
+          <p className='muted'>Chưa thấy câu trả lời? Gọi <a href={`tel:${site.phoneE164}`}>{site.phone}</a> — tiệm trả lời ngay trong giờ mở cửa.</p>
+        </div>
+        <div className='faq'>
+          {homeFaqs.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
         <JsonLd data={faqJsonLd(homeFaqs)} />
       </section>
     </>

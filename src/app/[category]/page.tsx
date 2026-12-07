@@ -51,7 +51,8 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: c.name, path: `/${c.slug}` }]} />
-      <header className='section prose' style={{ paddingBottom: 16 }}>
+      <header className='page-head prose'>
+        <p className='eyebrow'>Danh mục · {items.length} mẫu</p>
         <h1>{c.name}</h1>
         <p>{c.intro}</p>
       </header>

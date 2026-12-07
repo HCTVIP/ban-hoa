@@ -2,23 +2,32 @@ import Link from 'next/link'
 import { site } from '@/config/site'
 import { categories } from '@/data/categories'
 import { areaPath, areas } from '@/data/areas'
+import { Logo } from './Header'
+import { Icon } from './Icon'
 
 export function Footer() {
   return (
     <footer className='footer'>
-      <div className='container footer-grid'>
-        <div>
-          <p className='footer-title'>{site.name}</p>
-          <address>
-            {site.address.street}, {site.address.district}, {site.address.city}
-            <br />
-            Điện thoại: <a href={`tel:${site.phoneE164}`}>{site.phone}</a>
-            <br />
-            Email: <a href={`mailto:${site.email}`}>{site.email}</a>
-            <br />
-            Mở cửa: {site.openingHours.days}, {site.openingHours.opens} – {site.openingHours.closes}
-          </address>
+      <div className='container footer-top'>
+        <div className='footer-brand'>
+          <Link href='/' className='logo logo-light' aria-label={`${site.name} – Trang chủ`}>
+            <Logo />
+            <span className='logo-name'>{site.name}</span>
+          </Link>
+          <p className='footer-quote'>Mỗi bó hoa là một lời nhắn. Chúng tôi cắm nó thật chậm, và giao nó thật nhanh.</p>
+          <div className='buy-actions'>
+            <a className='btn btn-clay' href={`tel:${site.phoneE164}`}><Icon name='phone' size={18} /> Gọi {site.phone}</a>
+            <a className='btn btn-ghost-light' href={site.zalo} target='_blank' rel='noopener noreferrer'><Icon name='chat' size={18} /> Nhắn Zalo</a>
+          </div>
         </div>
+        <address className='footer-contact'>
+          <p className='footer-title'>Ghé tiệm</p>
+          <p><Icon name='pin' size={16} /> {site.address.street}, {site.address.district}, {site.address.city}</p>
+          <p><Icon name='clock' size={16} /> {site.openingHours.days}, {site.openingHours.opens} – {site.openingHours.closes}</p>
+          <p><Icon name='card' size={16} /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </address>
+      </div>
+      <div className='container footer-grid'>
         <div>
           <p className='footer-title'>Danh mục hoa</p>
           <ul>
@@ -30,13 +39,14 @@ export function Footer() {
         <div>
           <p className='footer-title'>Thông tin</p>
           <ul>
+            <li><Link href='/san-pham'>Tất cả mẫu hoa</Link></li>
             <li><Link href='/gioi-thieu'>Giới thiệu</Link></li>
             <li><Link href='/chinh-sach-giao-hang'>Chính sách giao hàng</Link></li>
             <li><Link href='/blog'>Cẩm nang hoa</Link></li>
             <li><Link href='/lien-he'>Liên hệ</Link></li>
           </ul>
         </div>
-        <div>
+        <div className='footer-areas'>
           <p className='footer-title'>Khu vực giao hoa</p>
           <ul>
             {areas.map((a) => (
@@ -45,7 +55,10 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className='copyright'>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}. Ảnh minh hoạ từ <a href='https://unsplash.com' target='_blank' rel='noopener noreferrer'>Unsplash</a>.</p>
+      <p className='copyright container'>
+        <span>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}.</span>
+        <span>Ảnh minh hoạ từ <a href='https://unsplash.com' target='_blank' rel='noopener noreferrer'>Unsplash</a></span>
+      </p>
     </footer>
   )
 }

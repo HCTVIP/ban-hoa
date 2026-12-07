@@ -2,12 +2,15 @@ import type { Metadata, Viewport } from 'next'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import '@fontsource/be-vietnam-pro/700.css'
+import '@fontsource/fraunces/400.css'
+import '@fontsource/fraunces/400-italic.css'
 import './globals.css'
 import { site } from '@/config/site'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
 import { CartProvider } from '@/components/cart/CartProvider'
+import { Icon } from '@/components/Icon'
 import { floristJsonLd, websiteJsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#e75480',
+  themeColor: '#16291f',
   width: 'device-width',
   initialScale: 1
 }
@@ -54,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id='main'>{children}</main>
           <Footer />
         </CartProvider>
-        <a className='float-call' href={`tel:${site.phoneE164}`} aria-label={`Gọi ${site.phone}`}>📞</a>
+        <a className='float-call' href={`tel:${site.phoneE164}`} aria-label={`Gọi ${site.phone}`}><Icon name='phone' size={24} /></a>
         <JsonLd data={[floristJsonLd(), websiteJsonLd()]} />
       </body>
     </html>
