@@ -1,7 +1,5 @@
 import type { CategorySlug } from './categories'
 
-export type ArtKind = 'bouquet' | 'box' | 'basket' | 'stand' | 'wreath' | 'orchid'
-
 export interface Product {
   slug: string
   name: string
@@ -12,7 +10,8 @@ export interface Product {
   details: string
   flowers: string[]
   size: string
-  art: { kind: ArtKind; colors: string[]; bg: string }
+  /** ID ảnh Unsplash (ảnh minh hoạ, giấy phép Unsplash). Thay bằng ảnh thật của shop khi có. */
+  photo: string
   featured?: boolean
   updatedAt: string
 }
@@ -30,7 +29,7 @@ export const products: Product[] = [
       'Hướng dương luôn hướng về phía mặt trời, tượng trưng cho sự lạc quan và niềm tin. Bó hoa Nắng Mai phối hướng dương với cúc tana và lá bạc, gói giấy kraft tông nâu ấm, hợp tặng bạn bè, đồng nghiệp hay người thân dịp sinh nhật.',
     flowers: ['5 hướng dương', 'Cúc tana trắng', 'Lá bạc'],
     size: 'Cao 50 cm, rộng 35 cm',
-    art: { kind: 'bouquet', colors: ['#f6b40e', '#f9c74f', '#ffffff'], bg: '#fff6e0' },
+    photo: "1601884928885-92a922f7962f",
     featured: true,
     updatedAt: '2026-12-01'
   },
@@ -44,7 +43,7 @@ export const products: Product[] = [
       'Tông pastel nhẹ nhàng, nữ tính, hợp tặng mẹ, chị gái hoặc bạn gái dịp sinh nhật. Hồng kem dâu nở đều, phối hoa baby và lá bạc tạo độ bồng bềnh, kèm thiệp viết tay miễn phí.',
     flowers: ['15 hồng kem dâu', 'Hoa baby trắng', 'Lá bạc'],
     size: 'Cao 55 cm, rộng 40 cm',
-    art: { kind: 'bouquet', colors: ['#f7b6c2', '#fcd5ce', '#ffffff'], bg: '#fff0f3' },
+    photo: "1680563094046-5d846e2c59d1",
     featured: true,
     updatedAt: '2026-12-01'
   },
@@ -58,7 +57,7 @@ export const products: Product[] = [
       'Giỏ hoa phù hợp gửi tới văn phòng hoặc tặng người lớn tuổi. Hoa đồng tiền (gerbera) nhiều màu tượng trưng cho niềm vui và sự may mắn, được cắm trên mút giữ nước để hoa tươi lâu hơn.',
     flowers: ['Đồng tiền nhiều màu', 'Cẩm chướng', 'Lá xanh'],
     size: 'Cao 45 cm, rộng 40 cm',
-    art: { kind: 'basket', colors: ['#ff7b54', '#ffb26b', '#ffd56f', '#e85d75'], bg: '#fff3e8' },
+    photo: "1764589593880-2068cc6758fa",
     updatedAt: '2026-12-01'
   },
 
@@ -73,7 +72,7 @@ export const products: Product[] = [
       'Mẫu kệ hoa khai trương bán chạy với tông đỏ – vàng thường gắn với may mắn và thịnh vượng. Kệ cao khoảng 1,6 m, chân chắc chắn, giao và dựng tận nơi trước giờ khai trương.',
     flowers: ['Đồng tiền đỏ', 'Hồng đỏ', 'Lan vũ nữ vàng', 'Lá dừa trang trí'],
     size: 'Cao khoảng 1,6 m',
-    art: { kind: 'stand', colors: ['#d62828', '#f77f00', '#fcbf49'], bg: '#fff1e6' },
+    photo: "1564070814872-a2e801dbf413",
     featured: true,
     updatedAt: '2026-12-01'
   },
@@ -87,7 +86,7 @@ export const products: Product[] = [
       'Tông vàng – cam tươi sáng, nổi bật giữa không gian khai trương. Hướng dương làm điểm nhấn, viền hồng cam và cát tường, băng rôn in tên người tặng miễn phí.',
     flowers: ['Hướng dương', 'Hồng cam', 'Cát tường', 'Lá trang trí'],
     size: 'Cao khoảng 1,7 m',
-    art: { kind: 'stand', colors: ['#f6b40e', '#f3722c', '#f9844a'], bg: '#fff8e1' },
+    photo: "1604137488398-b1d691713d96",
     updatedAt: '2026-12-01'
   },
   {
@@ -101,7 +100,7 @@ export const products: Product[] = [
       'Kệ 2 tầng tạo ấn tượng mạnh trong ngày khai trương, khai trương chi nhánh hay khánh thành. Hoa chính gồm hồng đỏ, đồng tiền, điểm lan hồ điệp, kèm băng rôn và thiệp chúc mừng.',
     flowers: ['Hồng đỏ', 'Đồng tiền', 'Lan hồ điệp', 'Lá trang trí'],
     size: 'Cao khoảng 2 m',
-    art: { kind: 'stand', colors: ['#c1121f', '#ffb703', '#ffffff'], bg: '#fdecea' },
+    photo: "1558879860-45f24b366ea1",
     updatedAt: '2026-12-01'
   },
 
@@ -116,7 +115,7 @@ export const products: Product[] = [
       'Hồng đỏ là biểu tượng quen thuộc của tình yêu nồng nhiệt. 20 bông hồng đỏ được chọn đều màu, phối lá bạc, gói giấy đen viền ruy băng – phù hợp dịp kỷ niệm, Valentine, 8/3, 20/10.',
     flowers: ['20 hồng đỏ Đà Lạt', 'Lá bạc'],
     size: 'Cao 55 cm, rộng 40 cm',
-    art: { kind: 'bouquet', colors: ['#c9184a', '#a4133c', '#ff4d6d'], bg: '#fff0f3' },
+    photo: "1578439231583-9eca0a363860",
     featured: true,
     updatedAt: '2026-12-01'
   },
@@ -130,7 +129,7 @@ export const products: Product[] = [
       'Tulip hồng thường được dùng để bày tỏ sự quan tâm và tình cảm dịu dàng. Hoa được nhập theo mùa nên số lượng có hạn, vui lòng đặt trước để shop chuẩn bị.',
     flowers: ['10 tulip hồng', 'Lá trang trí'],
     size: 'Cao 45 cm, rộng 30 cm',
-    art: { kind: 'bouquet', colors: ['#ff8fab', '#ffb3c6', '#fb6f92'], bg: '#fff5f8' },
+    photo: "1586554978186-deffc54a0a5c",
     updatedAt: '2026-12-01'
   },
   {
@@ -143,7 +142,7 @@ export const products: Product[] = [
       'Hộp hoa gọn gàng, dễ trưng bày trên bàn làm việc hoặc bàn trang điểm. Hoa cắm trên mút giữ nước, tưới vài muỗng nước mỗi ngày để giữ hoa tươi.',
     flowers: ['Hồng đỏ', 'Hồng phấn', 'Hoa baby'],
     size: 'Đường kính 25 cm',
-    art: { kind: 'box', colors: ['#d00000', '#ff8fa3', '#ffffff'], bg: '#fff0f0' },
+    photo: "1730749387748-79e6d50a269c",
     updatedAt: '2026-12-01'
   },
 
@@ -158,7 +157,7 @@ export const products: Product[] = [
       'Dáng tròn cổ điển, cuống quấn ruy băng satin, phù hợp váy cưới trắng hoặc kem. Shop có thể làm thêm hoa cài áo chú rể cùng tông theo yêu cầu.',
     flowers: ['Hồng trắng', 'Lá bạc', 'Ruy băng satin'],
     size: 'Đường kính 25 cm',
-    art: { kind: 'bouquet', colors: ['#ffffff', '#f8f9fa', '#e9ecef'], bg: '#eef4ee' },
+    photo: "1525096122400-e43fa92b933f",
     updatedAt: '2026-12-01'
   },
   {
@@ -171,7 +170,7 @@ export const products: Product[] = [
       'Hoa baby trắng nhỏ li ti, tượng trưng cho tình yêu trong sáng. Bó hoa nhẹ, dễ cầm suốt buổi lễ, hợp concept cưới ngoài trời hoặc tối giản.',
     flowers: ['Hoa baby trắng', 'Ruy băng voan'],
     size: 'Đường kính 28 cm',
-    art: { kind: 'bouquet', colors: ['#ffffff', '#fdfdfd', '#f1f3f5'], bg: '#eef2f7' },
+    photo: "1608153917926-c467b4e23b6f",
     updatedAt: '2026-12-01'
   },
   {
@@ -184,7 +183,7 @@ export const products: Product[] = [
       'Cát tường mang ý nghĩa may mắn, bình an. Phối hồng kem và lá bạc tạo tổng thể pastel, rất hợp ảnh cưới tông sáng.',
     flowers: ['Cát tường tím nhạt', 'Hồng kem', 'Lá bạc'],
     size: 'Đường kính 25 cm',
-    art: { kind: 'bouquet', colors: ['#cdb4db', '#ffc8dd', '#fdfcdc'], bg: '#f5f0fa' },
+    photo: "1689085055401-2e6a7268d6ca",
     updatedAt: '2026-12-01'
   },
 
@@ -199,7 +198,7 @@ export const products: Product[] = [
       'Tông trắng thể hiện sự tôn kính và tiễn biệt. Kệ cao khoảng 1,6 m, kèm băng rôn “Thành kính phân ưu” và tên người viếng, giao nhanh đến nhà tang lễ.',
     flowers: ['Cúc trắng', 'Hoa ly trắng', 'Hồng trắng'],
     size: 'Cao khoảng 1,6 m',
-    art: { kind: 'stand', colors: ['#ffffff', '#f1f3f5', '#dee2e6'], bg: '#eef1f4' },
+    photo: "1704438563862-49be6f537b0f",
     updatedAt: '2026-12-01'
   },
   {
@@ -212,7 +211,7 @@ export const products: Product[] = [
       'Vòng hoa tròn tượng trưng cho vòng tuần hoàn của sự sống. Phối cúc trắng, cát tường tím và lá xanh, trang nhã, phù hợp viếng tang lễ.',
     flowers: ['Cúc trắng', 'Cát tường tím', 'Lá xanh'],
     size: 'Đường kính khoảng 80 cm',
-    art: { kind: 'wreath', colors: ['#ffffff', '#9d4edd', '#e0aaff'], bg: '#f3eef8' },
+    photo: "1601929045700-0f4aff15a8b4",
     updatedAt: '2026-12-01'
   },
   {
@@ -225,7 +224,7 @@ export const products: Product[] = [
       'Tông tím thường gắn với sự thương nhớ. Kệ hoa phối cát tường tím, cúc trắng và lan, kèm băng rôn ghi lời phân ưu.',
     flowers: ['Cát tường tím', 'Cúc trắng', 'Lan trắng'],
     size: 'Cao khoảng 1,6 m',
-    art: { kind: 'stand', colors: ['#7b2cbf', '#ffffff', '#c77dff'], bg: '#f3eef8' },
+    photo: "1758334587590-011cf260c10f",
     updatedAt: '2026-12-01'
   },
 
@@ -240,7 +239,7 @@ export const products: Product[] = [
       'Lan hồ điệp trắng phù hợp biếu tặng đối tác, tân gia hoặc trưng bày phòng khách. Chậu sứ trắng, phủ rêu, mỗi cành khoảng 8–10 bông.',
     flowers: ['5 cành lan hồ điệp trắng', 'Rêu trang trí'],
     size: 'Cao khoảng 70 cm',
-    art: { kind: 'orchid', colors: ['#ffffff', '#f8f0fb', '#e9c46a'], bg: '#eef4ee' },
+    photo: "1632011433298-689d8a6135a4",
     featured: true,
     updatedAt: '2026-12-01'
   },
@@ -254,7 +253,7 @@ export const products: Product[] = [
       'Tông vàng tươi sáng, thường được chọn làm quà chúc mừng thăng chức, khai trương văn phòng. Chậu nhỏ gọn, dễ đặt trên bàn làm việc.',
     flowers: ['3 cành lan hồ điệp vàng'],
     size: 'Cao khoảng 60 cm',
-    art: { kind: 'orchid', colors: ['#ffd166', '#ffe8a3', '#d62828'], bg: '#fff8e1' },
+    photo: "1613474877430-d06a1e2f6361",
     updatedAt: '2026-12-01'
   },
   {
@@ -268,7 +267,7 @@ export const products: Product[] = [
       'Chậu lan lớn tạo điểm nhấn cho sảnh công ty, phòng khách. Lan tím phối chậu gốm men, có thể ghi thiệp chúc mừng theo yêu cầu.',
     flowers: ['10 cành lan hồ điệp tím', 'Rêu trang trí'],
     size: 'Cao khoảng 80 cm',
-    art: { kind: 'orchid', colors: ['#9d4edd', '#c77dff', '#ffd166'], bg: '#f5f0fa' },
+    photo: "1618080578815-335456280012",
     updatedAt: '2026-12-01'
   }
 ]
@@ -276,4 +275,11 @@ export const products: Product[] = [
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug)
 export const productsByCategory = (slug: string) => products.filter((p) => p.category === slug)
 export const featuredProducts = () => products.filter((p) => p.featured)
-export const productImage = (slug: string) => `/images/products/${slug}.svg`
+/** URL ảnh sản phẩm qua CDN Unsplash (tự resize, WebP/AVIF) */
+export const photoUrl = (id: string, w = 600, h = w) =>
+  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`
+
+export const productImage = (slug: string, w = 600) => {
+  const p = getProduct(slug)
+  return p ? photoUrl(p.photo, w) : ""
+}

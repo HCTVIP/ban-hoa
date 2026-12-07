@@ -9,7 +9,9 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
       <Link href={`/san-pham/${p.slug}`} className='card-img'>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={productImage(p.slug)}
+          src={productImage(p.slug, 600)}
+          srcSet={`${productImage(p.slug, 300)} 300w, ${productImage(p.slug, 600)} 600w`}
+          sizes='(max-width: 520px) 50vw, 270px'
           alt={p.name}
           width={600}
           height={600}

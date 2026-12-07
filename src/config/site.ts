@@ -30,7 +30,9 @@ export const site = {
   ],
   sameAs: [] as string[], // link Facebook, Instagram, Google Maps... của shop
   shipping: { fee: 30000, freeFrom: 500000 },
-  foundingYear: 2020
+  foundingYear: 2020,
+  /** Ảnh hero trang chủ (Unsplash ID) – thay bằng ảnh cửa hàng thật */
+  heroPhoto: '1494336956603-39a3641efa1c'
 } as const
 
 export const absoluteUrl = (path = '/') => `${site.url}${path.startsWith('/') ? path : `/${path}`}`

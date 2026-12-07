@@ -8,8 +8,12 @@ import { ProductCard } from '@/components/ProductCard'
 import { JsonLd } from '@/components/JsonLd'
 import { AddToCart } from '@/components/cart/AddToCart'
 import { pageMeta, productJsonLd } from '@/lib/seo'
+import { approvedReviews, reviewStats } from '@/lib/db'
+import { Reviews, Stars } from '@/components/reviews/Reviews'
 
-export const dynamicParams = false
+// dynamicParams mặc định (true): slug lạ -> notFound(). Không dùng false vì lỗi NoFallbackError khi revalidatePath (Next 15)
+// Trang tĩnh, tự làm mới mỗi 5 phút để cập nhật đánh giá mới được duyệt
+export const revalidate = 300
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }))
@@ -33,6 +37,7 @@ export default async function ProductPage({ params }: Props) {
   if (!p) notFound()
   const c = getCategory(p.category)!
   const related = productsByCategory(p.category).filter((x) => x.slug !== p.slug)
+  const [reviews, stats] = await Promise.all([approvedReviews(p.slug), reviewStats(p.slug)])
 
   return (
     <div className='container'>
@@ -44,9 +49,14 @@ export default async function ProductPage({ params }: Props) {
       />
       <article className='pdp'>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={productImage(p.slug)} alt={`${p.name} – ${c.name} ${site.city}`} width={600} height={600} fetchPriority='high' />
+        <img src={productImage(p.slug, 900)} srcSet={`${productImage(p.slug, 600)} 600w, ${productImage(p.slug, 900)} 900w`} sizes='(max-width: 860px) 100vw, 560px' alt={`${p.name} – ${c.name} ${site.city}`} width={600} height={600} fetchPriority='high' />
         <div>
           <h1>{p.name}</h1>
+          {stats.count > 0 && (
+            <p className='rating-summary'>
+              <a href='#reviews-h'><Stars value={stats.avg} /> {stats.avg.toFixed(1)}/5 ({stats.count} đánh giá)</a>
+            </p>
+          )}
           <p className='price'>
             {formatPrice(p.price)} {p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}
           </p>
@@ -78,6 +88,8 @@ export default async function ProductPage({ params }: Props) {
         </p>
       </section>
 
+      <Reviews reviews={reviews} stats={stats} productSlug={p.slug} title={`Đánh giá ${p.name}`} />
+
       {related.length > 0 && (
         <section className='section' aria-labelledby='related'>
           <h2 id='related'>Mẫu {c.name.toLowerCase()} khác</h2>
@@ -86,7 +98,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </section>
       )}
-      <JsonLd data={productJsonLd(p, c.name)} />
+      <JsonLd data={productJsonLd(p, c.name, reviews, stats)} />
     </div>
   )
 }

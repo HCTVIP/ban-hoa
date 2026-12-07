@@ -1,8 +1,7 @@
 ﻿import { ImageResponse } from 'next/og'
 import { site } from '@/config/site'
 import { featuredProducts } from '@/data/products'
-import { flowerSvgDataUri } from '@/lib/flower-art'
-import { ogFonts, ogSize } from '@/lib/og'
+import { ogFonts, ogPhoto, ogSize } from '@/lib/og'
 
 export const size = ogSize
 export const contentType = 'image/png'
@@ -20,9 +19,9 @@ export default async function Image() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingRight: 48 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={flowerSvgDataUri(a)} width={300} height={300} alt='' style={{ borderRadius: 24 }} />
+          <img src={ogPhoto(a.photo, 300, 270)} width={300} height={270} alt='' style={{ borderRadius: 24, objectFit: 'cover' }} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={flowerSvgDataUri(b)} width={300} height={300} alt='' style={{ borderRadius: 24, marginTop: 16 }} />
+          <img src={ogPhoto(b.photo, 300, 270)} width={300} height={270} alt='' style={{ borderRadius: 24, marginTop: 16, objectFit: 'cover' }} />
         </div>
       </div>
     ),

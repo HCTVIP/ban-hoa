@@ -87,7 +87,12 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   }
 }
 
-export function productJsonLd(p: Product, categoryName: string) {
+export function productJsonLd(
+  p: Product,
+  categoryName: string,
+  reviews: { name: string; rating: number; content: string; created_at: string }[] = [],
+  stats: { count: number; avg: number } = { count: 0, avg: 0 }
+) {
   const url = absoluteUrl(`/san-pham/${p.slug}`)
   const validUntil = `${new Date().getFullYear() + 1}-12-31`
   return {
@@ -96,10 +101,22 @@ export function productJsonLd(p: Product, categoryName: string) {
     '@id': `${url}#product`,
     name: p.name,
     description: `${p.short} ${p.details}`,
-    image: [absoluteUrl(productImage(p.slug)), absoluteUrl(`/san-pham/${p.slug}/opengraph-image`)],
+    image: [productImage(p.slug, 1200), absoluteUrl(`/san-pham/${p.slug}/opengraph-image`)],
     sku: p.slug,
     category: categoryName,
     brand: { '@type': 'Brand', name: site.name },
+    ...(stats.count > 0
+      ? {
+          aggregateRating: { '@type': 'AggregateRating', ratingValue: Number(stats.avg.toFixed(1)), reviewCount: stats.count, bestRating: 5, worstRating: 1 },
+          review: reviews.slice(0, 5).map((r) => ({
+            '@type': 'Review',
+            author: { '@type': 'Person', name: r.name },
+            datePublished: new Date(r.created_at).toISOString().slice(0, 10),
+            reviewBody: r.content,
+            reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 }
+          }))
+        }
+      : {}),
     offers: {
       '@type': 'Offer',
       url,

@@ -35,6 +35,7 @@ export function Header() {
                 <Link href={`/${c.slug}`}>{c.name}</Link>
               </li>
             ))}
+            <li><Link href='/khu-vuc-giao-hoa'>Khu vực giao</Link></li>
             <li><Link href='/blog'>Cẩm nang</Link></li>
             <li><Link href='/lien-he'>Liên hệ</Link></li>
           </ul>

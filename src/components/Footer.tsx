@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { site } from '@/config/site'
 import { categories } from '@/data/categories'
+import { areaPath, areas } from '@/data/areas'
 
 export function Footer() {
   return (
@@ -37,10 +38,14 @@ export function Footer() {
         </div>
         <div>
           <p className='footer-title'>Khu vực giao hoa</p>
-          <p className='muted'>{site.areaServed.join(', ')} – {site.address.city}.</p>
+          <ul>
+            {areas.map((a) => (
+              <li key={a.slug}><Link href={areaPath(a)}>Shop hoa tươi {a.name}</Link></li>
+            ))}
+          </ul>
         </div>
       </div>
-      <p className='copyright'>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}.</p>
+      <p className='copyright'>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}. Ảnh minh hoạ từ <a href='https://unsplash.com' target='_blank' rel='noopener noreferrer'>Unsplash</a>.</p>
     </footer>
   )
 }

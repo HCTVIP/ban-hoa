@@ -111,7 +111,7 @@ export function CartView() {
           {lines.map((l) => (
             <li key={l.slug}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={productImage(l.slug)} alt={l.product.name} width={80} height={80} />
+              <img src={productImage(l.slug, 160)} alt={l.product.name} width={80} height={80} />
               <div>
                 <Link href={`/san-pham/${l.slug}`}>{l.product.name}</Link>
                 <p className='price'>{formatPrice(l.product.price)}</p>

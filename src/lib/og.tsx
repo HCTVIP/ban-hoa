@@ -18,3 +18,7 @@ export async function ogFonts() {
 }
 
 export const ogSize = { width: 1200, height: 630 }
+
+/** Ảnh JPEG cho satori (không hỗ trợ WebP/AVIF) */
+export const ogPhoto = (id: string, w: number, h: number) =>
+  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&fm=jpg&q=70`

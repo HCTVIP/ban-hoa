@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { formatPrice, site } from '@/config/site'
 import { categories } from '@/data/categories'
-import { featuredProducts, productImage, productsByCategory } from '@/data/products'
+import { featuredProducts, photoUrl, productImage, productsByCategory } from '@/data/products'
 import { posts } from '@/data/posts'
 import { ProductCard } from '@/components/ProductCard'
 import { JsonLd } from '@/components/JsonLd'
 import { faqJsonLd, pageMeta } from '@/lib/seo'
+import { ContactBox, UspGrid } from '@/components/AreaPage'
+import { areaPath, areas } from '@/data/areas'
 
 export const metadata = pageMeta({
   title: `Shop hoa tươi ${site.city} – Đặt hoa online, giao nhanh 2h | ${site.name}`,
@@ -46,9 +48,13 @@ export default function HomePage() {
             </ul>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={productImage(featured[0].slug)} alt={featured[0].name} width={600} height={600} fetchPriority='high' />
+          <img src={photoUrl(site.heroPhoto, 900, 700)} alt={`Tiệm hoa tươi ${site.name} tại ${site.city}`} width={900} height={700} fetchPriority='high' />
         </div>
       </section>
+
+      <div className='container'>
+        <UspGrid title={`Vì sao nên đặt hoa tại ${site.name}?`} />
+      </div>
 
       <section className='section container' aria-labelledby='cats'>
         <h2 id='cats'>Danh mục hoa tươi</h2>
@@ -58,7 +64,7 @@ export default function HomePage() {
             return (
               <Link key={c.slug} href={`/${c.slug}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {first && <img src={productImage(first.slug)} alt={c.name} width={300} height={300} loading='lazy' />}
+                {first && <img src={productImage(first.slug, 300)} alt={c.name} width={300} height={300} loading='lazy' />}
                 {c.name}
               </Link>
             )
@@ -82,6 +88,16 @@ export default function HomePage() {
         <p>
           Shop giao hoa tận nơi tại {site.areaServed.join(', ')}. Mỗi đơn hàng đều được chụp ảnh gửi bạn trước khi giao và kèm thiệp viết tay miễn phí.
         </p>
+      </section>
+
+      <section className='section container' aria-labelledby='areas'>
+        <h2 id='areas'>Giao hoa tận nơi tại {site.city}</h2>
+        <ul className='chip-list'>
+          {areas.map((a) => (
+            <li key={a.slug}><Link href={areaPath(a)}>Shop hoa tươi {a.name}</Link></li>
+          ))}
+        </ul>
+        <div style={{ marginTop: 20 }}><ContactBox /></div>
       </section>
 
       <section className='section container' aria-labelledby='blog'>

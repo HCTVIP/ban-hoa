@@ -3,6 +3,7 @@ import { absoluteUrl } from '@/config/site'
 import { categories } from '@/data/categories'
 import { productImage, products } from '@/data/products'
 import { posts } from '@/data/posts'
+import { areaPath, areas } from '@/data/areas'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latest = products.reduce((d, p) => (p.updatedAt > d ? p.updatedAt : d), '2026-01-01')
@@ -15,12 +16,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.9
     })),
+    { url: absoluteUrl('/khu-vuc-giao-hoa'), lastModified: latest, changeFrequency: 'monthly', priority: 0.7 },
+    ...areas.map((a) => ({
+      url: absoluteUrl(areaPath(a)),
+      lastModified: latest,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8
+    })),
     ...products.map((p) => ({
       url: absoluteUrl(`/san-pham/${p.slug}`),
       lastModified: p.updatedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
-      images: [absoluteUrl(productImage(p.slug))]
+      images: [productImage(p.slug, 1200)]
     })),
     { url: absoluteUrl('/blog'), lastModified: latest, changeFrequency: 'weekly', priority: 0.6 },
     ...posts.map((p) => ({

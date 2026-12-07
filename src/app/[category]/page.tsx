@@ -7,23 +7,43 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ProductCard } from '@/components/ProductCard'
 import { JsonLd } from '@/components/JsonLd'
 import { faqJsonLd, itemListJsonLd, pageMeta } from '@/lib/seo'
+import { areaPath, areas, getAreaByParam } from '@/data/areas'
+import { AreaPage } from '@/components/AreaPage'
+import { approvedReviews } from '@/lib/db'
+import { site } from '@/config/site'
 
-export const dynamicParams = false
+// dynamicParams mặc định (true): slug lạ -> notFound(). Không dùng false vì lỗi NoFallbackError khi revalidatePath (Next 15)
+export const revalidate = 600
 
 export function generateStaticParams() {
-  return categories.map((c) => ({ category: c.slug }))
+  return [
+    ...categories.map((c) => ({ category: c.slug })),
+    ...areas.map((a) => ({ category: areaPath(a).slice(1) }))
+  ]
 }
 
 type Props = { params: Promise<{ category: string }> }
 
 export async function generateMetadata({ params }: Props) {
-  const c = getCategory((await params).category)
+  const param = (await params).category
+  const area = getAreaByParam(param)
+  if (area) {
+    return pageMeta({
+      title: `Shop hoa tươi ${area.name} – Giao hoa nhanh ${area.eta}`,
+      description: `Shop hoa tươi ${area.name}, ${site.city}: hoa sinh nhật, khai trương, tình yêu, chia buồn, lan hồ điệp. Giao tận nơi ${area.eta}, miễn phí từ 500K. Gọi ${site.phone}.`,
+      path: areaPath(area)
+    })
+  }
+  const c = getCategory(param)
   if (!c) return {}
   return pageMeta({ title: c.seoTitle, description: c.metaDescription, path: `/${c.slug}` })
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const c = getCategory((await params).category)
+  const param = (await params).category
+  const area = getAreaByParam(param)
+  if (area) return <AreaPage area={area} reviews={await approvedReviews(undefined, 6)} />
+  const c = getCategory(param)
   if (!c) notFound()
   const items = productsByCategory(c.slug)
   const related = posts.filter((p) => p.related.includes(c.slug))

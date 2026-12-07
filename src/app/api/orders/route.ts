@@ -1,4 +1,5 @@
-import { randomBytes, timingSafeEqual } from 'crypto'
+import { randomBytes } from 'crypto'
+import { isAdmin } from '@/lib/auth'
 import { getProduct } from '@/data/products'
 import { site } from '@/config/site'
 import { insertOrder, listOrders } from '@/lib/db'
@@ -86,16 +87,7 @@ export async function POST(req: Request) {
   return Response.json({ code, total: subtotal + shipping_fee }, { status: 201 })
 }
 
-function authorized(req: Request) {
-  const token = process.env.ADMIN_TOKEN
-  const given = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '')
-  if (!token || !given) return false
-  const a = Buffer.from(token)
-  const b = Buffer.from(given)
-  return a.length === b.length && timingSafeEqual(a, b)
-}
-
 export async function GET(req: Request) {
-  if (!authorized(req)) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!isAdmin(req)) return Response.json({ error: 'Unauthorized' }, { status: 401 })
   return Response.json({ orders: await listOrders() })
 }

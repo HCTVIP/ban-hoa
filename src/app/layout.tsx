@@ -43,6 +43,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang='vi'>
+      <head>
+        <link rel='preconnect' href='https://images.unsplash.com' crossOrigin='' />
+        <link rel='dns-prefetch' href='https://images.unsplash.com' />
+      </head>
       <body>
         <a href='#main' className='skip'>Bỏ qua tới nội dung</a>
         <CartProvider>
