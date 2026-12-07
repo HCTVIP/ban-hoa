@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { formatPrice, site } from '@/config/site'
 import { getCategory } from '@/data/categories'
-import { getProduct, productImage, products, productsByCategory } from '@/data/products'
+import { productImage, seedProducts } from '@/data/products'
+import { getProduct, productsByCategory } from '@/lib/catalog'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ProductCard } from '@/components/ProductCard'
 import { JsonLd } from '@/components/JsonLd'
@@ -16,13 +17,13 @@ import { Reviews, Stars } from '@/components/reviews/Reviews'
 export const revalidate = 300
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }))
+  return seedProducts.map((p) => ({ slug: p.slug }))
 }
 
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
-  const p = getProduct((await params).slug)
+  const p = await getProduct((await params).slug)
   if (!p) return {}
   const meta = pageMeta({
     title: `${p.name} – ${formatPrice(p.price)}`,
@@ -33,10 +34,10 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ProductPage({ params }: Props) {
-  const p = getProduct((await params).slug)
+  const p = await getProduct((await params).slug)
   if (!p) notFound()
   const c = getCategory(p.category)!
-  const related = productsByCategory(p.category).filter((x) => x.slug !== p.slug)
+  const related = (await productsByCategory(p.category)).filter((x) => x.slug !== p.slug)
   const [reviews, stats] = await Promise.all([approvedReviews(p.slug), reviewStats(p.slug)])
 
   return (
@@ -49,7 +50,7 @@ export default async function ProductPage({ params }: Props) {
       />
       <article className='pdp'>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={productImage(p.slug, 900)} srcSet={`${productImage(p.slug, 600)} 600w, ${productImage(p.slug, 900)} 900w`} sizes='(max-width: 860px) 100vw, 560px' alt={`${p.name} – ${c.name} ${site.city}`} width={600} height={600} fetchPriority='high' />
+        <img src={productImage(p, 900)} srcSet={`${productImage(p, 600)} 600w, ${productImage(p, 900)} 900w`} sizes='(max-width: 860px) 100vw, 560px' alt={`${p.name} – ${c.name} ${site.city}`} width={600} height={600} fetchPriority='high' />
         <div>
           <h1>{p.name}</h1>
           {stats.count > 0 && (

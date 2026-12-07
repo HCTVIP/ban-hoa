@@ -10,13 +10,22 @@ export interface Product {
   details: string
   flowers: string[]
   size: string
-  /** ID ảnh Unsplash (ảnh minh hoạ, giấy phép Unsplash). Thay bằng ảnh thật của shop khi có. */
-  photo: string
+  /** ID ảnh Unsplash (ảnh minh hoạ). Dùng khi chưa tải ảnh thật lên (imageId). */
+  photo?: string
+  /** ID ảnh shop tự tải lên qua trang quản trị (lưu trong DB) */
+  imageId?: number
   featured?: boolean
+  /** false = ẩn khỏi website */
+  active?: boolean
+  sort?: number
   updatedAt: string
 }
 
-export const products: Product[] = [
+/**
+ * Dữ liệu sản phẩm BAN ĐẦU – chỉ dùng để nạp vào DB lần đầu (và khi build/dev không có DB).
+ * Sau khi deploy, quản lý sản phẩm tại /quan-tri. Đọc sản phẩm qua src/lib/catalog.ts.
+ */
+export const seedProducts: Product[] = [
   // ---- Hoa sinh nhật ----
   {
     slug: 'bo-hoa-huong-duong-nang-mai',
@@ -272,14 +281,10 @@ export const products: Product[] = [
   }
 ]
 
-export const getProduct = (slug: string) => products.find((p) => p.slug === slug)
-export const productsByCategory = (slug: string) => products.filter((p) => p.category === slug)
-export const featuredProducts = () => products.filter((p) => p.featured)
-/** URL ảnh sản phẩm qua CDN Unsplash (tự resize, WebP/AVIF) */
+/** URL ảnh Unsplash (tự resize, WebP/AVIF) */
 export const photoUrl = (id: string, w = 600, h = w) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`
 
-export const productImage = (slug: string, w = 600) => {
-  const p = getProduct(slug)
-  return p ? photoUrl(p.photo, w) : ""
-}
+/** URL ảnh sản phẩm: ảnh shop tải lên nếu có, nếu không dùng ảnh Unsplash */
+export const productImage = (p: Pick<Product, "slug" | "photo" | "imageId">, w = 600) =>
+  p.imageId ? `/anh/${p.imageId}-${p.slug}.webp?w=${w}` : p.photo ? photoUrl(p.photo, w) : "/icon.svg"

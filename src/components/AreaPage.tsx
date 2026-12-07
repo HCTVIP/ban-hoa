@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { formatPrice, site } from '@/config/site'
 import { areaPath, areas, type Area } from '@/data/areas'
 import { categories } from '@/data/categories'
-import { productsByCategory } from '@/data/products'
+import type { Product } from '@/data/products'
 import { Breadcrumbs } from './Breadcrumbs'
 import { ProductCard } from './ProductCard'
 import { JsonLd } from './JsonLd'
@@ -58,7 +58,7 @@ export function areaFaqs(a: Area) {
   ]
 }
 
-export function AreaPage({ area, reviews }: { area: Area; reviews: ReviewRecord[] }) {
+export function AreaPage({ area, reviews, products }: { area: Area; reviews: ReviewRecord[]; products: Product[] }) {
   const path = areaPath(area)
   const faqs = areaFaqs(area)
   return (
@@ -75,7 +75,7 @@ export function AreaPage({ area, reviews }: { area: Area; reviews: ReviewRecord[
       <UspGrid title={`Vì sao nên đặt hoa tại ${site.name}?`} />
 
       {categories.map((c) => {
-        const items = productsByCategory(c.slug).slice(0, 4)
+        const items = products.filter((p) => p.category === c.slug).slice(0, 4)
         if (!items.length) return null
         return (
           <section key={c.slug} className='section' aria-labelledby={`c-${c.slug}`}>

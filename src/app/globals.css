@@ -191,3 +191,29 @@ h3 { font-size: 1.05rem; }
 .tabs button { font: inherit; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
 .tabs button[aria-selected='true'] { background: var(--pink); color: #fff; border-color: var(--pink); }
 .hero img { aspect-ratio: 9 / 7; object-fit: cover; width: 100%; }
+
+/* ===== Quản trị ===== */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.admin .table td { vertical-align: top; }
+.admin-login { max-width: 380px; margin: 40px auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.admin-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 12px 0; }
+.admin-toolbar .field { margin: 0; }
+.admin-toolbar .grow { flex: 1; min-width: 200px; }
+.admin-products img { border-radius: 8px; object-fit: cover; display: block; }
+.admin-products tr.inactive td { opacity: .55; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: .75rem; background: var(--pink-soft); color: var(--pink-dark); }
+.tag-muted { background: #f2f2f2; color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.ok { color: var(--green); font-weight: 600; }
+.admin-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 12px; }
+.admin-form-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+.img-drop { width: 100%; aspect-ratio: 1; border: 2px dashed var(--line); border-radius: 12px; display: grid; place-items: center; overflow: hidden; background: var(--pink-soft); margin-bottom: 8px; }
+.img-drop img { width: 100%; height: 100%; object-fit: cover; }
+.status { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); font: inherit; }
+.status-new { background: #fff6dd; }
+.status-confirmed { background: #e8f1ff; }
+.status-delivering { background: #efe8ff; }
+.status-done { background: #e6f5e8; }
+.status-cancelled { background: #f2f2f2; color: var(--muted); }
+@media (max-width: 860px) { .admin-form-grid { grid-template-columns: 1fr; } }

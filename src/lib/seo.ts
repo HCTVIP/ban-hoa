@@ -101,7 +101,7 @@ export function productJsonLd(
     '@id': `${url}#product`,
     name: p.name,
     description: `${p.short} ${p.details}`,
-    image: [productImage(p.slug, 1200), absoluteUrl(`/san-pham/${p.slug}/opengraph-image`)],
+    image: [absoluteUrl(productImage(p, 1200)), absoluteUrl(`/san-pham/${p.slug}/opengraph-image`)],
     sku: p.slug,
     category: categoryName,
     brand: { '@type': 'Brand', name: site.name },

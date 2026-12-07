@@ -32,10 +32,25 @@ npm run build && npm start   # chạy bản production
 | GET | `/api/health` | Kiểm tra server + DB |
 | GET | `/api/products`, `/api/products/:slug` | Danh mục, sản phẩm |
 | POST | `/api/orders` | Tạo đơn (giá tính lại ở server) |
-| GET | `/api/orders` | Danh sách đơn, header `Authorization: Bearer <ADMIN_TOKEN>` |
+| GET | `/api/orders` | Danh sách đơn (admin) |
+| PATCH | `/api/orders/:code` | Đổi trạng thái đơn (admin) |
+| POST | `/api/admin/login`, `/api/admin/logout` | Đăng nhập/đăng xuất (cookie httpOnly) |
+| GET/POST | `/api/admin/products` | Danh sách (cả sản phẩm ẩn) / thêm sản phẩm (admin) |
+| PUT/DELETE | `/api/admin/products/:slug` | Sửa / xoá sản phẩm (admin) |
+| POST | `/api/admin/images` | Tải ảnh (multipart `file`), tự cắt vuông, nén WebP (admin) |
+| GET | `/anh/<id>-<slug>.webp?w=600` | Ảnh sản phẩm đã tải lên |
 | POST | `/api/contact` | Gửi liên hệ |
 
-Trang xem đơn: `/quan-tri` (nhập `ADMIN_TOKEN`, xem trong Render → Environment).
+API admin nhận cookie phiên hoặc header `Authorization: Bearer <ADMIN_TOKEN>`.
+
+## Trang quản trị `/quan-tri`
+
+- Đăng nhập bằng mật khẩu = biến `ADMIN_TOKEN` (Render → service `ban-hoa` → Environment). Đổi giá trị này là mọi phiên cũ bị đăng xuất.
+- **Sản phẩm**: thêm / sửa / ẩn / xoá, tải ảnh, giá bán + giá gốc, nổi bật, thứ tự. Đường dẫn tự tạo từ tên tiếng Việt.
+- **Đơn hàng**: lọc và đổi trạng thái (Mới → Đã xác nhận → Đang giao → Hoàn thành / Đã huỷ).
+- **Đánh giá**: duyệt / ẩn / xoá. Chỉ đánh giá đã duyệt mới hiện trên web và JSON-LD.
+- Sản phẩm và ảnh lưu trong PostgreSQL (bảng `products`, `images`). Lần chạy đầu, 18 sản phẩm mẫu được nạp sẵn.
+- Lưu xong, trang chủ, danh mục, trang sản phẩm, khu vực và sitemap được làm mới ngay.
 
 ## SEO đã làm
 

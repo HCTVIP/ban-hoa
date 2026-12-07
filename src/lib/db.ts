@@ -1,6 +1,7 @@
 import { Pool } from 'pg'
 import { promises as fs } from 'fs'
 import path from 'path'
+import { seedProducts, type Product } from '@/data/products'
 
 /**
  * Lớp lưu trữ:
@@ -46,6 +47,36 @@ async function ensureSchema(p: Pool) {
           created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
         );
         CREATE INDEX IF NOT EXISTS reviews_product_idx ON reviews (product_slug, approved);
+        CREATE TABLE IF NOT EXISTS products (
+          slug        TEXT PRIMARY KEY,
+          name        TEXT NOT NULL,
+          category    TEXT NOT NULL,
+          price       INTEGER NOT NULL,
+          old_price   INTEGER,
+          short       TEXT NOT NULL DEFAULT ,
+          details     TEXT NOT NULL DEFAULT ,
+          flowers     JSONB NOT NULL DEFAULT [],
+          size        TEXT NOT NULL DEFAULT ,
+          photo       TEXT,
+          image_id    INTEGER,
+          featured    BOOLEAN NOT NULL DEFAULT false,
+          active      BOOLEAN NOT NULL DEFAULT true,
+          sort        INTEGER NOT NULL DEFAULT 0,
+          updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+        CREATE INDEX IF NOT EXISTS products_category_idx ON products (category, active);
+        CREATE TABLE IF NOT EXISTS images (
+          id          SERIAL PRIMARY KEY,
+          mime        TEXT NOT NULL,
+          data        BYTEA NOT NULL,
+          width       INTEGER,
+          height      INTEGER,
+          created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+        CREATE TABLE IF NOT EXISTS settings (
+          key    TEXT PRIMARY KEY,
+          value  TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS contacts (
           id          SERIAL PRIMARY KEY,
           name        TEXT NOT NULL,
@@ -54,7 +85,7 @@ async function ensureSchema(p: Pool) {
           created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
         );
       `)
-      .then(() => undefined)
+      .then(() => seedOnce(p))
       .catch((e) => {
         schemaReady = null
         throw e
@@ -227,4 +258,143 @@ export async function deleteReview(id: number) {
   }
   await ensureSchema(p)
   await p.query("DELETE FROM reviews WHERE id = $1", [id])
+}
+
+// ---------------- Sản phẩm & ảnh ----------------
+
+/** Nạp sản phẩm mẫu vào DB đúng 1 lần (xoá sản phẩm mẫu sau đó sẽ không bị nạp lại) */
+async function seedOnce(p: Pool) {
+  const { rowCount } = await p.query("SELECT 1 FROM settings WHERE key = 'products_seeded'")
+  if (rowCount) return
+  for (const [i, x] of seedProducts.entries()) {
+    await p.query(
+      `INSERT INTO products (slug, name, category, price, old_price, short, details, flowers, size, photo, featured, active, sort, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true,$12,$13) ON CONFLICT (slug) DO NOTHING`,
+      [x.slug, x.name, x.category, x.price, x.oldPrice ?? null, x.short, x.details, JSON.stringify(x.flowers), x.size, x.photo ?? null, Boolean(x.featured), i, x.updatedAt]
+    )
+  }
+  await p.query("INSERT INTO settings (key, value) VALUES ('products_seeded', now()::text) ON CONFLICT DO NOTHING")
+}
+
+interface ProductRow {
+  slug: string; name: string; category: string; price: number; old_price: number | null; short: string; details: string
+  flowers: string[]; size: string; photo: string | null; image_id: number | null; featured: boolean; active: boolean; sort: number; updated_at: string | Date
+}
+
+const toProduct = (r: ProductRow): Product => ({
+  slug: r.slug,
+  name: r.name,
+  category: r.category as Product["category"],
+  price: r.price,
+  oldPrice: r.old_price ?? undefined,
+  short: r.short,
+  details: r.details,
+  flowers: r.flowers || [],
+  size: r.size,
+  photo: r.photo ?? undefined,
+  imageId: r.image_id ?? undefined,
+  featured: r.featured,
+  active: r.active,
+  sort: r.sort,
+  updatedAt: new Date(r.updated_at).toISOString().slice(0, 10)
+})
+
+/** File dự phòng khi dev local không có DB */
+async function fileProducts(): Promise<Product[]> {
+  const rows = await readJson<Product>("products.json")
+  if (rows.length) return rows
+  const seeded = seedProducts.map((x, i) => ({ ...x, active: true, sort: i }))
+  await writeJson("products.json", seeded)
+  return seeded
+}
+
+export const isBuildPhase = () => process.env.NEXT_PHASE === "phase-production-build"
+export const hasDb = () => Boolean(process.env.DATABASE_URL)
+
+export async function dbListProducts(includeInactive = false): Promise<Product[]> {
+  const p = getPool()
+  const list = p
+    ? (await ensureSchema(p), (await p.query<ProductRow>("SELECT * FROM products ORDER BY sort ASC, updated_at DESC")).rows.map(toProduct))
+    : (await fileProducts()).slice().sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+  return includeInactive ? list : list.filter((x) => x.active !== false)
+}
+
+export async function dbSaveProduct(x: Product, originalSlug?: string) {
+  const p = getPool()
+  const now = new Date().toISOString()
+  if (!p) {
+    const rows = await fileProducts()
+    const key = originalSlug || x.slug
+    const idx = rows.findIndex((r) => r.slug === key)
+    const next = { ...x, updatedAt: now.slice(0, 10) }
+    if (idx >= 0) rows[idx] = next
+    else rows.unshift(next)
+    await writeJson("products.json", rows)
+    return
+  }
+  await ensureSchema(p)
+  const vals = [x.slug, x.name, x.category, x.price, x.oldPrice ?? null, x.short, x.details, JSON.stringify(x.flowers), x.size, x.photo ?? null, x.imageId ?? null, Boolean(x.featured), x.active !== false, x.sort ?? 0]
+  if (originalSlug) {
+    await p.query(
+      `UPDATE products SET slug=$1, name=$2, category=$3, price=$4, old_price=$5, short=$6, details=$7, flowers=$8, size=$9, photo=$10,
+       image_id=$11, featured=$12, active=$13, sort=$14, updated_at=now() WHERE slug=$15`,
+      [...vals, originalSlug]
+    )
+  } else {
+    await p.query(
+      `INSERT INTO products (slug, name, category, price, old_price, short, details, flowers, size, photo, image_id, featured, active, sort)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+      vals
+    )
+  }
+}
+
+export async function dbDeleteProduct(slug: string) {
+  const p = getPool()
+  if (!p) {
+    await writeJson("products.json", (await fileProducts()).filter((r) => r.slug !== slug))
+    return
+  }
+  await ensureSchema(p)
+  await p.query("DELETE FROM products WHERE slug = $1", [slug])
+}
+
+export async function dbInsertImage(img: { mime: string; data: Buffer; width?: number; height?: number }): Promise<number> {
+  const p = getPool()
+  if (!p) {
+    const meta = await readJson<{ id: number; mime: string }>("images.json")
+    const id = meta.reduce((m, x) => Math.max(m, x.id), 0) + 1
+    await fs.mkdir(path.join(dataDir, "images"), { recursive: true })
+    await fs.writeFile(path.join(dataDir, "images", `${id}.bin`), img.data)
+    await appendJson("images.json", { id, mime: img.mime })
+    return id
+  }
+  await ensureSchema(p)
+  const { rows } = await p.query("INSERT INTO images (mime, data, width, height) VALUES ($1, $2, $3, $4) RETURNING id", [img.mime, img.data, img.width ?? null, img.height ?? null])
+  return rows[0].id
+}
+
+export async function dbGetImage(id: number): Promise<{ mime: string; data: Buffer } | null> {
+  const p = getPool()
+  if (!p) {
+    const meta = (await readJson<{ id: number; mime: string }>("images.json")).find((x) => x.id === id)
+    if (!meta) return null
+    return { mime: meta.mime, data: await fs.readFile(path.join(dataDir, "images", `${id}.bin`)) }
+  }
+  await ensureSchema(p)
+  const { rows } = await p.query("SELECT mime, data FROM images WHERE id = $1", [id])
+  return rows[0] || null
+}
+
+export const ORDER_STATUSES = ["new", "confirmed", "delivering", "done", "cancelled"] as const
+
+export async function updateOrderStatus(code: string, status: string) {
+  const p = getPool()
+  if (!p) {
+    const rows = await readJson<OrderRecord>("orders.json")
+    await writeJson("orders.json", rows.map((r) => (r.code === code ? { ...r, status } : r)))
+    return
+  }
+  await ensureSchema(p)
+  await p.query("UPDATE orders SET status = $2 WHERE code = $1", [code, status])
 }

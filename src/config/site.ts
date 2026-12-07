@@ -35,6 +35,7 @@ export const site = {
   heroPhoto: '1494336956603-39a3641efa1c'
 } as const
 
-export const absoluteUrl = (path = '/') => `${site.url}${path.startsWith('/') ? path : `/${path}`}`
+export const absoluteUrl = (path = '/') =>
+  /^https?:\/\//.test(path) ? path : `${site.url}${path.startsWith('/') ? path : `/${path}`}`
 
 export const formatPrice = (n: number) => `${new Intl.NumberFormat('vi-VN').format(n)}₫`

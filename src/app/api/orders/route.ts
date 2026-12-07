@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto'
 import { isAdmin } from '@/lib/auth'
-import { getProduct } from '@/data/products'
+import { getProducts } from '@/lib/catalog'
 import { site } from '@/config/site'
 import { insertOrder, listOrders } from '@/lib/db'
 import { clean, clientIp, isEmail, isIsoDate, isVnPhone, normalizePhone, rateLimited, todayVn } from '@/lib/validate'
@@ -59,11 +59,13 @@ export async function POST(req: Request) {
   else if (!isIsoDate(customer.deliveryDate) || customer.deliveryDate < todayVn()) errors.deliveryDate = 'Ngày giao không hợp lệ'
   if (!TIME_SLOTS.includes(customer.deliveryTime)) errors.deliveryTime = required
 
+  const catalog = await getProducts()
   const rawItems = Array.isArray(body.items) ? body.items.slice(0, 30) : []
   const items = rawItems
     .map((it) => {
       const r = it as Record<string, unknown>
-      const p = getProduct(clean(r.slug, 120))
+      const slug = clean(r.slug, 120)
+      const p = catalog.find((x) => x.slug === slug)
       const qty = Math.min(20, Math.max(1, Math.floor(Number(r.qty) || 0)))
       return p ? { slug: p.slug, name: p.name, price: p.price, qty } : null
     })

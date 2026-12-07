@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { formatPrice, site } from '@/config/site'
 import { categories } from '@/data/categories'
-import { featuredProducts, photoUrl, productImage, productsByCategory } from '@/data/products'
+import { photoUrl, productImage } from '@/data/products'
+import { featuredProducts, getProducts } from '@/lib/catalog'
 import { posts } from '@/data/posts'
 import { ProductCard } from '@/components/ProductCard'
 import { JsonLd } from '@/components/JsonLd'
@@ -24,8 +25,10 @@ const homeFaqs = [
   { q: 'Có gửi ảnh hoa trước khi giao không?', a: 'Có. Shop gửi ảnh thực tế qua Zalo trước khi giao để bạn kiểm tra.' }
 ]
 
-export default function HomePage() {
-  const featured = featuredProducts()
+export const revalidate = 600
+
+export default async function HomePage() {
+  const [featured, all] = await Promise.all([featuredProducts(), getProducts()])
   return (
     <>
       <section className='hero'>
@@ -60,11 +63,11 @@ export default function HomePage() {
         <h2 id='cats'>Danh mục hoa tươi</h2>
         <div className='cat-grid'>
           {categories.map((c) => {
-            const first = productsByCategory(c.slug)[0]
+            const first = all.find((p) => p.category === c.slug)
             return (
               <Link key={c.slug} href={`/${c.slug}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {first && <img src={productImage(first.slug, 300)} alt={c.name} width={300} height={300} loading='lazy' />}
+                {first && <img src={productImage(first, 300)} alt={c.name} width={300} height={300} loading='lazy' />}
                 {c.name}
               </Link>
             )

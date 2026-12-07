@@ -1,11 +1,15 @@
 import type { MetadataRoute } from 'next'
 import { absoluteUrl } from '@/config/site'
 import { categories } from '@/data/categories'
-import { productImage, products } from '@/data/products'
+import { productImage } from '@/data/products'
+import { getProducts } from '@/lib/catalog'
 import { posts } from '@/data/posts'
 import { areaPath, areas } from '@/data/areas'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getProducts()
   const latest = products.reduce((d, p) => (p.updatedAt > d ? p.updatedAt : d), '2026-01-01')
   return [
     { url: absoluteUrl('/'), lastModified: latest, changeFrequency: 'daily', priority: 1 },
@@ -28,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: p.updatedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
-      images: [productImage(p.slug, 1200)]
+      images: [absoluteUrl(productImage(p, 1200))]
     })),
     { url: absoluteUrl('/blog'), lastModified: latest, changeFrequency: 'weekly', priority: 0.6 },
     ...posts.map((p) => ({

@@ -1,6 +1,6 @@
 import { site } from '@/config/site'
 import { categories } from '@/data/categories'
-import { productsByCategory } from '@/data/products'
+import { getProducts } from '@/lib/catalog'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ProductCard } from '@/components/ProductCard'
 import { pageMeta } from '@/lib/seo'
@@ -12,7 +12,10 @@ export const metadata = pageMeta({
   path: '/san-pham'
 })
 
-export default function ProductsPage() {
+export const revalidate = 600
+
+export default async function ProductsPage() {
+  const all = await getProducts()
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Tất cả mẫu hoa', path: '/san-pham' }]} />
@@ -21,7 +24,7 @@ export default function ProductsPage() {
         <section key={c.slug} className='section' aria-labelledby={`h-${c.slug}`}>
           <h2 id={`h-${c.slug}`}><Link href={`/${c.slug}`}>{c.name}</Link></h2>
           <div className='grid'>
-            {productsByCategory(c.slug).map((p) => <ProductCard key={p.slug} p={p} />)}
+            {all.filter((p) => p.category === c.slug).map((p) => <ProductCard key={p.slug} p={p} />)}
           </div>
         </section>
       ))}

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { categories, getCategory } from '@/data/categories'
-import { productsByCategory } from '@/data/products'
+import { getProducts, productsByCategory } from '@/lib/catalog'
 import { posts } from '@/data/posts'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ProductCard } from '@/components/ProductCard'
@@ -42,10 +42,10 @@ export async function generateMetadata({ params }: Props) {
 export default async function CategoryPage({ params }: Props) {
   const param = (await params).category
   const area = getAreaByParam(param)
-  if (area) return <AreaPage area={area} reviews={await approvedReviews(undefined, 6)} />
+  if (area) return <AreaPage area={area} reviews={await approvedReviews(undefined, 6)} products={await getProducts()} />
   const c = getCategory(param)
   if (!c) notFound()
-  const items = productsByCategory(c.slug)
+  const items = await productsByCategory(c.slug)
   const related = posts.filter((p) => p.related.includes(c.slug))
 
   return (

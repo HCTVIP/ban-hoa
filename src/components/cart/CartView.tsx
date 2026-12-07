@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { formatPrice, site } from '@/config/site'
-import { getProduct, productImage } from '@/data/products'
+import { productImage, type Product } from '@/data/products'
 import { useCart } from './CartProvider'
 
 const TIME_SLOTS = ['07:00-09:00', '09:00-11:00', '11:00-13:00', '13:00-15:00', '15:00-17:00', '17:00-19:00', '19:00-21:00']
@@ -28,13 +28,21 @@ export function CartView() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitting, setSubmitting] = useState(false)
   const [serverError, setServerError] = useState('')
+  const [catalog, setCatalog] = useState<Product[] | null>(null)
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then((r) => r.json())
+      .then((j) => setCatalog(j.products || []))
+      .catch(() => setCatalog([]))
+  }, [])
 
   const lines = useMemo(
     () =>
       items
-        .map((i) => ({ ...i, product: getProduct(i.slug) }))
+        .map((i) => ({ ...i, product: catalog?.find((p) => p.slug === i.slug) }))
         .filter((l): l is typeof l & { product: NonNullable<typeof l.product> } => Boolean(l.product)),
-    [items]
+    [items, catalog]
   )
   const subtotal = lines.reduce((s, l) => s + l.product.price * l.qty, 0)
   const shipping = subtotal >= site.shipping.freeFrom || subtotal === 0 ? 0 : site.shipping.fee
@@ -74,7 +82,7 @@ export function CartView() {
     }
   }
 
-  if (!ready) return <p>Đang tải giỏ hàng…</p>
+  if (!ready || !catalog) return <p>Đang tải giỏ hàng…</p>
 
   if (!lines.length) {
     return (
@@ -111,7 +119,7 @@ export function CartView() {
           {lines.map((l) => (
             <li key={l.slug}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={productImage(l.slug, 160)} alt={l.product.name} width={80} height={80} />
+              <img src={productImage(l.product, 160)} alt={l.product.name} width={80} height={80} />
               <div>
                 <Link href={`/san-pham/${l.slug}`}>{l.product.name}</Link>
                 <p className='price'>{formatPrice(l.product.price)}</p>

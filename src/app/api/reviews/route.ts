@@ -1,4 +1,4 @@
-import { getProduct } from '@/data/products'
+import { getProduct } from '@/lib/catalog'
 import { isAdmin } from '@/lib/auth'
 import { allReviews, approvedReviews, insertReview } from '@/lib/db'
 import { clean, clientIp, rateLimited } from '@/lib/validate'
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   if (clean(body.website)) return Response.json({ ok: true }, { status: 201 })
 
   const slug = clean(body.product, 120)
-  const product_slug = slug && getProduct(slug) ? slug : null
+  const product_slug = slug && (await getProduct(slug)) ? slug : null
   const name = clean(body.name, 60)
   const content = clean(body.content, 1000)
   const rating = Math.round(Number(body.rating))
