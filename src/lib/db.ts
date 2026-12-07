@@ -265,16 +265,21 @@ export async function deleteReview(id: number) {
 /**
  * Nạp sản phẩm vào DB, mỗi phiên bản dữ liệu đúng 1 lần (xoá sản phẩm sau đó sẽ không bị nạp lại).
  * v2: thêm sản phẩm thật của shop, ẩn (không xoá) sản phẩm mẫu đã thay thế.
+ * v3: thêm bánh sinh nhật, mâm quả cưới (chỉ nạp 2 danh mục mới nếu DB đã có v2).
  */
-const SEED_VERSION = 'products_seeded_v2'
+const SEED_VERSION = 'products_seeded_v3'
+const V3_CATEGORIES = ['banh-sinh-nhat', 'mam-qua-cuoi']
+const hasSetting = async (p: Pool, key: string) => Boolean((await p.query('SELECT 1 FROM settings WHERE key = $1', [key])).rowCount)
 async function seedOnce(p: Pool) {
-  const { rowCount } = await p.query('SELECT 1 FROM settings WHERE key = $1', [SEED_VERSION])
-  if (rowCount) return
-  const { rowCount: hadV1 } = await p.query("SELECT 1 FROM settings WHERE key = 'products_seeded'")
-  if (hadV1) {
+  if (await hasSetting(p, SEED_VERSION)) return
+  const hadV1 = await hasSetting(p, 'products_seeded')
+  const hadV2 = await hasSetting(p, 'products_seeded_v2')
+  if (hadV1 && !hadV2) {
     await p.query('UPDATE products SET active = false WHERE slug = ANY($1::text[])', [retiredSampleSlugs])
   }
-  for (const [i, x] of seedProducts.entries()) {
+  const toInsert = hadV2 ? seedProducts.filter((x) => V3_CATEGORIES.includes(x.category)) : seedProducts
+  for (const x of toInsert) {
+    const i = seedProducts.indexOf(x)
     await p.query(
       `INSERT INTO products (slug, name, category, price, old_price, short, details, flowers, size, photo, featured, active, sort, updated_at)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true,$12,$13) ON CONFLICT (slug) DO NOTHING`,
@@ -282,7 +287,9 @@ async function seedOnce(p: Pool) {
     )
   }
   await p.query("INSERT INTO settings (key, value) VALUES ('products_seeded', now()::text) ON CONFLICT DO NOTHING")
-  await p.query('INSERT INTO settings (key, value) VALUES ($1, now()::text) ON CONFLICT DO NOTHING', [SEED_VERSION])
+  for (const key of ['products_seeded_v2', SEED_VERSION]) {
+    await p.query('INSERT INTO settings (key, value) VALUES ($1, now()::text) ON CONFLICT DO NOTHING', [key])
+  }
 }
 
 interface ProductRow {

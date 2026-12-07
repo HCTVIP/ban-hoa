@@ -21,7 +21,11 @@ export function Header() {
         <div className='container'>
           <span>Giao hoa 2 giờ nội thành {site.city}</span>
           <span className='topbar-mid'>Miễn phí giao cho đơn từ {formatPrice(site.shipping.freeFrom)}</span>
-          <a href={`tel:${site.phoneE164}`}>Hotline {site.phone}</a>
+          <span className='topbar-links'>
+            <Link href='/khu-vuc-giao-hoa' className='topbar-nav'>Khu vực giao</Link>
+            <Link href='/blog' className='topbar-nav'>Cẩm nang</Link>
+            <a href={`tel:${site.phoneE164}`}>Hotline {site.phone}</a>
+          </span>
         </div>
       </div>
       <div className='header-bar'>
@@ -33,15 +37,15 @@ export function Header() {
               <span className='logo-sub'>Atelier hoa tươi · từ {site.foundingYear}</span>
             </span>
           </Link>
-          <nav aria-label='Danh mục hoa' className='nav'>
+          <nav aria-label='Danh mục sản phẩm' className='nav'>
             <ul>
               {categories.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/${c.slug}`}>{c.name}</Link>
+                  <Link href={`/${c.slug}`} title={c.name}>{c.navName}</Link>
                 </li>
               ))}
-              <li><Link href='/khu-vuc-giao-hoa'>Khu vực giao</Link></li>
-              <li><Link href='/blog'>Cẩm nang</Link></li>
+              <li className='nav-extra'><Link href='/khu-vuc-giao-hoa'>Khu vực giao</Link></li>
+              <li className='nav-extra'><Link href='/blog'>Cẩm nang</Link></li>
             </ul>
           </nav>
           <div className='header-actions'>

@@ -91,7 +91,7 @@ export default async function HomePage() {
         <div className='section-head'>
           <div>
             <p className='eyebrow'>Chọn theo dịp</p>
-            <h2 id='cats'>Danh mục hoa tươi</h2>
+            <h2 id='cats'>Hoa tươi &amp; quà tặng</h2>
           </div>
           <Link href='/san-pham' className='link-arrow'>Tất cả mẫu hoa <Icon name='arrow' size={16} /></Link>
         </div>
