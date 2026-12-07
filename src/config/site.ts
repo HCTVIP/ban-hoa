@@ -10,8 +10,8 @@ export const site = {
   tagline: 'Shop hoa tươi TP.HCM – giao hoa nhanh trong 2 giờ',
   description:
     'Tiệm Hoa Ban Mai – shop hoa tươi TP.HCM: hoa sinh nhật, khai trương, tình yêu, hoa cưới, lan hồ điệp. Đặt online, giao nhanh 2h, gửi ảnh thật trước giao.',
-  phone: '0900 000 000',
-  phoneE164: '+84900000000',
+  phone: '0919 518 298',
+  phoneE164: '+84919518298',
   /** Zalo nhận đơn của shop */
   zalo: 'https://zalo.me/0919518298',
   zaloPhone: '0919 518 298',
