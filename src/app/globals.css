@@ -126,6 +126,11 @@ p { margin: 0 0 1em; }
 .btn-ghost-light:hover { border-color: #fff; color: #fff; }
 .btn-zalo { background: #0068ff; color: #fff; }
 .btn-zalo:hover { background: #0052cc; color: #fff; }
+.zalo-order { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.zalo-order p { margin: 0 0 12px; }
+.zalo-hint { margin: 8px 0 0 !important; font-size: .9rem; color: var(--ink-2); }
+.zalo-hint:empty { display: none; }
+.zalo-text { width: 100%; margin-top: 8px; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 8px; }
 .link-btn { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
 .link-btn:hover { color: var(--danger); }
 

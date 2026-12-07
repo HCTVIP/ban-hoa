@@ -66,7 +66,7 @@ export function areaFaqs(a: Area) {
     { q: `Phí giao hoa đến ${a.name} là bao nhiêu?`, a: `Miễn phí với đơn từ ${formatPrice(site.shipping.freeFrom)}; đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)}.` },
     { q: `Có giao hoa khai trương, hoa chia buồn gấp tại ${a.name} không?`, a: 'Có. Shop ưu tiên đơn gấp, gọi xác nhận ngay và giao trong khung giờ sớm nhất có thể.' },
     { q: `Cần lưu ý gì khi gửi hoa đến ${a.name}?`, a: a.tip },
-    { q: 'Đặt hoa bằng cách nào?', a: `Chọn mẫu trên website và đặt hàng, hoặc gọi/nhắn Zalo ${site.phone}. Shop gọi xác nhận trước khi cắm hoa.` }
+    { q: 'Đặt hoa bằng cách nào?', a: `Chọn mẫu trên website và đặt hàng, hoặc gọi ${site.phone}, nhắn Zalo ${site.zaloPhone}. Shop gọi xác nhận trước khi cắm hoa.` }
   ]
 }
 
@@ -120,7 +120,7 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
         </p>
         <h2>Cách đặt hoa giao {area.name}</h2>
         <ol>
-          <li>Chọn mẫu hoa trên website và bấm <strong>Đặt hoa ngay</strong>, hoặc gọi/nhắn Zalo {site.phone}.</li>
+          <li>Chọn mẫu hoa trên website và bấm <strong>Đặt hoa ngay</strong>, hoặc gọi {site.phone}, nhắn Zalo {site.zaloPhone}.</li>
           <li>Điền thông tin người nhận tại {area.name}, ngày giờ giao và lời nhắn trên thiệp.</li>
           <li>Shop gọi xác nhận, gửi ảnh hoa thực tế và giao tận nơi.</li>
         </ol>

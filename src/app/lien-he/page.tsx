@@ -19,7 +19,8 @@ export default function ContactPage() {
           <h1>Liên hệ {site.name}</h1>
           <address style={{ fontStyle: 'normal' }}>
             <p><strong>Địa chỉ:</strong> {site.address.street}, {site.address.district}, {site.address.city}</p>
-            <p><strong>Hotline / Zalo:</strong> <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+            <p><strong>Hotline:</strong> <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+            <p><strong>Zalo:</strong> <a href={site.zalo} target='_blank' rel='noopener noreferrer'>{site.zaloPhone}</a></p>
             <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
             <p><strong>Giờ mở cửa:</strong> {site.openingHours.days}, {site.openingHours.opens} – {site.openingHours.closes}</p>
           </address>

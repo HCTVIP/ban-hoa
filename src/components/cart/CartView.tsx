@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { formatPrice, site } from '@/config/site'
 import { productImage, type Product } from '@/data/products'
+import { ZaloSend } from '../ZaloSend'
 import { useCart } from './CartProvider'
 
 const TIME_SLOTS = ['07:00-09:00', '09:00-11:00', '11:00-13:00', '13:00-15:00', '15:00-17:00', '17:00-19:00', '19:00-21:00']
@@ -18,7 +19,7 @@ type Field =
 const REQUIRED: Field[] = ['name', 'phone', 'recipientName', 'recipientPhone', 'address', 'district', 'deliveryDate', 'deliveryTime']
 
 export function CartView() {
-  const { items, ready, setQty, remove, clear } = useCart()
+  const { items, ready, setQty, remove, clear, prune } = useCart()
   const router = useRouter()
   const [form, setForm] = useState<Record<Field, string>>({
     name: '', phone: '', email: '', recipientName: '', recipientPhone: '', address: '',
@@ -33,9 +34,13 @@ export function CartView() {
   useEffect(() => {
     fetch('/api/products')
       .then((r) => r.json())
-      .then((j) => setCatalog(j.products || []))
+      .then((j) => {
+        const list: Product[] = j.products || []
+        setCatalog(list)
+        prune(list.map((p) => p.slug))
+      })
       .catch(() => setCatalog([]))
-  }, [])
+  }, [prune])
 
   const lines = useMemo(
     () =>
@@ -46,6 +51,28 @@ export function CartView() {
   )
   const subtotal = lines.reduce((s, l) => s + l.product.price * l.qty, 0)
   const shipping = subtotal >= site.shipping.freeFrom || subtotal === 0 ? 0 : site.shipping.fee
+
+  /** Tin nhắn Zalo: toàn bộ giỏ hàng + thông tin khách đã điền (nếu có) */
+  const zaloMessage = () => {
+    const origin = typeof window === 'undefined' ? site.url : window.location.origin
+    const rows = lines.map((l, i) => `${i + 1}. ${l.product.name} × ${l.qty} – ${formatPrice(l.product.price * l.qty)}\n   ${origin}/san-pham/${l.slug}`)
+    const info = sameAsSender ? { ...form, recipientName: form.name, recipientPhone: form.phone } : form
+    const extra = [
+      info.name && `Người đặt: ${info.name}${info.phone ? ` – ${info.phone}` : ''}`,
+      info.recipientName && `Người nhận: ${info.recipientName}${info.recipientPhone ? ` – ${info.recipientPhone}` : ''}`,
+      info.address && `Địa chỉ: ${info.address}${info.district ? `, ${info.district}` : ''}`,
+      info.deliveryTime && `Giao: ${info.deliveryDate} ${info.deliveryTime}`,
+      info.cardMessage && `Lời nhắn thiệp: ${info.cardMessage}`,
+      info.note && `Ghi chú: ${info.note}`
+    ].filter(Boolean)
+    return [
+      `Chào ${site.name}, tôi muốn đặt ${lines.reduce((n, l) => n + l.qty, 0)} sản phẩm:`,
+      ...rows,
+      `Tạm tính: ${formatPrice(subtotal)} · Phí giao: ${shipping ? formatPrice(shipping) : 'Miễn phí'}`,
+      `Tổng cộng: ${formatPrice(subtotal + shipping)}`,
+      ...(extra.length ? ['', ...extra] : [])
+    ].join('\n')
+  }
 
   const set = (k: Field) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -65,7 +92,7 @@ export function CartView() {
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ customer: data, items: items.map(({ slug, qty }) => ({ slug, qty })), website: fd.get('website') })
+        body: JSON.stringify({ customer: data, items: lines.map(({ slug, qty }) => ({ slug, qty })), website: fd.get('website') })
       })
       const json = await res.json()
       if (!res.ok) {
@@ -139,6 +166,10 @@ export function CartView() {
           <div className='grand'><dt>Tổng cộng</dt><dd>{formatPrice(subtotal + shipping)}</dd></div>
         </dl>
         <p className='muted'>Miễn phí giao hàng cho đơn từ {formatPrice(site.shipping.freeFrom)} trong nội thành.</p>
+        <div className='zalo-order'>
+          <p><strong>Đặt nhanh qua Zalo</strong> – gửi cả giỏ hàng cho shop qua Zalo {site.zaloPhone}, shop tư vấn và chốt đơn trong chat.</p>
+          <ZaloSend text={zaloMessage} label='Gửi giỏ hàng qua Zalo' className='btn btn-zalo btn-block' />
+        </div>
       </section>
 
       <section aria-labelledby='checkout'>
