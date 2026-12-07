@@ -15,7 +15,7 @@ export const site = {
   /** Zalo nhận đơn của shop */
   zalo: 'https://zalo.me/0919518298',
   zaloPhone: '0919 518 298',
-  email: 'lienhe@example.com',
+  email: 'hoangchitai08c1a@gmail.com',
   address: {
     street: '123 Đường Mẫu, Phường Bến Nghé',
     district: 'Quận 1',
