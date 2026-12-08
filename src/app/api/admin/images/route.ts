@@ -1,4 +1,5 @@
 import sharp from 'sharp'
+import { withErrors } from '@/lib/api-errors'
 import { isAdmin, unauthorized } from '@/lib/auth'
 import { dbInsertImage } from '@/lib/db'
 
@@ -8,7 +9,7 @@ const MAX_BYTES = 10 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif']
 
 /** Nhận ảnh (multipart field "file"), cắt vuông + nén WebP tối đa 1200px rồi lưu vào DB */
-export async function POST(req: Request) {
+export const POST = withErrors(async function POST(req: Request) {
   if (!isAdmin(req)) return unauthorized()
   let file: File | null = null
   try {
@@ -31,4 +32,4 @@ export async function POST(req: Request) {
     console.error('upload image failed', e)
     return Response.json({ error: 'Không đọc được ảnh, hãy thử ảnh JPG hoặc PNG khác' }, { status: 422 })
   }
-}
+})

@@ -1,4 +1,5 @@
 import { isAdmin, unauthorized } from '@/lib/auth'
+import { withErrors } from '@/lib/api-errors'
 import { dbDeleteProduct, dbListProducts, dbSaveProduct } from '@/lib/db'
 import { parseProduct } from '@/lib/product-input'
 import { revalidateCatalog } from '@/lib/revalidate'
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 type Ctx = { params: Promise<{ slug: string }> }
 
-export async function PUT(req: Request, { params }: Ctx) {
+export const PUT = withErrors(async function PUT(req: Request, { params }: Ctx) {
   if (!isAdmin(req)) return unauthorized()
   const original = (await params).slug
   const all = await dbListProducts(true)
@@ -25,9 +26,9 @@ export async function PUT(req: Request, { params }: Ctx) {
   await dbSaveProduct(product, original)
   revalidateCatalog([original, product.slug], [existing.category, product.category])
   return Response.json({ ok: true, product })
-}
+})
 
-export async function DELETE(req: Request, { params }: Ctx) {
+export const DELETE = withErrors(async function DELETE(req: Request, { params }: Ctx) {
   if (!isAdmin(req)) return unauthorized()
   const slug = (await params).slug
   const existing = (await dbListProducts(true)).find((x) => x.slug === slug)
@@ -35,4 +36,4 @@ export async function DELETE(req: Request, { params }: Ctx) {
   await dbDeleteProduct(slug)
   revalidateCatalog([slug], [existing.category])
   return Response.json({ ok: true })
-}
+})

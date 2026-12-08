@@ -22,10 +22,17 @@ function getPool() {
   return pool
 }
 
+const TABLES = ['orders', 'reviews', 'products', 'images', 'settings', 'contacts']
+
 async function ensureSchema(p: Pool) {
   if (!schemaReady) {
-    schemaReady = p
-      .query(`
+    schemaReady = (async () => {
+      // Bảng đã có đủ thì không chạy CREATE (CREATE ... IF NOT EXISTS vẫn lỗi khi DB chỉ cho đọc)
+      const { rows } = await p.query<{ n: number }>(
+        'SELECT count(*)::int AS n FROM pg_tables WHERE schemaname = current_schema() AND tablename = ANY($1::text[])',
+        [TABLES]
+      )
+      if (rows[0].n < TABLES.length) await p.query(`
         CREATE TABLE IF NOT EXISTS orders (
           id            SERIAL PRIMARY KEY,
           code          TEXT UNIQUE NOT NULL,
@@ -85,11 +92,16 @@ async function ensureSchema(p: Pool) {
           created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
         );
       `)
-      .then(() => seedOnce(p))
-      .catch((e) => {
-        schemaReady = null
-        throw e
-      })
+      try {
+        await seedOnce(p)
+      } catch (e) {
+        // Nạp mẫu lỗi không được chặn việc đọc/ghi dữ liệu
+        console.error('seedOnce failed', e)
+      }
+    })().catch((e) => {
+      schemaReady = null
+      throw e
+    })
   }
   return schemaReady
 }

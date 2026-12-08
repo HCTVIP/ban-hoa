@@ -1,16 +1,17 @@
 import { isAdmin, unauthorized } from '@/lib/auth'
+import { withErrors } from '@/lib/api-errors'
 import { dbListProducts, dbSaveProduct } from '@/lib/db'
 import { parseProduct } from '@/lib/product-input'
 import { revalidateCatalog } from '@/lib/revalidate'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET(req: Request) {
+export const GET = withErrors(async function GET(req: Request) {
   if (!isAdmin(req)) return unauthorized()
   return Response.json({ products: await dbListProducts(true) }, { headers: { 'Cache-Control': 'no-store' } })
-}
+})
 
-export async function POST(req: Request) {
+export const POST = withErrors(async function POST(req: Request) {
   if (!isAdmin(req)) return unauthorized()
   let body: Record<string, unknown>
   try {
@@ -25,4 +26,4 @@ export async function POST(req: Request) {
   await dbSaveProduct(product)
   revalidateCatalog([product.slug], [product.category])
   return Response.json({ ok: true, product }, { status: 201 })
-}
+})
