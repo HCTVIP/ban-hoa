@@ -12,10 +12,10 @@ export default async function Image() {
   const [a, b] = await featuredProducts()
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: 'linear-gradient(135deg,#f6f1e8,#efe7d9)', fontFamily: 'Be Vietnam Pro' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: 'linear-gradient(135deg,#fdf6f8,#f9e8ee)', fontFamily: 'Be Vietnam Pro' }}>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 64, flex: 1 }}>
-          <div style={{ fontSize: 64, fontWeight: 700, color: '#b5532f' }}>{site.name}</div>
-          <div style={{ fontSize: 40, fontWeight: 700, color: '#1d2721', marginTop: 16, lineHeight: 1.25 }}>{site.tagline}</div>
+          <div style={{ fontSize: 64, fontWeight: 700, color: '#c2306b' }}>{site.name}</div>
+          <div style={{ fontSize: 40, fontWeight: 700, color: '#2a1620', marginTop: 16, lineHeight: 1.25 }}>{site.tagline}</div>
           <div style={{ fontSize: 30, color: '#555', marginTop: 28 }}>{`Hotline ${site.phone}`}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingRight: 48 }}>

@@ -19,13 +19,13 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (!p) notFound()
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#f6f1e8', fontFamily: 'Be Vietnam Pro' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#fdf6f8', fontFamily: 'Be Vietnam Pro' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={await ogProductImage(p, 630, 630)} width={630} height={630} alt='' style={{ objectFit: 'cover' }} />
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 48, flex: 1 }}>
-          <div style={{ fontSize: 28, color: '#b5532f', fontWeight: 700 }}>{site.name}</div>
-          <div style={{ fontSize: 52, fontWeight: 700, color: '#1d2721', lineHeight: 1.2, marginTop: 16 }}>{p.name}</div>
-          <div style={{ fontSize: 44, fontWeight: 700, color: '#b5532f', marginTop: 24 }}>{formatPrice(p.price).replace('₫', ' VNĐ')}</div>
+          <div style={{ fontSize: 28, color: '#c2306b', fontWeight: 700 }}>{site.name}</div>
+          <div style={{ fontSize: 52, fontWeight: 700, color: '#2a1620', lineHeight: 1.2, marginTop: 16 }}>{p.name}</div>
+          <div style={{ fontSize: 44, fontWeight: 700, color: '#c2306b', marginTop: 24 }}>{formatPrice(p.price).replace('₫', ' VNĐ')}</div>
           <div style={{ fontSize: 26, color: '#555', marginTop: 24 }}>{`Giao nhanh 2 giờ · ${site.phone}`}</div>
         </div>
       </div>

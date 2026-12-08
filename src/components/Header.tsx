@@ -9,7 +9,7 @@ export function Logo() {
     <svg width='30' height='30' viewBox='0 0 32 32' aria-hidden='true' className='logo-mark'>
       <path d='M16 30V12' stroke='currentColor' strokeWidth='1.6' strokeLinecap='round' />
       <path d='M16 20c-5 0-8-3-8-7 5 0 8 3 8 7zM16 16c4 0 7-2.5 7-6-4 0-7 2.5-7 6z' fill='currentColor' opacity='.85' />
-      <circle cx='16' cy='7' r='4.2' fill='var(--clay)' />
+      <circle cx='16' cy='7' r='4.2' fill='var(--accent)' />
     </svg>
   )
 }
