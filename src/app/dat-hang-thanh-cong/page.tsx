@@ -1,15 +1,23 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import { site } from '@/config/site'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({
-  title: 'Đặt hàng thành công',
-  description: 'Cảm ơn bạn đã đặt hoa.',
-  path: '/dat-hang-thanh-cong',
-  noindex: true
-})
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return pageMeta({
+    siteName: site.name,
+    title: 'Đặt hàng thành công',
+    description: 'Cảm ơn bạn đã đặt hoa.',
+    path: '/dat-hang-thanh-cong',
+    noindex: true
+  })
+}
 
 export default async function SuccessPage({ searchParams }: { searchParams: Promise<{ ma?: string }> }) {
+  // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
+  const site = await getSite()
   const { ma } = await searchParams
   const code = (ma || '').replace(/[^A-Z0-9]/gi, '').slice(0, 20)
   return (

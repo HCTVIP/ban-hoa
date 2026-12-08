@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import Link from 'next/link'
 import { absoluteUrl, site } from '@/config/site'
 import { getCategory } from '@/data/categories'
@@ -21,7 +23,7 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   const p = getPost((await params).slug)
   if (!p) return {}
-  const meta = pageMeta({ title: p.title, description: p.description, path: `/blog/${p.slug}`, type: 'article' })
+  const meta = pageMeta({ siteName: (await getSite()).name, title: p.title, description: p.description, path: `/blog/${p.slug}`, type: 'article' })
   return {
     ...meta,
     openGraph: { ...meta.openGraph, type: 'article', publishedTime: p.publishedAt, modifiedTime: p.updatedAt }
@@ -29,6 +31,8 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function PostPage({ params }: Props) {
+  // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
+  const site = await getSite()
   const p = getPost((await params).slug)
   if (!p) notFound()
   const url = absoluteUrl(`/blog/${p.slug}`)

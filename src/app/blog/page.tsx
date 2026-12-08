@@ -1,14 +1,20 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import { site } from '@/config/site'
 import { posts } from '@/data/posts'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({
-  title: 'Cẩm nang hoa tươi: ý nghĩa, cách chọn, chăm sóc',
-  description: `Cẩm nang từ ${site.name}: ý nghĩa các loài hoa, cách chọn hoa theo dịp, mẹo giữ hoa tươi lâu và chăm sóc lan hồ điệp.`,
-  path: '/blog'
-})
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return pageMeta({
+    siteName: site.name,
+    title: 'Cẩm nang hoa tươi: ý nghĩa, cách chọn, chăm sóc',
+    description: `Cẩm nang từ ${site.name}: ý nghĩa các loài hoa, cách chọn hoa theo dịp, mẹo giữ hoa tươi lâu và chăm sóc lan hồ điệp.`,
+    path: '/blog'
+  })
+}
 
 export default function BlogIndex() {
   return (

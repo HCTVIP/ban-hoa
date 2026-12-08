@@ -6,6 +6,8 @@ import '@fontsource/fraunces/400.css'
 import '@fontsource/fraunces/400-italic.css'
 import './globals.css'
 import { site } from '@/config/site'
+import { getContent, getSite } from '@/lib/content'
+import { SiteProvider } from '@/components/SiteContext'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
@@ -13,7 +15,28 @@ import { CartProvider } from '@/components/cart/CartProvider'
 import { Icon } from '@/components/Icon'
 import { floristJsonLd, websiteJsonLd } from '@/lib/seo'
 
-export const metadata: Metadata = {
+/** Nội dung chỉnh trong trang quản trị: làm mới tối đa mỗi 5 phút (và ngay khi lưu) */
+export const revalidate = 300
+
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSite()
+  return {
+    ...baseMetadata,
+    title: { default: `${s.name} – ${site.tagline}`, template: s.name === site.name ? '%s | Ban Mai' : `%s | ${s.name}` },
+    description: s.description,
+    openGraph: { siteName: s.name, locale: 'vi_VN' },
+    applicationName: s.name,
+    authors: [{ name: s.name }],
+    creator: s.name,
+    publisher: s.name,
+    other: {
+      'geo.placename': `${s.address.street}, ${s.address.district}, ${s.address.city}`,
+      ...(site.geo ? { 'geo.position': `${site.geo.lat};${site.geo.lng}`, ICBM: `${site.geo.lat}, ${site.geo.lng}` } : {})
+    }
+  }
+}
+
+const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} – ${site.tagline}`, template: `%s | Ban Mai` },
   description: site.description,
@@ -41,7 +64,8 @@ export const viewport: Viewport = {
   initialScale: 1
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [s, content] = await Promise.all([getSite(), getContent()])
   return (
     <html lang='vi'>
       <head>
@@ -50,13 +74,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href='#main' className='skip'>Bỏ qua tới nội dung</a>
+        <SiteProvider value={s}>
         <CartProvider>
-          <Header />
+          <Header site={s} logoSub={content.shop.logoSub} />
           <main id='main'>{children}</main>
-          <Footer />
+          <Footer site={s} quote={content.shop.footerQuote} />
         </CartProvider>
-        <a className='float-call' href={`tel:${site.phoneE164}`} aria-label={`Gọi ${site.phone}`}><Icon name='phone' size={24} /></a>
-        <JsonLd data={[floristJsonLd(), websiteJsonLd()]} />
+        </SiteProvider>
+        <a className='float-call' href={`tel:${s.phoneE164}`} aria-label={`Gọi ${s.phone}`}><Icon name='phone' size={24} /></a>
+        <JsonLd data={[floristJsonLd(s), websiteJsonLd(s)]} />
       </body>
     </html>
   )

@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto'
 import { isAdmin } from '@/lib/auth'
 import { getProducts } from '@/lib/catalog'
-import { site } from '@/config/site'
+import { getSite } from '@/lib/content'
 import { insertOrder, listOrders } from '@/lib/db'
 import { clean, clientIp, isEmail, isIsoDate, isVnPhone, normalizePhone, rateLimited, todayVn } from '@/lib/validate'
 
@@ -15,6 +15,7 @@ const orderCode = () => {
 }
 
 export async function POST(req: Request) {
+  const site = await getSite()
   if (rateLimited(`order:${clientIp(req)}`, 5)) {
     return Response.json({ error: 'Bạn thao tác quá nhanh, vui lòng thử lại sau 1 phút.' }, { status: 429 })
   }

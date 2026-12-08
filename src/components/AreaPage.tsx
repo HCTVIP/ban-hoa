@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { formatPrice, site } from '@/config/site'
+import { formatPrice, type Site } from '@/config/site'
+import { getContent, getSite } from '@/lib/content'
 import { areaPath, areas, type Area } from '@/data/areas'
 import { categories, getCategory } from '@/data/categories'
 import type { Product } from '@/data/products'
@@ -12,16 +13,11 @@ import { faqJsonLd, floristId } from '@/lib/seo'
 import { absoluteUrl } from '@/config/site'
 import type { ReviewRecord } from '@/lib/db'
 
-export const usps = [
-  ['truck', 'Giao nhanh, đúng giờ', 'Giao trong ngày, hẹn khung giờ chính xác theo yêu cầu.'],
-  ['wallet', `Miễn phí giao từ ${formatPrice(site.shipping.freeFrom)}`, `Đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} quanh Hà Lam.`],
-  ['gift', 'Tặng thiệp & băng rôn', 'Viết thiệp tay, in băng rôn kệ hoa miễn phí.'],
-  ['camera', 'Gửi ảnh thực tế', 'Chụp ảnh hoa trước khi giao để bạn duyệt.'],
-  ['leaf', 'Hoa tươi mỗi ngày', 'Hoa nhập mới mỗi sáng, cắm thủ công.'],
-  ['card', 'Thanh toán linh hoạt', 'Tiền mặt khi nhận hoặc chuyển khoản.']
-] as const satisfies readonly (readonly [IconName, string, string])[]
+/** Biểu tượng cho 6 ô "Lời hứa của tiệm" (nội dung chỉnh trong trang quản trị) */
+const USP_ICONS: IconName[] = ['truck', 'wallet', 'gift', 'camera', 'leaf', 'card']
 
-export function ContactBox({ areaName }: { areaName?: string }) {
+export async function ContactBox({ areaName }: { areaName?: string }) {
+  const site = await getSite()
   const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.district}, ${site.address.city}`)
   return (
     <aside className='contact-box' aria-label='Thông tin liên hệ'>
@@ -40,18 +36,19 @@ export function ContactBox({ areaName }: { areaName?: string }) {
   )
 }
 
-export function UspGrid({ title, dark = false }: { title: string; dark?: boolean }) {
+export async function UspGrid({ title, dark = false }: { title: string; dark?: boolean }) {
+  const c = await getContent()
   return (
     <section className={dark ? 'usp-band' : 'section'} aria-labelledby='usp-h'>
       <div className={dark ? 'container' : undefined}>
-        <p className='eyebrow'>Lời hứa của tiệm</p>
+        {c.sections.uspEyebrow && <p className='eyebrow'>{c.sections.uspEyebrow}</p>}
         <h2 id='usp-h'>{title}</h2>
         <ul className='usp-grid'>
-          {usps.map(([icon, t, d]) => (
-            <li key={t}>
-              <Icon name={icon} size={26} />
-              <strong>{t}</strong>
-              <span>{d}</span>
+          {c.usps.map((u, i) => (
+            <li key={i}>
+              <Icon name={USP_ICONS[i] ?? 'leaf'} size={26} />
+              <strong>{u.title}</strong>
+              <span>{u.desc}</span>
             </li>
           ))}
         </ul>
@@ -60,7 +57,7 @@ export function UspGrid({ title, dark = false }: { title: string; dark?: boolean
   )
 }
 
-export function areaFaqs(a: Area) {
+export function areaFaqs(a: Area, site: Site) {
   return [
     { q: `Shop có giao hoa tận nơi tại ${a.name} không?`, a: `Có. ${site.name} giao hoa tận nơi tại ${a.name}, thời gian giao dự kiến ${a.eta} kể từ khi xác nhận đơn.` },
     { q: `Phí giao hoa đến ${a.name} là bao nhiêu?`, a: `Miễn phí với đơn từ ${formatPrice(site.shipping.freeFrom)}; đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)}.` },
@@ -70,9 +67,10 @@ export function areaFaqs(a: Area) {
   ]
 }
 
-export function AreaPage({ area, reviews, products }: { area: Area; reviews: ReviewRecord[]; products: Product[] }) {
+export async function AreaPage({ area, reviews, products }: { area: Area; reviews: ReviewRecord[]; products: Product[] }) {
+  const [site, content] = await Promise.all([getSite(), getContent()])
   const path = areaPath(area)
-  const faqs = areaFaqs(area)
+  const faqs = areaFaqs(area, site)
   const popularCats = area.popular.slice(0, 3).map((slug) => getCategory(slug)!).filter(Boolean)
   const otherCats = categories.filter((c) => !popularCats.includes(c))
   const catBlocks = popularCats
@@ -88,7 +86,7 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
         <p className='lead'>{area.intro}</p>
       </header>
       <ContactBox areaName={area.name} />
-      <UspGrid title={`Vì sao nên đặt hoa tại ${site.name}?`} />
+      <UspGrid title={content.sections.uspTitle} />
 
       {catBlocks.map(({ c, items }, idx) => (
         <section key={c.slug} className='section' aria-labelledby={`c-${c.slug}`}>

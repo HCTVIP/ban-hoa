@@ -1,15 +1,21 @@
-import { site } from '@/config/site'
+import { getSite } from '@/lib/content'
+import type { Metadata } from 'next'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ContactForm } from '@/components/ContactForm'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({
+export async function generateMetadata() {
+  const site = await getSite()
+  return pageMeta({ siteName: (await getSite()).name,
   title: `Liên hệ đặt hoa – Hotline ${site.phone}`,
   description: `Liên hệ ${site.name}: ${site.address.street}, ${site.address.district}, ${site.address.city}. Hotline ${site.phone}, mở cửa ${site.openingHours.opens}–${site.openingHours.closes} hằng ngày.`,
   path: '/lien-he'
 })
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
+  const site = await getSite()
   const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.district}, ${site.address.city}`)
   return (
     <div className='container'>

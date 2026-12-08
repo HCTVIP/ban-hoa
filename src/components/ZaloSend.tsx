@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { site } from '@/config/site'
+import { useSite } from './SiteContext'
 import { Icon } from './Icon'
 
 /**
@@ -21,6 +21,7 @@ export function ZaloSend({
   /** Trả về false để huỷ (ví dụ thiếu thông tin) */
   onBeforeSend?: () => boolean
 }) {
+  const site = useSite()
   const [status, setStatus] = useState<'' | 'copied' | 'manual'>('')
   const [manualText, setManualText] = useState('')
 

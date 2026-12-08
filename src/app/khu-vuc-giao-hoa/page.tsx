@@ -1,15 +1,21 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import { site } from '@/config/site'
 import { areaPath, areas, otherAreas } from '@/data/areas'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ContactBox } from '@/components/AreaPage'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({
-  title: `Khu vực giao hoa tận nơi tại ${site.city}`,
-  description: `${site.name} giao hoa tận nơi Hà Lam và các xã ${site.city}, Quế Sơn, Duy Xuyên, Tam Kỳ. Xem khu vực giao, thời gian và phí giao.`,
-  path: '/khu-vuc-giao-hoa'
-})
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return pageMeta({
+    siteName: site.name,
+    title: `Khu vực giao hoa tận nơi tại ${site.city}`,
+    description: `${site.name} giao hoa tận nơi Hà Lam và các xã ${site.city}, Quế Sơn, Duy Xuyên, Tam Kỳ. Xem khu vực giao, thời gian và phí giao.`,
+    path: '/khu-vuc-giao-hoa'
+  })
+}
 
 export default function AreasPage() {
   return (

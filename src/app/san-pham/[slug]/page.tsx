@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import Link from 'next/link'
 import { formatPrice, site } from '@/config/site'
 import { getCategory } from '@/data/categories'
@@ -26,7 +28,7 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   const p = await getProduct((await params).slug)
   if (!p) return {}
-  const meta = pageMeta({
+  const meta = pageMeta({ siteName: (await getSite()).name,
     title: `${p.name} – ${formatPrice(p.price)}`,
     description: `${p.short} Giá ${formatPrice(p.price)}, giao tận nơi ${site.city}, ${site.province}.`.slice(0, 160),
     path: `/san-pham/${p.slug}`
@@ -35,6 +37,8 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ProductPage({ params }: Props) {
+  // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
+  const site = await getSite()
   const p = await getProduct((await params).slug)
   if (!p) notFound()
   const c = getCategory(p.category)!
@@ -101,7 +105,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </section>
       )}
-      <JsonLd data={productJsonLd(p, c.name, reviews, stats)} />
+      <JsonLd data={productJsonLd(p, c.name, reviews, stats, site)} />
     </div>
   )
 }

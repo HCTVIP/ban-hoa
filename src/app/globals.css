@@ -669,3 +669,36 @@ h2 + .grid, h2 + .chip-list, h2 + .area-grid, h2 + .post-grid, .section-head + .
   .footer ul a { font-size: .88rem; }
 }
 @media (max-width: 360px) { .hero .buy-actions { grid-template-columns: 1fr; } }
+
+/* ---------- Quản trị: Nội dung trang chủ ---------- */
+.content-form { margin-top: 8px; }
+.content-form fieldset { padding: 18px 20px 6px; }
+.content-form fieldset > .muted { margin: 0 0 14px; font-size: .86rem; }
+.content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.content-grid > * { min-width: 0; }
+.content-grid-img { grid-template-columns: minmax(0, 1fr) 280px; gap: 0 28px; }
+.content-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.content-pair { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 12px 0; margin-bottom: 14px; background: var(--paper); }
+.content-sub { font-weight: 600; font-size: .84rem; color: var(--ink-2); margin: 4px 0 8px; }
+.content-faqs { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 12px; }
+.content-faqs li { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 12px 4px; background: var(--paper); }
+.content-faq-actions { display: flex; gap: 16px; justify-content: flex-end; margin: -4px 0 8px; font-size: .86rem; }
+.content-faq-note { display: block; margin: 8px 0 12px; }
+.link-btn.danger { color: var(--danger); }
+.link-btn:disabled { opacity: .4; cursor: default; }
+.content-savebar { position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; padding: 12px 16px; margin: 0 -4px; background: rgba(253, 246, 248, .97); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 -10px 24px -20px rgba(90, 22, 52, .5); }
+.content-savebar-msg { margin-right: auto; font-size: .9rem; }
+.content-reset-confirm { font-size: .9rem; }
+body:has(.content-form) .float-call { display: none; }
+@media (max-width: 900px) {
+  .content-grid-img { grid-template-columns: 1fr; }
+  .content-grid-img .img-drop { max-width: 280px; }
+  .content-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .content-grid, .content-grid-3 { grid-template-columns: 1fr; }
+  .content-form fieldset { padding: 14px 12px 4px; }
+  .content-savebar { gap: 10px; }
+  .content-savebar .btn { flex: 1 1 auto; }
+  .content-savebar-msg { flex: 1 1 100%; }
+}

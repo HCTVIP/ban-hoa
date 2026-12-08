@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
-import { formatPrice, site } from '@/config/site'
+import { formatPrice } from '@/config/site'
+import { useSite } from '../SiteContext'
 import { productImage, type Product } from '@/data/products'
 import { ZaloSend } from '../ZaloSend'
 import { useCart } from './CartProvider'
@@ -19,6 +20,7 @@ type Field =
 const REQUIRED: Field[] = ['name', 'phone', 'recipientName', 'recipientPhone', 'address', 'district', 'deliveryDate', 'deliveryTime']
 
 export function CartView() {
+  const site = useSite()
   const { items, ready, setQty, remove, clear, prune } = useCart()
   const router = useRouter()
   const [form, setForm] = useState<Record<Field, string>>({

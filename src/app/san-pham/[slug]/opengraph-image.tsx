@@ -1,5 +1,6 @@
 ﻿import { ImageResponse } from 'next/og'
-import { formatPrice, site } from '@/config/site'
+import { formatPrice } from '@/config/site'
+import { getSite } from '@/lib/content'
 import { seedProducts } from '@/data/products'
 import { getProduct } from '@/lib/catalog'
 import { notFound } from 'next/navigation'
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getProduct((await params).slug)
+  const [p, site] = await Promise.all([getProduct((await params).slug), getSite()])
   if (!p) notFound()
   return new ImageResponse(
     (

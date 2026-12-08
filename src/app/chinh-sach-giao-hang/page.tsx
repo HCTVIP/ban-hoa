@@ -1,14 +1,22 @@
 import { formatPrice, site } from '@/config/site'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({
-  title: 'Chính sách giao hàng và đổi trả',
-  description: `Chính sách giao hoa của ${site.name}: giao tận nơi Hà Lam, ${site.city} và lân cận, miễn phí từ ${formatPrice(site.shipping.freeFrom)}, hỗ trợ khi hoa có vấn đề.`,
-  path: '/chinh-sach-giao-hang'
-})
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return pageMeta({
+    siteName: site.name,
+    title: 'Chính sách giao hàng và đổi trả',
+    description: `Chính sách giao hoa của ${site.name}: giao tận nơi Hà Lam, ${site.city} và lân cận, miễn phí từ ${formatPrice(site.shipping.freeFrom)}, hỗ trợ khi hoa có vấn đề.`,
+    path: '/chinh-sach-giao-hang'
+  })
+}
 
-export default function ShippingPolicyPage() {
+export default async function ShippingPolicyPage() {
+  // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
+  const site = await getSite()
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Chính sách giao hàng', path: '/chinh-sach-giao-hang' }]} />

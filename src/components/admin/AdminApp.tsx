@@ -4,8 +4,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { ProductsTab } from './ProductsTab'
 import { OrdersTab } from './OrdersTab'
 import { ReviewsTab } from './ReviewsTab'
+import { ContentTab } from './ContentTab'
 
-type Tab = 'products' | 'orders' | 'reviews'
+type Tab = 'content' | 'products' | 'orders' | 'reviews'
 
 /** fetch cho trang quản trị: gửi cookie phiên, ném lỗi có thông điệp tiếng Việt */
 export async function adminFetch<T = Record<string, unknown>>(url: string, init: RequestInit = {}): Promise<T> {
@@ -25,7 +26,7 @@ export function AdminApp() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [tab, setTab] = useState<Tab>('products')
+  const [tab, setTab] = useState<Tab>('content')
 
   useEffect(() => {
     adminFetch<{ admin: boolean }>('/api/admin/me')
@@ -95,10 +96,12 @@ export function AdminApp() {
         <button type='button' className='btn btn-outline btn-sm' onClick={logout}>Đăng xuất</button>
       </div>
       <div className='tabs' role='tablist'>
+        <button type='button' role='tab' aria-selected={tab === 'content'} onClick={() => setTab('content')}>Nội dung trang chủ</button>
         <button type='button' role='tab' aria-selected={tab === 'products'} onClick={() => setTab('products')}>Sản phẩm</button>
         <button type='button' role='tab' aria-selected={tab === 'orders'} onClick={() => setTab('orders')}>Đơn hàng</button>
         <button type='button' role='tab' aria-selected={tab === 'reviews'} onClick={() => setTab('reviews')}>Đánh giá</button>
       </div>
+      {tab === 'content' && <ContentTab onExpired={onExpired} />}
       {tab === 'products' && <ProductsTab onExpired={onExpired} />}
       {tab === 'orders' && <OrdersTab onExpired={onExpired} />}
       {tab === 'reviews' && <ReviewsTab onExpired={onExpired} />}

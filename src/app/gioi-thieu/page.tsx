@@ -1,15 +1,23 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import { site } from '@/config/site'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({
-  title: `Về ${site.name} – tiệm hoa tươi ${site.city}`,
-  description: `${site.name} – tiệm hoa tươi tại ${site.address.district}, ${site.address.city}. Cắm hoa thủ công, hoa nhập mới mỗi ngày, giao tận nơi.`,
-  path: '/gioi-thieu'
-})
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return pageMeta({
+    siteName: site.name,
+    title: `Về ${site.name} – tiệm hoa tươi ${site.city}`,
+    description: `${site.name} – tiệm hoa tươi tại ${site.address.district}, ${site.address.city}. Cắm hoa thủ công, hoa nhập mới mỗi ngày, giao tận nơi.`,
+    path: '/gioi-thieu'
+  })
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
+  const site = await getSite()
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Giới thiệu', path: '/gioi-thieu' }]} />

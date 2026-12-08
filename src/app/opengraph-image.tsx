@@ -1,15 +1,17 @@
 ﻿import { ImageResponse } from 'next/og'
-import { site } from '@/config/site'
+import { site as defaultSite } from '@/config/site'
+import { getSite } from '@/lib/content'
 import { featuredProducts } from '@/lib/catalog'
 import { ogFonts, ogProductImage, ogSize } from '@/lib/og'
 
 export const size = ogSize
 export const contentType = 'image/png'
 export const revalidate = 3600
-export const alt = `${site.name} – ${site.tagline}`
+// alt là chuỗi tĩnh (không đọc được tên shop đã lưu) nên không ghi tên shop
+export const alt = defaultSite.tagline
 
 export default async function Image() {
-  const [a, b] = await featuredProducts()
+  const [[a, b], site] = await Promise.all([featuredProducts(), getSite()])
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: 'linear-gradient(135deg,#fdf6f8,#f9e8ee)', fontFamily: 'Be Vietnam Pro' }}>

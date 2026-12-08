@@ -1,12 +1,18 @@
 import { CartView } from '@/components/cart/CartView'
+import type { Metadata } from 'next'
+import { getSite } from '@/lib/content'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({
-  title: 'Giỏ hàng và đặt hoa',
-  description: 'Giỏ hàng và thông tin đặt hoa.',
-  path: '/gio-hang',
-  noindex: true
-})
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return pageMeta({
+    siteName: site.name,
+    title: 'Giỏ hàng và đặt hoa',
+    description: 'Giỏ hàng và thông tin đặt hoa.',
+    path: '/gio-hang',
+    noindex: true
+  })
+}
 
 export default function CartPage() {
   return (

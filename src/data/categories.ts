@@ -32,7 +32,7 @@ export const categories: Category[] = [
     metaDescription:
       'Đặt hoa sinh nhật đẹp tại Hà Lam, Thăng Bình: bó hoa hướng dương, giỏ hoa hồng, hoa cắm theo yêu cầu. Tặng thiệp viết tay, giao tận nơi.',
     intro:
-      'Một bó hoa sinh nhật tươi rói là cách nói “chúc mừng” chân thành nhất. Tiệm Hoa Ban Mai cắm mới mỗi sáng, tặng kèm thiệp viết tay và giao tận nơi trong ngày tại Thăng Bình và lân cận.',
+      'Một bó hoa sinh nhật tươi rói là cách nói “chúc mừng” chân thành nhất. Tiệm cắm mới mỗi sáng, tặng kèm thiệp viết tay và giao tận nơi trong ngày tại Thăng Bình và lân cận.',
     guide: [
       {
         heading: 'Chọn hoa sinh nhật theo người nhận',

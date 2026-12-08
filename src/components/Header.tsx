@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { formatPrice, site } from '@/config/site'
+import { formatPrice, type Site } from '@/config/site'
 import { categories } from '@/data/categories'
 import { CartBadge } from './cart/CartBadge'
 import { Icon } from './Icon'
@@ -15,7 +15,7 @@ export function Logo() {
   )
 }
 
-export function Header() {
+export function Header({ site, logoSub }: { site: Site; logoSub: string }) {
   return (
     <header className='header'>
       <div className='topbar'>
@@ -33,7 +33,7 @@ export function Header() {
             <Logo />
             <span className='logo-text'>
               <span className='logo-name'>{site.name}</span>
-              <span className='logo-sub'>Atelier hoa tươi · từ {site.foundingYear}</span>
+              <span className='logo-sub'>{logoSub}</span>
             </span>
           </Link>
           <MainNav

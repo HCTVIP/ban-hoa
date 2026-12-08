@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { site } from '@/config/site'
+import type { Site } from '@/config/site'
 import { categories } from '@/data/categories'
 import { areaPath, areas } from '@/data/areas'
 import { Logo } from './Header'
 import { Icon } from './Icon'
 
-export function Footer() {
+export function Footer({ site, quote }: { site: Site; quote: string }) {
   return (
     <footer className='footer'>
       <div className='container footer-top'>
@@ -14,7 +14,7 @@ export function Footer() {
             <Logo />
             <span className='logo-name'>{site.name}</span>
           </Link>
-          <p className='footer-quote'>Mỗi bó hoa là một lời nhắn. Chúng tôi cắm nó thật chậm, và giao nó thật nhanh.</p>
+          <p className='footer-quote'>{quote}</p>
           <div className='buy-actions'>
             <a className='btn btn-accent' href={`tel:${site.phoneE164}`}><Icon name='phone' size={18} /> Gọi {site.phone}</a>
             <a className='btn btn-ghost-light' href={site.zalo} target='_blank' rel='noopener noreferrer'><Icon name='chat' size={18} /> Nhắn Zalo</a>

@@ -414,3 +414,40 @@ export async function updateOrderStatus(code: string, status: string) {
   await ensureSchema(p)
   await p.query("UPDATE orders SET status = $2 WHERE code = $1", [code, status])
 }
+
+// ---------------- Nội dung trang chủ (chỉnh trong trang quản trị) ----------------
+
+const CONTENT_KEY = 'site_content'
+
+/** Nội dung đã lưu (JSON thô) hoặc null nếu chưa chỉnh lần nào */
+export async function dbGetContent(): Promise<unknown | null> {
+  const p = getPool()
+  if (!p) {
+    try {
+      return JSON.parse(await fs.readFile(path.join(dataDir, 'content.json'), 'utf8'))
+    } catch {
+      return null
+    }
+  }
+  await ensureSchema(p)
+  const { rows } = await p.query('SELECT value FROM settings WHERE key = $1', [CONTENT_KEY])
+  return rows[0] ? JSON.parse(rows[0].value) : null
+}
+
+/** Lưu nội dung; null = xoá bản chỉnh, quay về mặc định */
+export async function dbSaveContent(content: unknown | null) {
+  const p = getPool()
+  if (!p) {
+    await fs.mkdir(dataDir, { recursive: true })
+    if (content === null) await fs.rm(path.join(dataDir, 'content.json'), { force: true })
+    else await fs.writeFile(path.join(dataDir, 'content.json'), JSON.stringify(content, null, 2), 'utf8')
+    return
+  }
+  await ensureSchema(p)
+  if (content === null) await p.query('DELETE FROM settings WHERE key = $1', [CONTENT_KEY])
+  else
+    await p.query('INSERT INTO settings (key, value) VALUES ($1, $2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', [
+      CONTENT_KEY,
+      JSON.stringify(content)
+    ])
+}

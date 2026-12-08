@@ -1,10 +1,14 @@
 import type { MetadataRoute } from 'next'
-import { site } from '@/config/site'
+import { site as defaultSite } from '@/config/site'
+import { getSite } from '@/lib/content'
 
-export default function manifest(): MetadataRoute.Manifest {
+export const revalidate = 300
+
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const site = await getSite()
   return {
     name: site.name,
-    short_name: site.shortName,
+    short_name: site.name === defaultSite.name ? site.shortName : site.name,
     description: site.description,
     start_url: '/',
     display: 'standalone',

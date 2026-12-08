@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { absoluteUrl, site } from '@/config/site'
+import { absoluteUrl, site as defaultSite, type Site } from '@/config/site'
 import type { Product } from '@/data/products'
 import { productImage } from '@/data/products'
 
@@ -10,13 +10,14 @@ export function pageMeta(opts: {
   type?: 'website' | 'article'
   noindex?: boolean
   absoluteTitle?: boolean
+  siteName?: string
 }): Metadata {
-  const { title, description, path, type = 'website', noindex, absoluteTitle } = opts
+  const { title, description, path, type = 'website', noindex, absoluteTitle, siteName = defaultSite.name } = opts
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type, locale: 'vi_VN', siteName: site.name, url: path, title, description },
+    openGraph: { type, locale: 'vi_VN', siteName, url: path, title, description },
     twitter: { card: 'summary_large_image', title, description },
     robots: noindex ? { index: false, follow: true } : undefined
   }
@@ -24,7 +25,7 @@ export function pageMeta(opts: {
 
 export const floristId = () => absoluteUrl('/#florist')
 
-export function floristJsonLd() {
+export function floristJsonLd(site: Site = defaultSite) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Florist',
@@ -61,7 +62,7 @@ export function floristJsonLd() {
   }
 }
 
-export function websiteJsonLd() {
+export function websiteJsonLd(site: Site = defaultSite) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -90,7 +91,8 @@ export function productJsonLd(
   p: Product,
   categoryName: string,
   reviews: { name: string; rating: number; content: string; created_at: string }[] = [],
-  stats: { count: number; avg: number } = { count: 0, avg: 0 }
+  stats: { count: number; avg: number } = { count: 0, avg: 0 },
+  site: Site = defaultSite
 ) {
   const url = absoluteUrl(`/san-pham/${p.slug}`)
   const validUntil = `${new Date().getFullYear() + 1}-12-31`

@@ -39,7 +39,9 @@ export const site = {
   foundingYear: 2020,
   /** Ảnh hero trang chủ (Unsplash ID) – thay bằng ảnh cửa hàng thật */
   heroPhoto: '1494336956603-39a3641efa1c'
-} as const
+}
+
+export type Site = typeof site
 
 export const absoluteUrl = (path = '/') =>
   /^https?:\/\//.test(path) ? path : `${site.url}${path.startsWith('/') ? path : `/${path}`}`
