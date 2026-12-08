@@ -142,7 +142,7 @@ export default async function HomePage() {
             Chúng tôi là tiệm hoa tươi tại {site.address.district}, {site.address.city}, chuyên cắm hoa theo yêu cầu cho mọi dịp: sinh nhật, kỷ niệm,
             khai trương, đám cưới, chia buồn.
           </p>
-          <p>
+          <p className='story-areas'>
             Shop giao hoa tận nơi tại {site.areaServed.join(', ')}. Mỗi đơn hàng đều được chụp ảnh gửi bạn trước khi giao và kèm thiệp viết tay miễn phí.
           </p>
           <Link href='/gioi-thieu' className='link-arrow'>Câu chuyện của tiệm <Icon name='arrow' size={16} /></Link>

@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: Props) {
             {formatPrice(p.price)} {p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}
           </p>
           <p>{p.short}</p>
-          <AddToCart slug={p.slug} />
+          <AddToCart slug={p.slug} priceLabel={formatPrice(p.price)} />
           <ul className='perks'>
             <li><Icon name='truck' size={18} /> Giao tận nơi {site.city} và lân cận</li>
             <li><Icon name='gift' size={18} /> Tặng thiệp viết tay miễn phí</li>
