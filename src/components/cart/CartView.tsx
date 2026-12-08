@@ -165,7 +165,7 @@ export function CartView() {
           <div><dt>Phí giao hàng</dt><dd>{shipping ? formatPrice(shipping) : 'Miễn phí'}</dd></div>
           <div className='grand'><dt>Tổng cộng</dt><dd>{formatPrice(subtotal + shipping)}</dd></div>
         </dl>
-        <p className='muted'>Miễn phí giao hàng cho đơn từ {formatPrice(site.shipping.freeFrom)} trong nội thành.</p>
+        <p className='muted'>Miễn phí giao hàng cho đơn từ {formatPrice(site.shipping.freeFrom)} quanh Hà Lam; nơi xa shop báo phí khi xác nhận.</p>
         <div className='zalo-order'>
           <p><strong>Đặt nhanh qua Zalo</strong> – gửi cả giỏ hàng cho shop qua Zalo {site.zaloPhone}, shop tư vấn và chốt đơn trong chat.</p>
           <ZaloSend text={zaloMessage} label='Gửi giỏ hàng qua Zalo' className='btn btn-zalo btn-block' />
@@ -195,7 +195,7 @@ export function CartView() {
             )}
             {input('address', 'Địa chỉ giao', { autoComplete: 'street-address' })}
             <label className='field'>
-              <span>Quận/Huyện<em aria-hidden='true'> *</em></span>
+              <span>Xã / khu vực<em aria-hidden='true'> *</em></span>
               <select name='district' value={form.district} onChange={set('district')} aria-invalid={Boolean(errors.district)}>
                 <option value=''>-- Chọn khu vực --</option>
                 {site.areaServed.map((d) => <option key={d} value={d}>{d}</option>)}

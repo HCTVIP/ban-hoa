@@ -6,10 +6,12 @@ export const site = {
   name: 'Tiệm Hoa Ban Mai',
   shortName: 'Hoa Ban Mai',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
-  city: 'TP.HCM',
-  tagline: 'Shop hoa tươi TP.HCM – giao hoa nhanh trong 2 giờ',
+  /** Địa danh chính dùng trong tiêu đề, nội dung SEO */
+  city: 'Thăng Bình',
+  province: 'Quảng Nam',
+  tagline: 'Shop hoa tươi Hà Lam, Thăng Bình – giao hoa tận nơi',
   description:
-    'Tiệm Hoa Ban Mai – shop hoa tươi TP.HCM: hoa sinh nhật, khai trương, tình yêu, hoa cưới, lan hồ điệp. Đặt online, giao nhanh 2h, gửi ảnh thật trước giao.',
+    'Tiệm Hoa Ban Mai – shop hoa tươi Hà Lam, Thăng Bình, Quảng Nam: hoa sinh nhật, khai trương, chia buồn, hoa cưới, mâm quả. Ảnh thật, giao tận nơi.',
   phone: '0919 518 298',
   phoneE164: '+84919518298',
   /** Zalo nhận đơn của shop */
@@ -17,18 +19,20 @@ export const site = {
   zaloPhone: '0919 518 298',
   email: 'hoangchitai08c1a@gmail.com',
   address: {
-    street: '123 Đường Mẫu, Phường Bến Nghé',
-    district: 'Quận 1',
-    city: 'TP. Hồ Chí Minh',
-    region: 'Hồ Chí Minh',
-    postalCode: '700000',
+    street: 'Hà Lam',
+    district: 'Thăng Bình',
+    city: 'Quảng Nam',
+    region: 'Quảng Nam',
     country: 'VN'
   },
-  geo: { lat: 10.7769, lng: 106.7009 },
+  /** Toạ độ cửa hàng – chưa có số chính xác nên để null (không đưa vào dữ liệu Google). Lấy từ Google Maps rồi điền { lat, lng } */
+  geo: null as { lat: number; lng: number } | null,
   openingHours: { days: 'Thứ 2 – Chủ nhật', opens: '07:00', closes: '21:00' },
+  /** Nơi shop giao hoa (theo web cũ của shop) – dùng cho ô chọn khu vực khi đặt hàng và dữ liệu Google */
   areaServed: [
-    'Quận 1', 'Quận 3', 'Quận 4', 'Quận 5', 'Quận 7', 'Quận 10', 'Bình Thạnh',
-    'Phú Nhuận', 'Tân Bình', 'Gò Vấp', 'TP. Thủ Đức'
+    'Hà Lam', 'Bình An', 'Bình Chánh', 'Bình Dương', 'Bình Đào', 'Bình Định Bắc', 'Bình Giang', 'Bình Hải',
+    'Bình Lãnh', 'Bình Minh', 'Bình Nam', 'Bình Nguyên', 'Bình Phú', 'Bình Phục', 'Bình Quế', 'Bình Quý',
+    'Bình Sa', 'Bình Tịnh', 'Bình Triều', 'Bình Trung', 'Bình Tú', 'Quế Sơn', 'Duy Xuyên', 'Tam Kỳ'
   ],
   sameAs: [] as string[], // link Facebook, Instagram, Google Maps... của shop
   shipping: { fee: 30000, freeFrom: 500000 },

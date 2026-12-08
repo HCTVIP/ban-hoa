@@ -23,7 +23,7 @@ export default function AboutPage() {
         <ul>
           <li>Hoa nhập mới mỗi sáng, không dùng hoa tồn.</li>
           <li>Gửi ảnh thực tế trước khi giao.</li>
-          <li>Giao đúng hẹn, hỗ trợ giao gấp trong khoảng 2 giờ ở nội thành.</li>
+          <li>Giao đúng hẹn, hỗ trợ giao gấp trong khu vực Thăng Bình.</li>
           <li>Giá niêm yết rõ ràng trên website.</li>
         </ul>
         <p>

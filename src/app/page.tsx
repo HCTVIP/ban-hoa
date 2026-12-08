@@ -12,15 +12,15 @@ import { ContactBox, UspGrid } from '@/components/AreaPage'
 import { areaPath, areas } from '@/data/areas'
 
 export const metadata = pageMeta({
-  title: `Shop hoa tươi ${site.city} – Đặt hoa online, giao nhanh 2h | Ban Mai`,
+  title: `Shop hoa tươi ${site.city}, ${site.province} – Đặt hoa giao tận nơi | Ban Mai`,
   description: site.description,
   path: '/',
   absoluteTitle: true
 })
 
 const homeFaqs = [
-  { q: 'Shop giao hoa trong bao lâu?', a: `Nội thành ${site.city} giao trong khoảng 2 giờ kể từ khi xác nhận đơn, từ ${site.openingHours.opens} đến ${site.openingHours.closes} hằng ngày.` },
-  { q: 'Phí giao hoa là bao nhiêu?', a: `Miễn phí giao cho đơn từ ${formatPrice(site.shipping.freeFrom)}; đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} trong nội thành.` },
+  { q: 'Shop giao hoa trong bao lâu?', a: `Khu vực Hà Lam giao trong khoảng 1–2 giờ, các xã xa hơn giao trong ngày kể từ khi xác nhận đơn, từ ${site.openingHours.opens} đến ${site.openingHours.closes} hằng ngày.` },
+  { q: 'Phí giao hoa là bao nhiêu?', a: `Miễn phí giao cho đơn từ ${formatPrice(site.shipping.freeFrom)}; đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} quanh Hà Lam; nơi xa shop báo phí khi xác nhận.` },
   { q: 'Thanh toán bằng cách nào?', a: 'Bạn có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản. Shop gọi xác nhận đơn trước khi cắm hoa.' },
   { q: 'Hoa giao có giống ảnh không?', a: 'Shop cắm theo mẫu, hoa có thể thay thế loại tương đương cùng tông màu khi hết mùa và sẽ báo trước cho bạn.' },
   { q: 'Có gửi ảnh hoa trước khi giao không?', a: 'Có. Shop gửi ảnh thực tế qua Zalo trước khi giao để bạn kiểm tra.' }
@@ -42,8 +42,8 @@ export default async function HomePage() {
         <div className='container hero-grid'>
           <div className='hero-copy'>
             <h1>
-              <span className='h1-kicker'>Shop hoa tươi {site.city} · {site.address.district}</span>
-              Hoa cắm <em>mỗi sáng</em>, giao tận tay trong 2 giờ.
+              <span className='h1-kicker'>Shop hoa tươi {site.address.street} · {site.city}</span>
+              Hoa cắm <em>mỗi sáng</em>, giao tận tay trong ngày.
             </h1>
             <p className='lead'>
               {site.name} cắm hoa mới mỗi ngày cho sinh nhật, khai trương, kỷ niệm, cưới hỏi và chia buồn. Đặt online trong 1 phút, shop gọi xác nhận
@@ -54,7 +54,7 @@ export default async function HomePage() {
               <a href={`tel:${site.phoneE164}`} className='btn btn-outline btn-lg'><Icon name='phone' size={18} /> {site.phone}</a>
             </div>
             <dl className='hero-facts'>
-              <div><dt>2 giờ</dt><dd>giao nội thành</dd></div>
+              <div><dt>Trong ngày</dt><dd>giao tận nơi</dd></div>
               <div><dt>{formatPrice(site.shipping.freeFrom).replace(/\.000₫$/, 'k')}</dt><dd>miễn phí giao từ</dd></div>
               <div><dt>Ảnh thật</dt><dd>gửi trước khi giao</dd></div>
             </dl>

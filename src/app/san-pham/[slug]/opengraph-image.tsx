@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <div style={{ fontSize: 28, color: '#c2306b', fontWeight: 700 }}>{site.name}</div>
           <div style={{ fontSize: 52, fontWeight: 700, color: '#2a1620', lineHeight: 1.2, marginTop: 16 }}>{p.name}</div>
           <div style={{ fontSize: 44, fontWeight: 700, color: '#c2306b', marginTop: 24 }}>{formatPrice(p.price).replace('₫', ' VNĐ')}</div>
-          <div style={{ fontSize: 26, color: '#555', marginTop: 24 }}>{`Giao nhanh 2 giờ · ${site.phone}`}</div>
+          <div style={{ fontSize: 26, color: '#555', marginTop: 24 }}>{`Giao tận nơi ${site.city} · ${site.phone}`}</div>
         </div>
       </div>
     ),

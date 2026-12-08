@@ -8,7 +8,7 @@ import Link from 'next/link'
 
 export const metadata = pageMeta({
   title: `Tất cả mẫu hoa tươi – Bảng giá hoa ${site.city}`,
-  description: `Xem tất cả mẫu hoa tươi tại ${site.name}: hoa sinh nhật, khai trương, tình yêu, hoa cưới, chia buồn, lan hồ điệp. Giá rõ ràng, giao nhanh 2 giờ.`,
+  description: `Xem tất cả mẫu hoa tươi tại ${site.name}: hoa sinh nhật, khai trương, tình yêu, hoa cưới, chia buồn, lan hồ điệp. Giá rõ ràng, giao tận nơi ${site.city}.`,
   path: '/san-pham'
 })
 

@@ -28,11 +28,11 @@ export const categories: Category[] = [
     slug: 'hoa-sinh-nhat',
     name: 'Hoa sinh nhật',
     navName: 'Sinh nhật',
-    seoTitle: 'Hoa sinh nhật đẹp, giao nhanh 2h TP.HCM',
+    seoTitle: 'Hoa sinh nhật đẹp, giao tận nơi Thăng Bình',
     metaDescription:
-      'Đặt hoa sinh nhật đẹp tại TP.HCM: bó hoa hướng dương, hoa hồng pastel, giỏ hoa đồng tiền. Tặng thiệp viết tay, giao nhanh 2 giờ nội thành.',
+      'Đặt hoa sinh nhật đẹp tại Hà Lam, Thăng Bình: bó hoa hướng dương, giỏ hoa hồng, hoa cắm theo yêu cầu. Tặng thiệp viết tay, giao tận nơi.',
     intro:
-      'Một bó hoa sinh nhật tươi rói là cách nói “chúc mừng” chân thành nhất. Tiệm Hoa Ban Mai cắm mới mỗi sáng, tặng kèm thiệp viết tay và giao tận nơi trong 2 giờ ở nội thành TP.HCM.',
+      'Một bó hoa sinh nhật tươi rói là cách nói “chúc mừng” chân thành nhất. Tiệm Hoa Ban Mai cắm mới mỗi sáng, tặng kèm thiệp viết tay và giao tận nơi trong ngày tại Thăng Bình và lân cận.',
     guide: [
       {
         heading: 'Chọn hoa sinh nhật theo người nhận',
@@ -46,7 +46,7 @@ export const categories: Category[] = [
       }
     ],
     faqs: [
-      { q: 'Đặt hoa sinh nhật bao lâu thì giao?', a: 'Nội thành TP.HCM giao trong khoảng 2 giờ kể từ khi xác nhận đơn, từ 7:00 đến 21:00.' },
+      { q: 'Đặt hoa sinh nhật bao lâu thì giao?', a: 'Khu vực Hà Lam giao trong khoảng 1–2 giờ, các xã xa hơn giao trong ngày, từ 7:00 đến 21:00.' },
       { q: 'Có viết thiệp chúc mừng không?', a: 'Có. Bạn ghi lời chúc ở bước đặt hàng, shop viết tay miễn phí và gửi kèm hoa.' }
     ]
   },
@@ -54,9 +54,9 @@ export const categories: Category[] = [
     slug: 'hoa-khai-truong',
     name: 'Hoa khai trương',
     navName: 'Khai trương',
-    seoTitle: 'Kệ hoa khai trương đẹp, giao tận nơi TP.HCM',
+    seoTitle: 'Kệ hoa khai trương đẹp, giao tận nơi Thăng Bình',
     metaDescription:
-      'Kệ hoa khai trương 1 tầng, 2 tầng sang trọng, ghi băng rôn miễn phí. Giao và lắp đặt tận nơi tại TP.HCM, đúng giờ khai trương.',
+      'Kệ hoa khai trương 1 tầng, 2 tầng sang trọng, ghi băng rôn miễn phí. Giao và lắp đặt tận nơi tại Thăng Bình, đúng giờ khai trương.',
     intro:
       'Kệ hoa khai trương là lời chúc “hồng phát, đại cát” gửi tới đối tác và bạn bè trong ngày trọng đại. Shop in băng rôn miễn phí, giao và dựng kệ đúng giờ hẹn.',
     guide: [
@@ -80,9 +80,9 @@ export const categories: Category[] = [
     slug: 'hoa-tinh-yeu',
     name: 'Hoa tình yêu',
     navName: 'Tình yêu',
-    seoTitle: 'Hoa tình yêu, hoa hồng tặng người yêu TP.HCM',
+    seoTitle: 'Hoa tình yêu, hoa hồng tặng người yêu Thăng Bình',
     metaDescription:
-      'Bó hoa hồng đỏ, tulip, hộp hoa trái tim tặng người yêu dịp kỷ niệm, Valentine, 8/3, 20/10. Giao hoa bí mật, đúng giờ tại TP.HCM.',
+      'Bó hoa hồng đỏ, tulip, hộp hoa trái tim tặng người yêu dịp kỷ niệm, Valentine, 8/3, 20/10. Giao hoa bí mật, đúng giờ tại Thăng Bình.',
     intro:
       'Hoa tình yêu dành cho những dịp kỷ niệm, lời tỏ tình hay đơn giản là một ngày bình thường bạn muốn nói “anh/em nhớ”. Shop hỗ trợ giao bí mật, không ghi tên người gửi nếu bạn yêu cầu.',
     guide: [
@@ -100,7 +100,7 @@ export const categories: Category[] = [
     slug: 'hoa-cuoi',
     name: 'Hoa cưới',
     navName: 'Hoa cưới',
-    seoTitle: 'Hoa cưới cầm tay cô dâu đẹp tại TP.HCM',
+    seoTitle: 'Hoa cưới cầm tay cô dâu đẹp tại Thăng Bình',
     metaDescription:
       'Hoa cưới cầm tay cô dâu: hồng trắng, baby trắng, cát tường pastel. Thiết kế theo váy cưới và concept tiệc, giao đúng giờ rước dâu.',
     intro:
@@ -120,9 +120,9 @@ export const categories: Category[] = [
     slug: 'hoa-chia-buon',
     name: 'Hoa chia buồn',
     navName: 'Chia buồn',
-    seoTitle: 'Kệ hoa chia buồn, vòng hoa tang lễ TP.HCM',
+    seoTitle: 'Kệ hoa chia buồn, vòng hoa tang lễ Thăng Bình',
     metaDescription:
-      'Kệ hoa chia buồn, vòng hoa viếng tang lễ trang nghiêm, tông trắng – tím. Ghi băng rôn miễn phí, giao nhanh đến nhà tang lễ tại TP.HCM.',
+      'Kệ hoa chia buồn, vòng hoa viếng tang lễ trang nghiêm, tông trắng – tím. Ghi băng rôn miễn phí, giao nhanh đến tư gia, nhà tang lễ tại Thăng Bình.',
     intro:
       'Kệ hoa chia buồn thay lời tiễn biệt và sẻ chia cùng gia đình người đã khuất. Shop thiết kế trang nhã, ghi băng rôn miễn phí và giao nhanh đến nhà tang lễ.',
     guide: [
@@ -133,16 +133,16 @@ export const categories: Category[] = [
       }
     ],
     faqs: [
-      { q: 'Có giao hoa chia buồn gấp trong ngày không?', a: 'Có. Shop ưu tiên đơn hoa chia buồn, giao nhanh trong khoảng 2 giờ ở nội thành.' }
+      { q: 'Có giao hoa chia buồn gấp trong ngày không?', a: 'Có. Shop ưu tiên đơn hoa chia buồn, giao nhanh trong ngày đến tư gia hoặc nơi tổ chức tang lễ.' }
     ]
   },
   {
     slug: 'lan-ho-diep',
     name: 'Lan hồ điệp',
     navName: 'Lan hồ điệp',
-    seoTitle: 'Chậu lan hồ điệp đẹp, giao tận nơi TP.HCM',
+    seoTitle: 'Chậu lan hồ điệp đẹp, giao tận nơi Thăng Bình',
     metaDescription:
-      'Chậu lan hồ điệp trắng, vàng, tím 3–10 cành làm quà tặng, chúc mừng, trang trí Tết. Hoa bền 1–2 tháng, giao tận nơi tại TP.HCM.',
+      'Chậu lan hồ điệp trắng, vàng, tím 3–10 cành làm quà tặng, chúc mừng, trang trí Tết. Hoa bền 1–2 tháng, giao tận nơi tại Thăng Bình.',
     intro:
       'Lan hồ điệp sang trọng, bền hoa 1–2 tháng nếu chăm đúng cách, là món quà biếu tặng đối tác, tân gia và trưng Tết được ưa chuộng.',
     guide: [
@@ -160,9 +160,9 @@ export const categories: Category[] = [
     slug: 'banh-sinh-nhat',
     name: 'Bánh sinh nhật',
     navName: 'Bánh kem',
-    seoTitle: 'Bánh kem sinh nhật đẹp, giao kèm hoa TP.HCM',
+    seoTitle: 'Bánh kem sinh nhật đẹp, giao kèm hoa Thăng Bình',
     metaDescription:
-      'Bánh kem sinh nhật trang trí theo yêu cầu, ghi chữ miễn phí. Đặt kèm bó hoa hoặc giỏ hoa, giao cùng lúc tận nơi tại TP.HCM.',
+      'Bánh kem sinh nhật trang trí theo yêu cầu, ghi chữ miễn phí. Đặt kèm bó hoa hoặc giỏ hoa, giao cùng lúc tận nơi tại Thăng Bình.',
     intro:
       'Bánh kem sinh nhật nhỏ xinh, trang trí và ghi chữ theo yêu cầu. Đặt kèm hoa để người nhận có trọn bộ quà mừng sinh nhật, giao cùng một lần.',
     guide: [
@@ -186,7 +186,7 @@ export const categories: Category[] = [
     slug: 'mam-qua-cuoi',
     name: 'Mâm quả cưới',
     navName: 'Mâm quả',
-    seoTitle: 'Mâm quả cưới, tráp ăn hỏi trọn gói TP.HCM',
+    seoTitle: 'Mâm quả cưới, tráp ăn hỏi trọn gói Thăng Bình',
     metaDescription:
       'Mâm quả cưới, tráp ăn hỏi trang trí hoa tươi và trái cây kết rồng phượng. Nhận đặt trọn gói, giao tận nhà gái đúng giờ lễ.',
     intro:

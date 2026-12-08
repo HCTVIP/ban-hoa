@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
   if (!p) return {}
   const meta = pageMeta({
     title: `${p.name} – ${formatPrice(p.price)}`,
-    description: `${p.short} Giá ${formatPrice(p.price)}, giao nhanh 2 giờ tại ${site.city}.`.slice(0, 160),
+    description: `${p.short} Giá ${formatPrice(p.price)}, giao tận nơi ${site.city}, ${site.province}.`.slice(0, 160),
     path: `/san-pham/${p.slug}`
   })
   return { ...meta, other: { 'product:price:amount': String(p.price), 'product:price:currency': 'VND' } }
@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: Props) {
           <p>{p.short}</p>
           <AddToCart slug={p.slug} />
           <ul className='perks'>
-            <li><Icon name='truck' size={18} /> Giao nhanh 2 giờ nội thành {site.city}</li>
+            <li><Icon name='truck' size={18} /> Giao tận nơi {site.city} và lân cận</li>
             <li><Icon name='gift' size={18} /> Tặng thiệp viết tay miễn phí</li>
             <li><Icon name='camera' size={18} /> Gửi ảnh thực tế trước khi giao</li>
             <li><Icon name='phone' size={18} /> <span>Hỗ trợ: <a href={`tel:${site.phoneE164}`}>{site.phone}</a></span></li>

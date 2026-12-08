@@ -13,8 +13,8 @@ import { absoluteUrl } from '@/config/site'
 import type { ReviewRecord } from '@/lib/db'
 
 export const usps = [
-  ['truck', 'Giao nhanh, đúng giờ', 'Nội thành giao trong khoảng 2 giờ, hẹn giờ chính xác theo yêu cầu.'],
-  ['wallet', `Miễn phí giao từ ${formatPrice(site.shipping.freeFrom)}`, `Đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} nội thành.`],
+  ['truck', 'Giao nhanh, đúng giờ', 'Giao trong ngày, hẹn khung giờ chính xác theo yêu cầu.'],
+  ['wallet', `Miễn phí giao từ ${formatPrice(site.shipping.freeFrom)}`, `Đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} quanh Hà Lam.`],
   ['gift', 'Tặng thiệp & băng rôn', 'Viết thiệp tay, in băng rôn kệ hoa miễn phí.'],
   ['camera', 'Gửi ảnh thực tế', 'Chụp ảnh hoa trước khi giao để bạn duyệt.'],
   ['leaf', 'Hoa tươi mỗi ngày', 'Hoa nhập mới mỗi sáng, cắm thủ công.'],
@@ -125,7 +125,7 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
           <li>Shop gọi xác nhận, gửi ảnh hoa thực tế và giao tận nơi.</li>
         </ol>
         <p className='muted'>
-          Từ 01/07/2025 TP.HCM không còn cấp quận; shop vẫn giao toàn bộ các phường thuộc khu vực {area.name} cũ.
+          Từ 01/07/2025 các xã được sắp xếp theo đơn vị hành chính mới; shop vẫn giao toàn bộ khu vực {area.name} theo địa danh quen thuộc.
         </p>
       </article>
 
@@ -142,7 +142,7 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
       <Reviews reviews={reviews} title={`Khách hàng nói gì về ${site.name}`} />
 
       <nav className='section' aria-labelledby='other-areas'>
-        <h2 id='other-areas'>Khu vực gần {area.name}</h2>
+        <h2 id='other-areas'>Khu vực giao hoa khác</h2>
         <ul className='chip-list'>
           {nearby.map((a) => (
             <li key={a.slug}><Link href={areaPath(a)}>Shop hoa tươi {a.name}</Link></li>

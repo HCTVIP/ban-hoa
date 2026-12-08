@@ -36,7 +36,7 @@ export function floristJsonLd() {
     description: site.description,
     telephone: site.phoneE164,
     email: site.email,
-    priceRange: '450.000₫ – 3.500.000₫',
+    priceRange: '480.000₫ – 7.300.000₫',
     currenciesAccepted: 'VND',
     paymentAccepted: 'Tiền mặt, Chuyển khoản',
     foundingDate: String(site.foundingYear),
@@ -45,10 +45,9 @@ export function floristJsonLd() {
       streetAddress: site.address.street,
       addressLocality: site.address.district,
       addressRegion: site.address.city,
-      postalCode: site.address.postalCode,
       addressCountry: site.address.country
     },
-    geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+    ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -129,7 +128,7 @@ export function productJsonLd(
       shippingDetails: {
         '@type': 'OfferShippingDetails',
         shippingRate: { '@type': 'MonetaryAmount', value: p.price >= site.shipping.freeFrom ? 0 : site.shipping.fee, currency: 'VND' },
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'VN', addressRegion: 'SG' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'VN' },
         deliveryTime: {
           '@type': 'ShippingDeliveryTime',
           handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },

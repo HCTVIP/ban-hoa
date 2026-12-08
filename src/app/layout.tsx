@@ -30,10 +30,8 @@ export const metadata: Metadata = {
   },
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   other: {
-    'geo.region': 'VN-SG',
-    'geo.placename': site.address.city,
-    'geo.position': `${site.geo.lat};${site.geo.lng}`,
-    ICBM: `${site.geo.lat}, ${site.geo.lng}`
+    'geo.placename': `${site.address.street}, ${site.address.district}, ${site.address.city}`,
+    ...(site.geo ? { 'geo.position': `${site.geo.lat};${site.geo.lng}`, ICBM: `${site.geo.lat}, ${site.geo.lng}` } : {})
   }
 }
 

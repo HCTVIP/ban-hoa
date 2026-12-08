@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import { site } from '@/config/site'
-import { areaPath, areas } from '@/data/areas'
+import { areaPath, areas, otherAreas } from '@/data/areas'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ContactBox } from '@/components/AreaPage'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: `Khu vực giao hoa tận nơi tại ${site.city}`,
-  description: `${site.name} giao hoa tận nơi ${areas.length} khu vực ${site.city}: Quận 1, Quận 3, Quận 7, Bình Thạnh, Thủ Đức… Xem thời gian giao từng khu, miễn phí từ 500K.`,
+  description: `${site.name} giao hoa tận nơi Hà Lam và các xã ${site.city}, Quế Sơn, Duy Xuyên, Tam Kỳ. Xem khu vực giao, thời gian và phí giao.`,
   path: '/khu-vuc-giao-hoa'
 })
 
@@ -29,6 +29,11 @@ export default function AreasPage() {
           </li>
         ))}
       </ul>
+      <div className='section prose'>
+        <h2>Các xã, khu vực khác shop vẫn giao</h2>
+        <p>{otherAreas.join(' · ')}</p>
+        <p className='muted'>Không thấy nơi bạn cần? Gọi hotline hoặc nhắn Zalo, shop báo thời gian và phí giao ngay.</p>
+      </div>
       <div className='section'><ContactBox /></div>
     </div>
   )

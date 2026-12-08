@@ -289,7 +289,7 @@ export const posts: Post[] = [
         ]
       },
       {
-        heading: 'Thời tiết TP.HCM và độ bền của hoa',
+        heading: 'Thời tiết nắng nóng và độ bền của hoa',
         paragraphs: [
           'Trời nóng làm hoa mỏng cánh nhanh héo. Ưu tiên hồng, lan, cẩm chướng, cát tường; hạn chế loại cánh quá mỏng nếu tổ chức ngoài trời buổi trưa.'
         ]
