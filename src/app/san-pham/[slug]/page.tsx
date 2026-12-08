@@ -82,7 +82,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </article>
 
-      <section className='prose' aria-labelledby='desc'>
+      <section className='section prose' aria-labelledby='desc'>
         <h2 id='desc'>Mô tả {p.name.toLowerCase()}</h2>
         <p>{p.details}</p>
         <p>

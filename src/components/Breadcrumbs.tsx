@@ -6,6 +6,7 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
   const all = [{ name: 'Trang chủ', path: '/' }, ...items]
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(all)} />
       <nav aria-label='Breadcrumb' className='breadcrumbs'>
         <ol>
           {all.map((it, i) => (
@@ -15,7 +16,6 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
           ))}
         </ol>
       </nav>
-      <JsonLd data={breadcrumbJsonLd(all)} />
     </>
   )
 }

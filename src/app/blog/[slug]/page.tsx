@@ -40,6 +40,7 @@ export default async function PostPage({ params }: Props) {
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Cẩm nang', path: '/blog' }, { name: p.title, path: `/blog/${p.slug}` }]} />
       <article className='section prose'>
+        <p className='eyebrow'>Cẩm nang</p>
         <h1>{p.title}</h1>
         <p className='muted'>
           {site.name} · Cập nhật <time dateTime={p.updatedAt}>{new Date(p.updatedAt).toLocaleDateString('vi-VN')}</time>

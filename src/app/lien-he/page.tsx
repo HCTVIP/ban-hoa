@@ -16,6 +16,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ name: 'Liên hệ', path: '/lien-he' }]} />
       <div className='section cart-layout'>
         <div className='prose'>
+          <p className='eyebrow'>Hỗ trợ khách hàng</p>
           <h1>Liên hệ {site.name}</h1>
           <address style={{ fontStyle: 'normal' }}>
             <p><strong>Địa chỉ:</strong> {site.address.street}, {site.address.district}, {site.address.city}</p>

@@ -75,6 +75,9 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
   const faqs = areaFaqs(area)
   const popularCats = area.popular.slice(0, 3).map((slug) => getCategory(slug)!).filter(Boolean)
   const otherCats = categories.filter((c) => !popularCats.includes(c))
+  const catBlocks = popularCats
+    .map((c) => ({ c, items: products.filter((p) => p.category === c.slug).slice(0, 4) }))
+    .filter((b) => b.items.length > 0)
   const nearby = area.nearby.map((slug) => areas.find((a) => a.slug === slug)).filter((a): a is Area => !!a)
   return (
     <div className='container'>
@@ -87,24 +90,21 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
       <ContactBox areaName={area.name} />
       <UspGrid title={`Vì sao nên đặt hoa tại ${site.name}?`} />
 
-      {popularCats.map((c) => {
-        const items = products.filter((p) => p.category === c.slug).slice(0, 4)
-        if (!items.length) return null
-        return (
-          <section key={c.slug} className='section' aria-labelledby={`c-${c.slug}`}>
-            <h2 id={`c-${c.slug}`}>{c.name} {area.name} bán chạy</h2>
-            <div className='grid'>{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            <p className='see-more'><Link href={`/${c.slug}`} className='link-arrow'>Xem thêm {c.name.toLowerCase()} <Icon name='arrow' size={16} /></Link></p>
-          </section>
-        )
-      })}
-
-      <p className='see-more'>
-        Danh mục khác:{' '}
-        {otherCats.map((c, i) => (
-          <span key={c.slug}>{i > 0 && ' · '}<Link href={`/${c.slug}`}>{c.name}</Link></span>
-        ))}
-      </p>
+      {catBlocks.map(({ c, items }, idx) => (
+        <section key={c.slug} className='section' aria-labelledby={`c-${c.slug}`}>
+          <h2 id={`c-${c.slug}`}>{c.name} {area.name} bán chạy</h2>
+          <div className='grid'>{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+          <p className='see-more'><Link href={`/${c.slug}`} className='link-arrow'>Xem thêm {c.name.toLowerCase()} <Icon name='arrow' size={16} /></Link></p>
+          {idx === catBlocks.length - 1 && (
+            <p className='see-more muted'>
+              Danh mục khác:{' '}
+              {otherCats.map((o, i) => (
+                <span key={o.slug}>{i > 0 && ' · '}<Link href={`/${o.slug}`}>{o.name}</Link></span>
+              ))}
+            </p>
+          )}
+        </section>
+      ))}
 
       <article className='section prose'>
         <h2>Nơi khách hay gửi hoa tại {area.name}</h2>
@@ -129,7 +129,7 @@ export function AreaPage({ area, reviews, products }: { area: Area; reviews: Rev
         </p>
       </article>
 
-      <section className='prose faq' aria-labelledby='faq-h'>
+      <section className='section prose faq' aria-labelledby='faq-h'>
         <h2 id='faq-h'>Câu hỏi thường gặp khi đặt hoa tại {area.name}</h2>
         {faqs.map((f) => (
           <details key={f.q}>

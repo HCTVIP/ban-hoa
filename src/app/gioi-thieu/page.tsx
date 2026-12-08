@@ -14,6 +14,7 @@ export default function AboutPage() {
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Giới thiệu', path: '/gioi-thieu' }]} />
       <div className='section prose'>
+        <p className='eyebrow'>Về tiệm</p>
         <h1>Giới thiệu {site.name}</h1>
         <p>
           {site.name} là tiệm hoa tươi tại {site.address.street}, {site.address.district}, {site.address.city}, hoạt động từ năm {site.foundingYear}.

@@ -15,10 +15,11 @@ export default function AreasPage() {
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Khu vực giao hoa', path: '/khu-vuc-giao-hoa' }]} />
-      <div className='section prose'>
+      <header className='page-head'>
+        <p className='eyebrow'>Giao hoa tận nơi · {areas.length} khu vực chính</p>
         <h1>Khu vực giao hoa tận nơi tại {site.city}</h1>
-        <p>Chọn khu vực của người nhận để xem mẫu hoa bán chạy, thời gian giao dự kiến và cách đặt hoa nhanh nhất.</p>
-      </div>
+        <p className='lead'>Chọn khu vực của người nhận để xem mẫu hoa bán chạy, thời gian giao dự kiến và cách đặt hoa nhanh nhất.</p>
+      </header>
       <ul className='area-grid'>
         {areas.map((a) => (
           <li key={a.slug}>

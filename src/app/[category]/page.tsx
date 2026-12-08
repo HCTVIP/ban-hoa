@@ -78,7 +78,7 @@ export default async function CategoryPage({ params }: Props) {
         )}
       </section>
 
-      <section className='prose faq' aria-labelledby='faq'>
+      <section className='section prose faq' aria-labelledby='faq'>
         <h2 id='faq'>Hỏi đáp về {c.name.toLowerCase()}</h2>
         {c.faqs.map((f) => (
           <details key={f.q}>

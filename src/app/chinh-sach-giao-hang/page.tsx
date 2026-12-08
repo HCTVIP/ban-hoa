@@ -13,6 +13,7 @@ export default function ShippingPolicyPage() {
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Chính sách giao hàng', path: '/chinh-sach-giao-hang' }]} />
       <div className='section prose'>
+        <p className='eyebrow'>Chính sách</p>
         <h1>Chính sách giao hàng và đổi trả</h1>
         <h2>Khu vực và thời gian giao</h2>
         <p>

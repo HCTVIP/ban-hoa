@@ -14,14 +14,18 @@ export default function BlogIndex() {
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Cẩm nang', path: '/blog' }]} />
-      <div className='section prose'>
+      <header className='page-head'>
+        <p className='eyebrow'>Cẩm nang · {posts.length} bài viết</p>
         <h1>Cẩm nang hoa tươi</h1>
+        <p className='lead'>Ý nghĩa các loài hoa, cách chọn hoa theo dịp và mẹo giữ hoa tươi lâu.</p>
+      </header>
+      <div className='post-list'>
         {posts.map((p) => (
-          <article key={p.slug} style={{ marginBottom: 28 }}>
-            <h2><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2>
-            <p className='muted'>
+          <article key={p.slug}>
+            <p className='post-meta'>
               <time dateTime={p.publishedAt}>{new Date(p.publishedAt).toLocaleDateString('vi-VN')}</time>
             </p>
+            <h2><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2>
             <p>{p.description}</p>
           </article>
         ))}
