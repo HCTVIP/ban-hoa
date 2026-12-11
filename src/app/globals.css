@@ -704,3 +704,38 @@ body:has(.content-form) .float-call { display: none; }
   .content-savebar .btn { flex: 1 1 auto; }
   .content-savebar-msg { flex: 1 1 100%; }
 }
+
+/* ================= Trang chủ: ảnh hoa là trung tâm ================= */
+.m-more { display: none; }
+/* Máy tính / máy tính bảng: lưới "Mẫu hoa nổi bật" giữ 8 mẫu */
+@media (min-width: 561px) { .home-picks > :nth-child(n + 9) { display: none; } }
+@media (max-width: 560px) {
+  /* Đầu trang gọn: bỏ ảnh lớn và đoạn giới thiệu, giữ tiêu đề + 2 nút + 3 ý nhanh */
+  .hero .hero-visual, .hero .lead { display: none; }
+  .hero h1 { margin-bottom: 18px; }
+  .hero-grid { padding: 20px 0 28px; gap: 0; }
+  .hero::before { display: none; }
+  /* 16 mẫu hoa + nút xem tất cả */
+  .m-more { display: block; margin-top: 24px; }
+
+  /* Phần giới thiệu tiệm (~30% trang): khoảng cách nhỏ, chỉ giữ ý chính */
+  .home-extras { --sec: 36px; }
+  .home-extras h2, .home-extras .section-head h2 { font-size: 1.35rem; }
+  .home-extras .usp-band { padding-block: 30px; }
+  .home-extras .usp-band h2 { margin-bottom: 14px; }
+  .home-extras .usp-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .home-extras .usp-grid li, .home-extras .usp-grid li:nth-child(2n), .home-extras .usp-grid li:not(:nth-child(3n + 1)) { padding: 10px 6px; align-items: center; text-align: center; }
+  .home-extras .usp-grid strong { font-size: .82rem; }
+  .home-extras .usp-grid span { display: none; }
+  .home-extras .usp-grid .icon { width: 20px; height: 20px; margin: 0; }
+  .home-extras .story .prose > p:not(.eyebrow) { display: none; }
+  .home-extras .story blockquote { font-size: 1rem; margin-block: 10px 12px; }
+  .home-extras .spaced { display: none; }
+  .home-extras .post-grid { grid-auto-columns: 70%; }
+  .home-extras .post-card .muted, .home-extras .post-meta { display: none; }
+  .home-extras .post-card h3 { margin: 0; font-size: 1rem; }
+  .home-extras .post-card, .home-extras .post-card + .post-card { padding: 14px; }
+  .home-extras .faq-wrap { gap: 8px; }
+  .home-extras .faq-wrap .muted { font-size: .86rem; margin: 6px 0 0; }
+  .home-extras .faq details:nth-child(n + 5) { display: none; }
+}

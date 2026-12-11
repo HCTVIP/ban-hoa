@@ -44,8 +44,8 @@ function HeroTitle({ title, highlight }: { title: string; highlight: string }) {
 
 export default async function HomePage() {
   const [featured, all, c, site] = await Promise.all([featuredProducts(), getProducts(), getContent(), getSite()])
-  // Lưới 4 cột: lấy đủ 8 mẫu (mẫu nổi bật trước, thêm mẫu khác cho chẵn hàng)
-  const picks = [...featured, ...all.filter((p) => !featured.some((f) => f.slug === p.slug))].slice(0, 8)
+  // Mẫu nổi bật trước, thêm mẫu khác cho chẵn hàng. Máy tính hiện 8 (lưới 4 cột), điện thoại hiện 16 (CSS .home-picks)
+  const picks = [...featured, ...all.filter((p) => !featured.some((f) => f.slug === p.slug))].slice(0, 16)
   const spotlight = featured[0]
   const storyProduct = all[5] || featured[1]
   const heroSrc = c.hero.imageId ? uploadedImage(c.hero.imageId, 900) : photoUrl(site.heroPhoto, 760, 950)
@@ -134,10 +134,16 @@ export default async function HomePage() {
           </div>
           <Link href='/san-pham' className='link-arrow'>Xem tất cả <Icon name='arrow' size={16} /></Link>
         </div>
-        <div className='grid'>
+        <div className='grid home-picks'>
           {picks.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
+        <div className='m-more'>
+          <Link href='/san-pham' className='btn btn-outline btn-block'>Xem tất cả {all.length} mẫu hoa <Icon name='arrow' size={16} /></Link>
+        </div>
       </section>
+
+      {/* Phần giới thiệu tiệm: trên điện thoại thu gọn (CSS .home-extras) để ảnh hoa là trung tâm */}
+      <div className='home-extras'>
 
       <UspGrid title={s.uspTitle} dark />
 
@@ -213,6 +219,7 @@ export default async function HomePage() {
         )}
         {c.faqs.length > 0 && <JsonLd data={faqJsonLd(c.faqs)} />}
       </section>
+      </div>
     </>
   )
 }
