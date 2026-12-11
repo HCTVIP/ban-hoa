@@ -25,12 +25,3 @@ services:
         sync: false
       - key: GOOGLE_SITE_VERIFICATION
         sync: false
-
-# Database cũ trên Render (gói free hết hạn 30 ngày). Dữ liệu đã chuyển sang Supabase 11/12/2026;
-# xoá khối này sau khi xoá ban-hoa-db trên Dashboard.
-databases:
-  - name: ban-hoa-db
-    plan: free
-    region: singapore
-    databaseName: banhoa
-    user: banhoa
