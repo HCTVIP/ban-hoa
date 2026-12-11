@@ -1,15 +1,16 @@
 import { cache } from 'react'
 import { mergeContent, siteFrom, type SiteContent } from '@/config/content'
+import { retryDuringBuild } from './build-retry'
 import { dbGetContent, hasDb, isBuildPhase } from './db'
 
 /**
- * Lúc `next build` có thể không kết nối được DB: thử đúng 1 lần (tối đa 4 giây) cho cả quá trình build,
- * không được thì dùng nội dung mặc định – trang sẽ tự làm mới từ DB khi chạy (ISR).
+ * Lúc `next build`: đọc DB (thử lại khi bị từ chối, xem retryDuringBuild); vẫn lỗi thì dùng nội dung mặc định,
+ * trang tự làm mới từ DB khi chạy (ISR).
  */
 let buildAttempt: Promise<unknown | null> | null = null
 function loadStored(): Promise<unknown | null> {
   if (isBuildPhase() && hasDb()) {
-    buildAttempt ??= Promise.race([dbGetContent(), new Promise<null>((r) => setTimeout(() => r(null), 4000))]).catch(() => null)
+    buildAttempt ??= retryDuringBuild<unknown | null>('nội dung trang', () => dbGetContent(), null)
     return buildAttempt
   }
   return dbGetContent().catch((e) => {

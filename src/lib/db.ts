@@ -34,7 +34,17 @@ function getPool() {
   if (!url) return null
   if (!pool) {
     const needSsl = /sslmode=require/.test(url) || /\.render\.com|neon\.tech|supabase\.co/.test(url)
-    pool = new Pool({ ...connectionConfig(url), max: 5, connectionTimeoutMillis: 8000, ssl: needSsl ? { rejectUnauthorized: false } : undefined })
+    // Lúc build Next chạy nhiều worker song song, mỗi worker 1 pool -> giới hạn 1 kết nối và nhả ngay khi rảnh,
+    // tránh vượt số kết nối của Supabase Session pooler ("too many clients" / "max clients reached").
+    const building = isBuildPhase()
+    pool = new Pool({
+      ...connectionConfig(url),
+      max: building ? 1 : 5,
+      idleTimeoutMillis: building ? 200 : 10000,
+      allowExitOnIdle: building,
+      connectionTimeoutMillis: 8000,
+      ssl: needSsl ? { rejectUnauthorized: false } : undefined
+    })
   }
   return pool
 }
