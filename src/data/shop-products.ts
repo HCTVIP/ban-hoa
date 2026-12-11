@@ -2,7 +2,7 @@ import type { Product } from './products'
 
 /**
  * Sản phẩm thật của shop – lấy từ web cũ của chủ shop (ảnh thật do tiệm cắm).
- * Giá = giá web cũ + 300.000₫. Ảnh: public/hoa/<slug>-{300,600,1200}.webp
+ * Giá = giá web cũ + 300.000₫. Ảnh: nằm trong DB (bảng images, products.image_id) từ 11/12/2026
  * File sinh tự động; sau khi deploy, sửa sản phẩm tại /quan-tri.
  */
 export const shopProducts: Product[] = [
@@ -15,7 +15,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hướng dương","Hồng cam","Hồng phấn"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-sinh-nhat-huong-duong-hong-cam-sn01",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -28,7 +27,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng vàng","Đồng tiền cam"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-vang-dong-tien-cam-sn02",
     updatedAt: '2026-12-07'
   },
   {
@@ -40,7 +38,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hướng dương","Hồng cam","Hồng trắng"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-huong-duong-lon-sn03",
     updatedAt: '2026-12-07'
   },
   {
@@ -52,7 +49,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng phấn","Hồng sen","Hồng kem"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-phan-hong-sen-sn04",
     updatedAt: '2026-12-07'
   },
   {
@@ -64,7 +60,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng phấn","Hoa baby"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-phan-nho-xinh-sn05",
     updatedAt: '2026-12-07'
   },
   {
@@ -76,7 +71,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hướng dương","Hồng vàng","Hoa baby"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-huong-duong-ruc-ro-sn06",
     updatedAt: '2026-12-07'
   },
   {
@@ -88,7 +82,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng phấn","Hồng sen","Hồng trắng"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-phan-hong-sen-lon-sn07",
     updatedAt: '2026-12-07'
   },
   {
@@ -101,7 +94,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["3 hướng dương","Lá xanh"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-huong-duong-3-bong-sn08",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -114,7 +106,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng cam","Hoa baby trắng"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-cam-baby-trang-sn09",
     updatedAt: '2026-12-07'
   },
   {
@@ -126,7 +117,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng cam đào","Lá bạc"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-cam-la-bac-sn10",
     updatedAt: '2026-12-07'
   },
   {
@@ -138,7 +128,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng đỏ","Hồng kem"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-do-hong-kem-sn11",
     updatedAt: '2026-12-07'
   },
   {
@@ -150,7 +139,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hướng dương","Hồng trắng"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-huong-duong-hong-trang-sn12",
     updatedAt: '2026-12-07'
   },
   {
@@ -162,7 +150,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng đỏ","Hồng trắng","Lá bạc"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-do-trang-sn13",
     updatedAt: '2026-12-07'
   },
   {
@@ -174,7 +161,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; shop gửi ảnh thực tế trước khi giao. Màu hoa có thể thay đổi nhẹ theo mùa.",
     flowers: ["Hồng đỏ","Hồng trắng","Hồng kem"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-do-trang-kem-lon-sn14",
     updatedAt: '2026-12-07'
   },
   {
@@ -186,7 +172,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng vàng","Cúc vàng","Lá xanh"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-vang-kt01",
     updatedAt: '2026-12-07'
   },
   {
@@ -198,7 +183,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng đỏ","Lan hồ điệp trắng","Hoa baby"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-do-lan-trang-kt02",
     updatedAt: '2026-12-07'
   },
   {
@@ -210,7 +194,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hướng dương","Hồng vàng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-huong-duong-kt03",
     updatedAt: '2026-12-07'
   },
   {
@@ -222,7 +205,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng phấn","Hồng kem","Lá bạc"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-phan-kt04",
     updatedAt: '2026-12-07'
   },
   {
@@ -234,7 +216,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng đỏ","Hồng trắng","Lá bạc"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-khai-truong-hong-do-trang-kt05",
     updatedAt: '2026-12-07'
   },
   {
@@ -246,7 +227,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng phấn","Hồng sen"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-phan-giay-xep-kt06",
     updatedAt: '2026-12-07'
   },
   {
@@ -258,7 +238,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hướng dương","Đồng tiền cam","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-huong-duong-cam-2-tang-kt07",
     updatedAt: '2026-12-07'
   },
   {
@@ -270,7 +249,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng cam","Hồng đỏ","Lá vàng trang trí"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-cam-la-vang-kt08",
     updatedAt: '2026-12-07'
   },
   {
@@ -282,7 +260,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng vàng","Cúc vàng","Đồng tiền"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-vang-2-tang-kt09",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -295,7 +272,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng đỏ","Hồng trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-do-trang-sang-trong-kt10",
     updatedAt: '2026-12-07'
   },
   {
@@ -307,7 +283,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng đỏ","Hoa baby"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-do-2-tang-kt11",
     updatedAt: '2026-12-07'
   },
   {
@@ -319,7 +294,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng phấn","Hồng kem","Cúc"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-pastel-2-tang-kt12",
     updatedAt: '2026-12-07'
   },
   {
@@ -331,7 +305,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng đỏ","Hồng phấn"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-khai-truong-do-hong-kt13",
     updatedAt: '2026-12-07'
   },
   {
@@ -343,7 +316,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng kem","Hồng cam"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-kem-cam-kt14",
     updatedAt: '2026-12-07'
   },
   {
@@ -355,7 +327,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng vàng","Hồng đỏ","Hồng trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-phoi-mau-vang-do-kt15",
     updatedAt: '2026-12-07'
   },
   {
@@ -367,7 +338,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hướng dương","Hồng cam"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-huong-duong-giay-trang-kt16",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -380,7 +350,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng phấn","Hồng cam","Hướng dương"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-cam-pastel-kt17",
     updatedAt: '2026-12-07'
   },
   {
@@ -392,7 +361,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng kem","Hồng vàng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-kem-vang-kt18",
     updatedAt: '2026-12-07'
   },
   {
@@ -404,7 +372,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Kệ hoa được giao trước giờ khai trương, dựng kệ và chỉnh băng rôn tại chỗ; băng rôn chúc mừng in miễn phí. Màu giấy và hoa phụ có thể đổi theo yêu cầu.",
     flowers: ["Hồng phấn","Hồng trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-khai-truong-hong-phan-2-tang-kt19",
     updatedAt: '2026-12-07'
   },
   {
@@ -416,7 +383,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng đỏ","Hoa baby trắng"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/ke-hoa-trai-tim-hong-do-ty01",
     updatedAt: '2026-12-07'
   },
   {
@@ -428,7 +394,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng đỏ","Hoa baby trắng"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-hong-do-trai-tim-ty02",
     updatedAt: '2026-12-07'
   },
   {
@@ -440,7 +405,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng đỏ","Hồng trắng","Hoa baby"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-trai-tim-hong-do-trang-ty03",
     updatedAt: '2026-12-07'
   },
   {
@@ -452,7 +416,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng phấn"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-phan-lon-ty04",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -465,7 +428,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng phấn","Lá bạch đàn"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-phan-bach-dan-ty05",
     updatedAt: '2026-12-07'
   },
   {
@@ -477,7 +439,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng phấn","Lá bạch đàn"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-phan-giay-hong-ty06",
     updatedAt: '2026-12-07'
   },
   {
@@ -489,7 +450,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng đỏ","Hoa baby trắng"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-do-giay-den-ty07",
     updatedAt: '2026-12-07'
   },
   {
@@ -501,7 +461,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng đỏ","Hoa baby trắng"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-do-lon-baby-ty08",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -514,7 +473,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa được cắm trong ngày, kèm thiệp viết tay miễn phí; có thể giao bất ngờ, không báo tên người gửi. Shop gửi ảnh thực tế trước khi giao.",
     flowers: ["Hồng đỏ","Hoa baby trắng"],
     size: "Bó hoa cầm tay",
-    photo: "/hoa/bo-hoa-hong-do-tron-ty09",
     updatedAt: '2026-12-07'
   },
   {
@@ -526,7 +484,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Hướng dương","Cúc trắng","Hoa hồng kem"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/vong-hoa-chia-buon-huong-duong-cuc-trang-ht01",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -539,7 +496,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Lan trắng","Lá xanh"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-chia-buon-trang-3-tang-ht02",
     updatedAt: '2026-12-07'
   },
   {
@@ -551,7 +507,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng vàng","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-vang-2-tang-ht03",
     updatedAt: '2026-12-07'
   },
   {
@@ -563,7 +518,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Lan trắng","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-thanh-gia-trang-ht04",
     updatedAt: '2026-12-07'
   },
   {
@@ -575,7 +529,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc vàng","Cúc trắng","Hồng kem"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-vang-trang-no-den-ht05",
     updatedAt: '2026-12-07'
   },
   {
@@ -587,7 +540,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cẩm tú cầu xanh","Cúc trắng","Hồng trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-xanh-duong-ht06",
     updatedAt: '2026-12-07'
   },
   {
@@ -599,7 +551,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng kem","Cát tường"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-vong-nguyet-hong-kem-ht07",
     updatedAt: '2026-12-07'
   },
   {
@@ -611,7 +562,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Lan tím","Cúc vàng","Lá xanh"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-chia-buon-lan-tim-vang-ht08",
     updatedAt: '2026-12-07'
   },
   {
@@ -623,7 +573,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng trắng","Lá xanh"],
     size: "Kệ đứng 3 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-3-tang-ht09",
     updatedAt: '2026-12-07'
   },
   {
@@ -635,7 +584,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Lá xanh"],
     size: "Giỏ hoa",
-    photo: "/hoa/gio-hoa-chia-buon-cuc-trang-ht10",
     updatedAt: '2026-12-07'
   },
   {
@@ -647,7 +595,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng phấn","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-thanh-khiet-ht11",
     updatedAt: '2026-12-07'
   },
   {
@@ -659,7 +606,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Lan tím","Cúc trắng","Hồng kem"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-chia-buon-lan-tim-trang-ht12",
     updatedAt: '2026-12-07'
   },
   {
@@ -671,7 +617,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc vàng","Cúc trắng","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-cuc-vang-ht13",
     updatedAt: '2026-12-07'
   },
   {
@@ -683,7 +628,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng kem","Lan trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-hong-kem-lon-ht14",
     updatedAt: '2026-12-07'
   },
   {
@@ -695,7 +639,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng trắng","Lá xanh"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-chia-buon-trang-ht15",
     updatedAt: '2026-12-07'
   },
   {
@@ -707,7 +650,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Lan vũ nữ vàng","Cúc vàng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-lan-vang-ht16",
     updatedAt: '2026-12-07'
   },
   {
@@ -719,7 +661,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Lan tím","Cúc trắng","Hồng kem"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-chia-buon-lan-tim-3-tang-ht17",
     updatedAt: '2026-12-07'
   },
   {
@@ -731,7 +672,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng trắng","Lá xanh"],
     size: "Kệ đứng 3 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-no-den-3-tang-ht18",
     updatedAt: '2026-12-07'
   },
   {
@@ -743,7 +683,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Hồng phấn","Cúc trắng","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-hong-phan-trang-ht19",
     updatedAt: '2026-12-07'
   },
   {
@@ -755,7 +694,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Lan tím","Cúc trắng"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-chia-buon-lan-tim-trang-nho-ht20",
     updatedAt: '2026-12-07'
   },
   {
@@ -767,7 +705,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng trắng","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-no-trang-ht21",
     updatedAt: '2026-12-07'
   },
   {
@@ -779,7 +716,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Cúc vàng"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/vong-hoa-chia-buon-cuc-trang-vang-ht22",
     updatedAt: '2026-12-07'
   },
   {
@@ -791,7 +727,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Hồng kem","Cúc vàng","Cúc trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-hong-kem-vang-ht23",
     updatedAt: '2026-12-07'
   },
   {
@@ -803,7 +738,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Hồng vàng cam","Cúc trắng","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-vang-cam-trang-ht24",
     updatedAt: '2026-12-07'
   },
   {
@@ -815,7 +749,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Lan tím","Cúc trắng","Hồng phấn"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-lan-tim-trang-ht25",
     updatedAt: '2026-12-07'
   },
   {
@@ -827,7 +760,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng trắng","Lá xanh"],
     size: "Cặp 2 kệ đứng",
-    photo: "/hoa/cap-ke-hoa-chia-buon-trang-cao-ht26",
     updatedAt: '2026-12-07'
   },
   {
@@ -839,7 +771,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng phấn","Lá xanh"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-thanh-gia-trang-hong-ht27",
     updatedAt: '2026-12-07'
   },
   {
@@ -851,7 +782,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng kem","Cẩm tú cầu"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-vong-nguyet-trang-xanh-ht28",
     updatedAt: '2026-12-07'
   },
   {
@@ -863,7 +793,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Lan tím","Cúc trắng","Hồng trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-lan-tim-cuc-trang-ht29",
     updatedAt: '2026-12-07'
   },
   {
@@ -875,7 +804,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Hồng vàng cam","Cúc trắng"],
     size: "Kệ đứng 2 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-vang-cam-trang-2-tang-ht30",
     updatedAt: '2026-12-07'
   },
   {
@@ -887,7 +815,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Cúc vàng"],
     size: "Kệ đứng 1 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-thanh-gia-cuc-trang-ht31",
     updatedAt: '2026-12-07'
   },
   {
@@ -899,7 +826,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm cắm. Hoa chia buồn được cắm trong ngày, giao đúng giờ viếng; băng rôn kính viếng in miễn phí theo nội dung bạn gửi. Màu hoa và loại hoa có thể thay đổi nhẹ theo mùa nhưng giữ đúng tông và kích thước.",
     flowers: ["Cúc trắng","Hồng trắng","Lá cọ"],
     size: "Kệ đứng 3 tầng",
-    photo: "/hoa/ke-hoa-chia-buon-trang-cao-3-tang-ht32",
     updatedAt: '2026-12-07'
   },
   {
@@ -911,7 +837,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Bánh làm trong ngày, ghi chữ miễn phí theo yêu cầu; có thể đặt kèm hoa để giao cùng lúc. Trang trí có thể thay đổi nhẹ theo nguyên liệu trong ngày.",
     flowers: ["Cupcake kem bắt hoa"],
     size: "Bánh kem",
-    photo: "/hoa/banh-kem-cupcake-bo-hoa-bk01",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -924,7 +849,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Bánh làm trong ngày, ghi chữ miễn phí theo yêu cầu; có thể đặt kèm hoa để giao cùng lúc. Trang trí có thể thay đổi nhẹ theo nguyên liệu trong ngày.",
     flowers: ["Kem tươi","Trái cây tươi"],
     size: "Bánh kem",
-    photo: "/hoa/banh-kem-trai-cay-tuoi-bk02",
     updatedAt: '2026-12-07'
   },
   {
@@ -936,7 +860,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Bánh làm trong ngày, ghi chữ miễn phí theo yêu cầu; có thể đặt kèm hoa để giao cùng lúc. Trang trí có thể thay đổi nhẹ theo nguyên liệu trong ngày.",
     flowers: ["Kem tươi","Hoa kem bắt tay"],
     size: "Bánh kem",
-    photo: "/hoa/banh-kem-hong-tang-me-bk03",
     updatedAt: '2026-12-07'
   },
   {
@@ -948,7 +871,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Bánh làm trong ngày, ghi chữ miễn phí theo yêu cầu; có thể đặt kèm hoa để giao cùng lúc. Trang trí có thể thay đổi nhẹ theo nguyên liệu trong ngày.",
     flowers: ["Kem tươi","Hoa kem"],
     size: "Bánh kem",
-    photo: "/hoa/banh-kem-vien-hoa-cuc-bk04",
     updatedAt: '2026-12-07'
   },
   {
@@ -960,7 +882,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Bánh làm trong ngày, ghi chữ miễn phí theo yêu cầu; có thể đặt kèm hoa để giao cùng lúc. Trang trí có thể thay đổi nhẹ theo nguyên liệu trong ngày.",
     flowers: ["Kem tươi","Trang trí trái tim"],
     size: "Bánh kem",
-    photo: "/hoa/banh-kem-xanh-trang-tri-trai-tim-bk05",
     updatedAt: '2026-12-07'
   },
   {
@@ -972,7 +893,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Bánh làm trong ngày, ghi chữ miễn phí theo yêu cầu; có thể đặt kèm hoa để giao cùng lúc. Trang trí có thể thay đổi nhẹ theo nguyên liệu trong ngày.",
     flowers: ["Kem tươi","Trang trí theo chủ đề"],
     size: "Bánh kem",
-    photo: "/hoa/banh-kem-hong-trang-tri-theo-chu-de-bk06",
     updatedAt: '2026-12-07'
   },
   {
@@ -984,7 +904,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Giá theo bộ mẫu trong ảnh; shop gọi xác nhận số mâm và lễ vật trong từng mâm trước khi chuẩn bị. Giao tận nơi trước giờ lễ, nên đặt trước 3–7 ngày.",
     flowers: ["Hoa tươi","Trái cây","Lễ vật theo yêu cầu"],
     size: "Bộ mâm quả",
-    photo: "/hoa/bo-mam-qua-cuoi-hoa-trang-hong-mq01",
     featured: true,
     updatedAt: '2026-12-07'
   },
@@ -997,7 +916,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Giá theo bộ mẫu trong ảnh; shop gọi xác nhận số mâm và lễ vật trong từng mâm trước khi chuẩn bị. Giao tận nơi trước giờ lễ, nên đặt trước 3–7 ngày.",
     flowers: ["Trái cây kết rồng phượng","Hoa tươi","Lễ vật theo yêu cầu"],
     size: "Bộ mâm quả",
-    photo: "/hoa/bo-mam-qua-cuoi-do-rong-phuong-mq02",
     updatedAt: '2026-12-07'
   },
   {
@@ -1009,7 +927,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Giá theo bộ mẫu trong ảnh; shop gọi xác nhận số mâm và lễ vật trong từng mâm trước khi chuẩn bị. Giao tận nơi trước giờ lễ, nên đặt trước 3–7 ngày.",
     flowers: ["Hoa tươi","Trái cây","Lễ vật theo yêu cầu"],
     size: "Bộ mâm quả",
-    photo: "/hoa/bo-mam-qua-cuoi-hong-xanh-mq03",
     updatedAt: '2026-12-07'
   },
   {
@@ -1021,7 +938,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Giá theo bộ mẫu trong ảnh; shop gọi xác nhận số mâm và lễ vật trong từng mâm trước khi chuẩn bị. Giao tận nơi trước giờ lễ, nên đặt trước 3–7 ngày.",
     flowers: ["Trái cây kết rồng phượng","Hoa tươi","Lễ vật theo yêu cầu"],
     size: "Bộ mâm quả",
-    photo: "/hoa/bo-mam-qua-cuoi-rong-phuong-hoa-tuoi-mq04",
     updatedAt: '2026-12-07'
   },
   {
@@ -1033,7 +949,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Giá theo bộ mẫu trong ảnh; shop gọi xác nhận số mâm và lễ vật trong từng mâm trước khi chuẩn bị. Giao tận nơi trước giờ lễ, nên đặt trước 3–7 ngày.",
     flowers: ["Trái cây kết rồng","Hoa vàng","Lễ vật theo yêu cầu"],
     size: "Bộ mâm quả",
-    photo: "/hoa/bo-mam-qua-cuoi-rong-vang-mq05",
     updatedAt: '2026-12-07'
   },
   {
@@ -1045,7 +960,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Giá theo bộ mẫu trong ảnh; shop gọi xác nhận số mâm và lễ vật trong từng mâm trước khi chuẩn bị. Giao tận nơi trước giờ lễ, nên đặt trước 3–7 ngày.",
     flowers: ["Tháp trái cây","Hoa hồng","Lễ vật theo yêu cầu"],
     size: "Bộ mâm quả",
-    photo: "/hoa/bo-mam-qua-cuoi-do-truyen-thong-mq06",
     updatedAt: '2026-12-07'
   },
   {
@@ -1057,7 +971,6 @@ export const shopProducts: Product[] = [
     details: "Ảnh thật do tiệm làm. Giá theo bộ mẫu trong ảnh; shop gọi xác nhận số mâm và lễ vật trong từng mâm trước khi chuẩn bị. Giao tận nơi trước giờ lễ, nên đặt trước 3–7 ngày.",
     flowers: ["Trái cây kết rồng phượng","Hoa tươi","Lễ vật theo yêu cầu"],
     size: "Bộ mâm quả",
-    photo: "/hoa/bo-mam-qua-cuoi-rong-phuong-do-mq07",
     updatedAt: '2026-12-07'
   }
 ]

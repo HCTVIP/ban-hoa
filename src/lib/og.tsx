@@ -42,15 +42,5 @@ export async function ogProductImage(
       console.error('ogProductImage failed', e)
     }
   }
-  if (p?.photo?.startsWith('/')) {
-    try {
-      const sharp = (await import('sharp')).default
-      const file = path.join(process.cwd(), 'public', `${p.photo}-${w > 600 || h > 600 ? 1200 : 600}.webp`)
-      const jpg = await sharp(await fs.readFile(file)).resize(w, h, { fit: 'cover' }).jpeg({ quality: 75 }).toBuffer()
-      return `data:image/jpeg;base64,${jpg.toString('base64')}`
-    } catch (e) {
-      console.error('ogProductImage local failed', e)
-    }
-  }
   return ogPhoto(p?.photo && !p.photo.startsWith('/') ? p.photo : '1494336956603-39a3641efa1c', w, h)
 }

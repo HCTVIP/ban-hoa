@@ -11,7 +11,7 @@ export interface Product {
   details: string
   flowers: string[]
   size: string
-  /** Ảnh có sẵn: đường dẫn ảnh tĩnh "/hoa/<slug>" (public/hoa/<slug>-{300,600,1200}.webp) hoặc ID ảnh Unsplash (minh hoạ). Dùng khi chưa tải ảnh lên (imageId). */
+  /** ID ảnh Unsplash (minh hoạ), dùng khi sản phẩm chưa có ảnh trong DB (imageId). */
   photo?: string
   /** ID ảnh shop tự tải lên qua trang quản trị (lưu trong DB) */
   imageId?: number
@@ -298,16 +298,11 @@ export const seedProducts: Product[] = [
 export const photoUrl = (id: string, w = 600, h = w) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`
 
-/** Ảnh tĩnh có sẵn 3 cỡ: chọn cỡ nhỏ nhất ≥ w */
-const localSize = (w: number) => (w <= 300 ? 300 : w <= 600 ? 600 : 1200)
-export const isLocalPhoto = (photo?: string) => Boolean(photo?.startsWith('/'))
 
-/** URL ảnh sản phẩm: ảnh shop tải lên → ảnh tĩnh của shop → ảnh Unsplash minh hoạ */
+/** URL ảnh sản phẩm: ảnh trong DB (bảng images) → ảnh Unsplash minh hoạ → icon */
 export const productImage = (p: Pick<Product, "slug" | "photo" | "imageId">, w = 600) =>
   p.imageId
     ? `/anh/${p.imageId}-${p.slug}.webp?w=${w}`
-    : isLocalPhoto(p.photo)
-      ? `${p.photo}-${localSize(w)}.webp`
-      : p.photo
+    : p.photo
         ? photoUrl(p.photo, w)
         : "/icon.svg"
