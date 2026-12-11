@@ -1,4 +1,4 @@
-# Render Blueprint: 1 web service Next.js + 1 PostgreSQL
+# Render Blueprint: 1 web service Next.js. Database: Supabase Postgres (Singapore), đặt DATABASE_URL trong Dashboard
 # Dashboard Render -> New -> Blueprint -> chọn repo ban-hoa
 services:
   - type: web
@@ -13,10 +13,9 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 20.19.4
+      # Chuỗi Session pooler của Supabase (cổng 5432), tự đặt trong Dashboard -> Environment
       - key: DATABASE_URL
-        fromDatabase:
-          name: ban-hoa-db
-          property: connectionString
+        sync: false
       - key: ADMIN_TOKEN
         generateValue: true
       # Mật khẩu đăng nhập /quan-tri, tự đặt trong Dashboard -> Environment
@@ -27,6 +26,8 @@ services:
       - key: GOOGLE_SITE_VERIFICATION
         sync: false
 
+# Database cũ trên Render (gói free hết hạn 30 ngày). Dữ liệu đã chuyển sang Supabase 11/12/2026;
+# xoá khối này sau khi xoá ban-hoa-db trên Dashboard.
 databases:
   - name: ban-hoa-db
     plan: free
