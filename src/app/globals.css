@@ -54,6 +54,8 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 p { margin: 0 0 1em; }
 
 .container { width: min(1240px, 100% - 40px); margin-inline: auto; }
+/* Màn hình máy tính rộng: nội dung rộng hơn, lề hai bên nhỏ lại */
+@media (min-width: 1281px) { .container { width: min(1480px, 100% - 96px); } }
 .section { margin-block: var(--sec); }
 .spaced { margin-top: 28px; }
 .muted { color: var(--muted); font-size: .94rem; }
