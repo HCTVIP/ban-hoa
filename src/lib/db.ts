@@ -12,12 +12,29 @@ import { retiredSampleSlugs, seedProducts, type Product } from '@/data/products'
 let pool: Pool | null = null
 let schemaReady: Promise<void> | null = null
 
+/**
+ * Chuỗi kết nối hợp lệ -> dùng nguyên. Mật khẩu có ký tự đặc biệt chưa mã hoá (# / ? [ ] ...) làm
+ * `new URL` của pg báo "Invalid URL" -> tự tách: mật khẩu là phần giữa ':' sau user và '@' cuối cùng.
+ */
+function connectionConfig(url: string) {
+  try {
+    new URL(url)
+    return { connectionString: url }
+  } catch {
+    const m = /^postgres(?:ql)?:\/\/([^:@/]+):(.*)@([^@:/?#]+)(?::(\d+))?\/([^?#]*)/.exec(url.trim())
+    if (!m) throw new Error('DATABASE_URL không đúng dạng postgresql://user:matkhau@host:cong/db')
+    const decode = (v: string) => { try { return decodeURIComponent(v) } catch { return v } }
+    const [, user, rawPw, host, port = '5432', database] = m
+    return { user, host, port: Number(port), database: decode(database || 'postgres'), password: /%[0-9A-Fa-f]{2}/.test(rawPw) ? decode(rawPw) : rawPw }
+  }
+}
+
 function getPool() {
   const url = process.env.DATABASE_URL
   if (!url) return null
   if (!pool) {
     const needSsl = /sslmode=require/.test(url) || /\.render\.com|neon\.tech|supabase\.co/.test(url)
-    pool = new Pool({ connectionString: url, max: 5, connectionTimeoutMillis: 8000, ssl: needSsl ? { rejectUnauthorized: false } : undefined })
+    pool = new Pool({ ...connectionConfig(url), max: 5, connectionTimeoutMillis: 8000, ssl: needSsl ? { rejectUnauthorized: false } : undefined })
   }
   return pool
 }
