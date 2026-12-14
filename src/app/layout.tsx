@@ -51,7 +51,8 @@ const baseMetadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 }
   },
-  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  // Mã xác minh Google Search Console (công khai). Biến môi trường GOOGLE_SITE_VERIFICATION, nếu có, được ưu tiên.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || '_DCf7-o9mgxGhyZFiQALh88xdGfnFPCe41rh1PRUshk' },
   other: {
     'geo.placename': `${site.address.street}, ${site.address.district}, ${site.address.city}`,
     ...(site.geo ? { 'geo.position': `${site.geo.lat};${site.geo.lng}`, ICBM: `${site.geo.lat}, ${site.geo.lng}` } : {})
