@@ -791,3 +791,6 @@ body { background-image: var(--bg-image, none); background-size: cover; backgrou
   .admin-bar-actions .btn { padding: 6px 10px; font-size: .8rem; white-space: nowrap; }
   .admin-wrap { padding-left: 14px; padding-right: 14px; }
 }
+
+/* Chừa chỗ cho nút gọi nổi để không che chữ cuối trang */
+.copyright { padding-bottom: 88px; }

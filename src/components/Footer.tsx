@@ -57,6 +57,7 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
             <li><Link href='/chinh-sach-giao-hang'>Chính sách giao hàng</Link></li>
             <li><Link href='/blog'>Cẩm nang hoa</Link></li>
             <li><Link href='/lien-he'>Liên hệ</Link></li>
+            <li><Link href='/quan-tri' rel='nofollow'>Quản trị</Link></li>
           </ul>
         </div>
         <div className='footer-areas'>
@@ -72,8 +73,6 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
         <span>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}.</span>
         <span>
           Ảnh minh hoạ từ <a href='https://unsplash.com' target='_blank' rel='noopener noreferrer'>Unsplash</a>
-          {' · '}
-          <Link href='/quan-tri' rel='nofollow'>Quản trị</Link>
         </span>
       </p>
     </footer>
