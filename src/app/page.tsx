@@ -125,7 +125,7 @@ export default async function HomePage() {
           <Link href='/san-pham' className='link-arrow'>Xem tất cả <Icon name='arrow' size={16} /></Link>
         </div>
         <div className='grid home-picks'>
-          {picks.map((p) => <ProductCard key={p.slug} p={p} />)}
+          {picks.map((p) => <ProductCard key={p.slug} p={p} eager />)}
         </div>
         <div className='m-more'>
           <Link href='/san-pham' className='btn btn-outline btn-block'>Xem tất cả {all.length} mẫu hoa <Icon name='arrow' size={16} /></Link>

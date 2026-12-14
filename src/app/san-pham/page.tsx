@@ -20,6 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const revalidate = 600
 
+/** Mỗi danh mục chỉ hiện mẫu đầu trên trang tổng hợp; xem hết ở trang danh mục */
+const PER_CATEGORY = 8
+
 export default async function ProductsPage() {
   const all = await getProducts()
   return (
@@ -36,8 +39,11 @@ export default async function ProductsPage() {
             <Link href={`/${c.slug}`} className='link-arrow'>Xem danh mục</Link>
           </div>
           <div className='grid'>
-            {all.filter((p) => p.category === c.slug).map((p) => <ProductCard key={p.slug} p={p} />)}
+            {all.filter((p) => p.category === c.slug).slice(0, PER_CATEGORY).map((p) => <ProductCard key={p.slug} p={p} eager />)}
           </div>
+          {all.filter((p) => p.category === c.slug).length > PER_CATEGORY && (
+            <p className='see-more'><Link href={`/${c.slug}`} className='link-arrow'>Xem tất cả {all.filter((p) => p.category === c.slug).length} mẫu {c.name.toLowerCase()}</Link></p>
+          )}
         </section>
       ))}
     </div>

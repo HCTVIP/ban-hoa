@@ -4,7 +4,10 @@ import { getCategory } from '@/data/categories'
 import { productImage, type Product } from '@/data/products'
 import { AddToCart } from './cart/AddToCart'
 
-export function ProductCard({ p, priority = false }: { p: Product; priority?: boolean }) {
+/** priority: ảnh đầu trang (ưu tiên cao). eager: tải ngay không chờ cuộn tới (dùng cho lưới đã giới hạn số thẻ) */
+export type CardProduct = Pick<Product, 'slug' | 'name' | 'category' | 'price' | 'oldPrice' | 'photo' | 'imageId'>
+
+export function ProductCard({ p, priority = false, eager = false }: { p: CardProduct; priority?: boolean; eager?: boolean }) {
   return (
     <article className='card'>
       <Link href={`/san-pham/${p.slug}`} className='card-img' tabIndex={-1} aria-hidden='true'>
@@ -16,7 +19,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
           alt={p.name}
           width={600}
           height={600}
-          loading={priority ? 'eager' : 'lazy'}
+          loading={priority || eager ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}
           decoding='async'
         />

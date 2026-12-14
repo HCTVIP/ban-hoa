@@ -49,7 +49,7 @@ function getPool() {
   return pool
 }
 
-const TABLES = ['orders', 'reviews', 'products', 'images', 'settings', 'contacts']
+const TABLES = ['orders', 'reviews', 'products', 'images', 'image_variants', 'settings', 'contacts']
 
 async function ensureSchema(p: Pool) {
   if (!schemaReady) {
@@ -106,6 +106,12 @@ async function ensureSchema(p: Pool) {
           width       INTEGER,
           height      INTEGER,
           created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+        CREATE TABLE IF NOT EXISTS image_variants (
+          image_id    INTEGER NOT NULL,
+          kind        TEXT NOT NULL,
+          data        BYTEA NOT NULL,
+          PRIMARY KEY (image_id, kind)
         );
         CREATE TABLE IF NOT EXISTS settings (
           key    TEXT PRIMARY KEY,
@@ -439,6 +445,22 @@ export async function dbGetImage(id: number): Promise<{ mime: string; data: Buff
   await ensureSchema(p)
   const { rows } = await p.query("SELECT mime, data FROM images WHERE id = $1", [id])
   return rows[0] || null
+}
+
+/** Bản đã co nhỏ (vd. '300:c') lưu sẵn trong DB: lần sau không phải co lại bằng sharp nữa, kể cả sau khi server khởi động lại */
+export async function dbGetImageVariant(id: number, kind: string): Promise<Buffer | null> {
+  const p = getPool()
+  if (!p) return null
+  await ensureSchema(p)
+  const { rows } = await p.query<{ data: Buffer }>('SELECT data FROM image_variants WHERE image_id = $1 AND kind = $2', [id, kind])
+  return rows[0]?.data ?? null
+}
+
+export async function dbSaveImageVariant(id: number, kind: string, data: Buffer) {
+  const p = getPool()
+  if (!p) return
+  await ensureSchema(p)
+  await p.query('INSERT INTO image_variants (image_id, kind, data) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [id, kind, data])
 }
 
 export const ORDER_STATUSES = ["new", "confirmed", "delivering", "done", "cancelled"] as const

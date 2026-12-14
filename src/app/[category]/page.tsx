@@ -6,7 +6,7 @@ import { categories, getCategory } from '@/data/categories'
 import { getProducts, productsByCategory } from '@/lib/catalog'
 import { posts } from '@/data/posts'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
-import { ProductCard } from '@/components/ProductCard'
+import { ProductGrid } from '@/components/ProductGrid'
 import { JsonLd } from '@/components/JsonLd'
 import { faqJsonLd, itemListJsonLd, pageMeta } from '@/lib/seo'
 import { areaPath, areas, getAreaByParam } from '@/data/areas'
@@ -59,9 +59,8 @@ export default async function CategoryPage({ params }: Props) {
         <p>{c.intro}</p>
       </header>
 
-      <div className='grid'>
-        {items.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 2} />)}
-      </div>
+      {/* chỉ gửi các trường thẻ cần, không gửi mô tả dài của hàng trăm mẫu */}
+      <ProductGrid items={items.map(({ slug, name, category, price, oldPrice, photo, imageId }) => ({ slug, name, category, price, oldPrice, photo, imageId }))} />
 
       <section className='section prose'>
         {c.guide.map((g) => (

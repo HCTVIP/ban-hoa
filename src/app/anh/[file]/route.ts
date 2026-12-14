@@ -1,5 +1,5 @@
 import sharp from 'sharp'
-import { dbGetImage } from '@/lib/db'
+import { dbGetImage, dbGetImageVariant, dbSaveImageVariant } from '@/lib/db'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,8 +17,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
   // fit=inside: giữ nguyên tỉ lệ (ảnh nền trang); mặc định: cắt vuông (ảnh sản phẩm)
   const inside = q.get('fit') === 'inside'
   const w = inside ? (BG_WIDTHS.find((x) => x >= want) ?? 1920) : (WIDTHS.find((x) => x >= want) ?? 1200)
-  const key = `${id}:${w}:${inside ? 'i' : 'c'}`
+  const kind = `${w}:${inside ? 'i' : 'c'}`
+  const key = `${id}:${kind}`
   let body = cache.get(key)
+  // Bản đã co nhỏ lưu sẵn trong DB -> không cần sharp, ảnh ra gần như tức thì kể cả khi server vừa khởi động
+  if (!body) body = (await dbGetImageVariant(id, kind).catch(() => null)) ?? undefined
   if (!body) {
     const img = await dbGetImage(id).catch(() => null)
     if (!img) return new Response('Not found', { status: 404 })
@@ -26,9 +29,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
       .resize(w, inside ? undefined : w, { fit: inside ? 'inside' : 'cover', withoutEnlargement: true })
       .webp({ quality: inside ? 72 : 78 })
       .toBuffer()
-    if (cache.size > 300) cache.clear()
-    cache.set(key, body)
+    dbSaveImageVariant(id, kind, body).catch(() => {})
   }
+  if (cache.size > 300) cache.clear()
+  cache.set(key, body)
   return new Response(new Uint8Array(body), {
     headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable' }
   })
