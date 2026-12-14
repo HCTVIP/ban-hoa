@@ -32,10 +32,10 @@ export const FONTS: Record<FontKey, { label: string; css: string; note: string }
   playfair: { label: 'Playfair Display', css: "'Playfair Display Variable'", note: 'Có chân, sang trọng' }
 }
 
-export const RADII: Record<RadiusKey, { label: string; sm: string; lg: string }> = {
-  sharp: { label: 'Vuông vắn', sm: '4px', lg: '8px' },
-  normal: { label: 'Bo vừa', sm: '12px', lg: '20px' },
-  round: { label: 'Bo tròn', sm: '18px', lg: '30px' }
+export const RADII: Record<RadiusKey, { label: string; xs: string; sm: string; lg: string; xl: string }> = {
+  sharp: { label: 'Vuông vắn', xs: '2px', sm: '2px', lg: '4px', xl: '6px' },
+  normal: { label: 'Bo vừa', xs: '8px', sm: '12px', lg: '20px', xl: '28px' },
+  round: { label: 'Bo tròn', xs: '14px', sm: '22px', lg: '32px', xl: '44px' }
 }
 
 export const defaultTheme: Theme = {
@@ -112,7 +112,9 @@ export function themeVars(t: Theme): Record<string, string> {
     '--line': rgba(t.navy, 0.1),
     '--line-strong': rgba(t.navy, 0.22),
     '--radius': RADII[t.radius].sm,
+    '--radius-sm': RADII[t.radius].xs,
     '--radius-lg': RADII[t.radius].lg,
+    '--radius-xl': RADII[t.radius].xl,
     '--sans': `${FONTS[t.font].css}, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`
   }
   if (t.bgImageId) {

@@ -188,6 +188,7 @@ export function ThemeTab({ onExpired }: { onExpired: () => void }) {
             <button key={k} type='button' className='choice' aria-pressed={t.radius === k} onClick={() => patch({ radius: k })}>
               <strong>{RADII[k].label}</strong>
               <small>Nút {RADII[k].sm}, thẻ {RADII[k].lg}</small>
+              <span className='radius-demo' style={{ borderRadius: RADII[k].sm }} aria-hidden='true'>Nút</span>
             </button>
           ))}
         </div>
