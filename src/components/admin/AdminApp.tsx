@@ -5,8 +5,9 @@ import { ProductsTab } from './ProductsTab'
 import { OrdersTab } from './OrdersTab'
 import { ReviewsTab } from './ReviewsTab'
 import { ContentTab } from './ContentTab'
+import { ThemeTab } from './ThemeTab'
 
-type Tab = 'content' | 'products' | 'orders' | 'reviews'
+type Tab = 'content' | 'theme' | 'products' | 'orders' | 'reviews'
 
 /** fetch cho trang quản trị: gửi cookie phiên, ném lỗi có thông điệp tiếng Việt */
 export async function adminFetch<T = Record<string, unknown>>(url: string, init: RequestInit = {}): Promise<T> {
@@ -64,10 +65,12 @@ export function AdminApp() {
     setState('login')
   }
 
-  if (state === 'checking') return <p>Đang kiểm tra đăng nhập…</p>
+  if (state === 'checking') return <div className='admin-wrap'><p>Đang kiểm tra đăng nhập…</p></div>
 
   if (state === 'login') {
     return (
+      <div className='admin-wrap'>
+      <a href='/' className='admin-back'>← Về trang web</a>
       <form onSubmit={login} className='form admin-login' noValidate>
         <h1>Đăng nhập quản trị</h1>
         <label className='field'>
@@ -86,25 +89,35 @@ export function AdminApp() {
         <button className='btn btn-primary btn-block' disabled={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
         <p className='muted'>Mật khẩu là biến môi trường <code>PASSWORD</code> trên Render.</p>
       </form>
+      </div>
     )
   }
 
   return (
     <div>
-      <div className='admin-head'>
-        <h1>Quản trị cửa hàng</h1>
-        <button type='button' className='btn btn-outline btn-sm' onClick={logout}>Đăng xuất</button>
+      <div className='admin-bar'>
+        <div className='admin-bar-in'>
+          <strong className='admin-bar-title'>Quản trị cửa hàng</strong>
+          <span className='admin-bar-actions'>
+            <a href='/' className='btn btn-outline btn-sm'>Xem trang web ↗</a>
+            <button type='button' className='btn btn-outline btn-sm' onClick={logout}>Đăng xuất</button>
+          </span>
+        </div>
       </div>
+      <div className='admin-wrap'>
       <div className='tabs' role='tablist'>
         <button type='button' role='tab' aria-selected={tab === 'content'} onClick={() => setTab('content')}>Nội dung trang chủ</button>
+        <button type='button' role='tab' aria-selected={tab === 'theme'} onClick={() => setTab('theme')}>Giao diện</button>
         <button type='button' role='tab' aria-selected={tab === 'products'} onClick={() => setTab('products')}>Sản phẩm</button>
         <button type='button' role='tab' aria-selected={tab === 'orders'} onClick={() => setTab('orders')}>Đơn hàng</button>
         <button type='button' role='tab' aria-selected={tab === 'reviews'} onClick={() => setTab('reviews')}>Đánh giá</button>
       </div>
       {tab === 'content' && <ContentTab onExpired={onExpired} />}
+      {tab === 'theme' && <ThemeTab onExpired={onExpired} />}
       {tab === 'products' && <ProductsTab onExpired={onExpired} />}
       {tab === 'orders' && <OrdersTab onExpired={onExpired} />}
       {tab === 'reviews' && <ReviewsTab onExpired={onExpired} />}
+      </div>
     </div>
   )
 }

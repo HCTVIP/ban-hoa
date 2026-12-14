@@ -1,4 +1,5 @@
 import { formatPrice, site, type Site } from './site'
+import { defaultTheme, mergeTheme, type Theme } from './theme'
 
 /**
  * Nội dung trang chủ + thông tin shop chỉnh được trong trang quản trị (tab "Nội dung trang chủ").
@@ -51,9 +52,12 @@ export interface SiteContent {
   usps: { title: string; desc: string }[]
   story: { eyebrow: string; title: string; quote: string; body1: string; body2: string; imageId: number | null }
   faqs: { q: string; a: string }[]
+  /** Màu, font, bo góc, hình nền (tab "Giao diện") */
+  theme: Theme
 }
 
 export const defaultContent: SiteContent = {
+  theme: defaultTheme,
   shop: {
     name: site.name,
     logoSub: `Atelier hoa tươi · từ ${site.foundingYear}`,
@@ -174,6 +178,7 @@ function mergeRaw(input: unknown): SiteContent {
   const faqs = Array.isArray(i.faqs) ? i.faqs : null
 
   return {
+    theme: mergeTheme(i.theme),
     shop: {
       ...pick(shop, d.shop, ['name', 'logoSub', 'phone', 'zaloPhone', 'email', 'street', 'district', 'city', 'hoursDays', 'opens', 'closes']),
       footerQuote: str(shop.footerQuote, d.shop.footerQuote, LIMIT.long),

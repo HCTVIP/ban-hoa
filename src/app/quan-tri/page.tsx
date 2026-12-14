@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 
 export default function AdminPage() {
   return (
-    <div className='container section admin'>
+    <div className='admin admin-shell'>
       <AdminApp />
     </div>
   )

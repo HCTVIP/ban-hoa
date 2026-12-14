@@ -3,6 +3,10 @@ import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import '@fontsource/be-vietnam-pro/700.css'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/montserrat'
+import '@fontsource-variable/lora'
+import '@fontsource-variable/playfair-display'
 import './globals.css'
 import { site } from '@/config/site'
 import { getContent, getSite } from '@/lib/content'
@@ -13,6 +17,8 @@ import { JsonLd } from '@/components/JsonLd'
 import { CartProvider } from '@/components/cart/CartProvider'
 import { Icon } from '@/components/Icon'
 import { floristJsonLd, websiteJsonLd } from '@/lib/seo'
+import { SiteChrome } from '@/components/SiteChrome'
+import { themeStyle } from '@/config/theme'
 
 /** Nội dung chỉnh trong trang quản trị: làm mới tối đa mỗi 5 phút (và ngay khi lưu) */
 export const revalidate = 300
@@ -58,16 +64,15 @@ const baseMetadata: Metadata = {
   }
 }
 
-export const viewport: Viewport = {
-  themeColor: '#132742',
-  width: 'device-width',
-  initialScale: 1
+export async function generateViewport(): Promise<Viewport> {
+  const { theme } = await getContent()
+  return { themeColor: theme.navy, width: 'device-width', initialScale: 1 }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [s, content] = await Promise.all([getSite(), getContent()])
   return (
-    <html lang='vi'>
+    <html lang='vi' style={themeStyle(content.theme) as React.CSSProperties | undefined}>
       <head>
         <link rel='preconnect' href='https://images.unsplash.com' crossOrigin='' />
         <link rel='dns-prefetch' href='https://images.unsplash.com' />
@@ -76,12 +81,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href='#main' className='skip'>Bỏ qua tới nội dung</a>
         <SiteProvider value={s}>
         <CartProvider>
-          <Header site={s} logoSub={content.shop.logoSub} />
-          <main id='main'>{children}</main>
-          <Footer site={s} quote={content.shop.footerQuote} />
+          <SiteChrome
+            header={<Header site={s} logoSub={content.shop.logoSub} />}
+            footer={<Footer site={s} quote={content.shop.footerQuote} />}
+            floating={<a className='float-call' href={`tel:${s.phoneE164}`} aria-label={`Gọi ${s.phone}`}><Icon name='phone' size={24} /></a>}
+          >
+            {children}
+          </SiteChrome>
         </CartProvider>
         </SiteProvider>
-        <a className='float-call' href={`tel:${s.phoneE164}`} aria-label={`Gọi ${s.phone}`}><Icon name='phone' size={24} /></a>
         <JsonLd data={[floristJsonLd(s), websiteJsonLd(s)]} />
       </body>
     </html>

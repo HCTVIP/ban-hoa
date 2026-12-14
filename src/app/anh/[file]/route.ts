@@ -4,6 +4,7 @@ import { dbGetImage } from '@/lib/db'
 export const dynamic = 'force-dynamic'
 
 const WIDTHS = [160, 300, 600, 900, 1200]
+const BG_WIDTHS = [1280, 1920]
 const cache = new Map<string, Buffer>()
 
 /** Ảnh sản phẩm tải lên: /anh/<id>-<slug>.webp?w=600 (slug chỉ để SEO) */
@@ -11,14 +12,20 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
   const m = /^(\d+)(?:-[a-z0-9-]*)?\.webp$/.exec((await params).file)
   if (!m) return new Response('Not found', { status: 404 })
   const id = Number(m[1])
-  const want = Number(new URL(req.url).searchParams.get('w')) || 600
-  const w = WIDTHS.find((x) => x >= want) ?? 1200
-  const key = `${id}:${w}`
+  const q = new URL(req.url).searchParams
+  const want = Number(q.get('w')) || 600
+  // fit=inside: giữ nguyên tỉ lệ (ảnh nền trang); mặc định: cắt vuông (ảnh sản phẩm)
+  const inside = q.get('fit') === 'inside'
+  const w = inside ? (BG_WIDTHS.find((x) => x >= want) ?? 1920) : (WIDTHS.find((x) => x >= want) ?? 1200)
+  const key = `${id}:${w}:${inside ? 'i' : 'c'}`
   let body = cache.get(key)
   if (!body) {
     const img = await dbGetImage(id).catch(() => null)
     if (!img) return new Response('Not found', { status: 404 })
-    body = await sharp(img.data).resize(w, w, { fit: 'cover', withoutEnlargement: true }).webp({ quality: 78 }).toBuffer()
+    body = await sharp(img.data)
+      .resize(w, inside ? undefined : w, { fit: inside ? 'inside' : 'cover', withoutEnlargement: true })
+      .webp({ quality: inside ? 72 : 78 })
+      .toBuffer()
     if (cache.size > 300) cache.clear()
     cache.set(key, body)
   }

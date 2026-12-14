@@ -70,7 +70,11 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
       </div>
       <p className='copyright container'>
         <span>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}.</span>
-        <span>Ảnh minh hoạ từ <a href='https://unsplash.com' target='_blank' rel='noopener noreferrer'>Unsplash</a></span>
+        <span>
+          Ảnh minh hoạ từ <a href='https://unsplash.com' target='_blank' rel='noopener noreferrer'>Unsplash</a>
+          {' · '}
+          <Link href='/quan-tri' rel='nofollow'>Quản trị</Link>
+        </span>
       </p>
     </footer>
     </>

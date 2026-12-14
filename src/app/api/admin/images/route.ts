@@ -21,9 +21,11 @@ export const POST = withErrors(async function POST(req: Request) {
   if (file.type && !TYPES.includes(file.type)) return Response.json({ error: 'Chỉ nhận ảnh JPG, PNG, WebP' }, { status: 415 })
   try {
     const input = Buffer.from(await file.arrayBuffer())
+    // ?mode=bg: ảnh nền trang – giữ tỉ lệ, tối đa 2200px; còn lại cắt vuông 1200px
+    const bg = new URL(req.url).searchParams.get('mode') === 'bg'
     const out = await sharp(input)
       .rotate()
-      .resize(1200, 1200, { fit: 'cover', withoutEnlargement: true })
+      .resize(bg ? 2200 : 1200, bg ? 2200 : 1200, { fit: bg ? 'inside' : 'cover', withoutEnlargement: true })
       .webp({ quality: 82 })
       .toBuffer({ resolveWithObject: true })
     const id = await dbInsertImage({ mime: 'image/webp', data: out.data, width: out.info.width, height: out.info.height })

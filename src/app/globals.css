@@ -414,6 +414,17 @@ body:has(.cart-list) .footer, body:has(.admin) .footer { padding-top: 0; margin-
 .admin .table td { vertical-align: top; }
 .admin-login { max-width: 400px; margin: 48px auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; }
 .admin-login h1 { font-size: 1.8rem; }
+/* Trang quản trị: có thanh riêng, không dùng đầu/chân trang web bán hàng */
+.admin-shell { min-height: 100vh; background: #f4f6f9; }
+.admin-bar { position: sticky; top: 0; z-index: 30; background: var(--navy); color: #fff; }
+.admin-bar-in { max-width: 1160px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-bar-title { font-size: 1.05rem; letter-spacing: -.01em; }
+.admin-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-bar .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.admin-bar .btn-outline:hover { background: rgba(255,255,255,.12); color: #fff; }
+.admin-wrap { max-width: 1160px; margin: 0 auto; padding: 8px 20px 56px; }
+.admin-back { display: inline-block; margin: 24px 0 0; font-weight: 600; }
+.admin-wrap .tabs { margin-top: 12px; }
 .admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .admin-head h1 { font-size: 2rem; margin: 0; }
 .admin-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 12px 0 16px; }
@@ -753,4 +764,30 @@ body:has(.content-form) .float-call { display: none; }
   .home-extras .faq-wrap { gap: 8px; }
   .home-extras .faq-wrap .muted { font-size: .86rem; margin: 6px 0 0; }
   .home-extras .faq details:nth-child(n + 5) { display: none; }
+}
+
+/* Hình nền trang (đặt trong tab Giao diện) */
+body { background-image: var(--bg-image, none); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.color-field { display: flex; align-items: center; gap: 10px; }
+.color-field input[type='color'] { width: 44px; height: 44px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; cursor: pointer; flex: none; }
+.color-field input[type='text'] { width: 100%; min-width: 0; font-family: ui-monospace, Consolas, monospace; }
+.preset-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.preset { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.preset:hover { border-color: var(--brand); }
+.preset i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px rgba(0,0,0,.08) inset; }
+.font-list, .radius-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.choice { text-align: left; padding: 14px 16px; border: 2px solid var(--line); border-radius: var(--radius); background: #fff; font: inherit; cursor: pointer; display: grid; gap: 2px; }
+.choice[aria-pressed='true'] { border-color: var(--brand); background: var(--brand-soft); }
+.choice strong { font-size: 1.2rem; line-height: 1.2; }
+.choice small { color: var(--muted); }
+.theme-preview { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; display: grid; gap: 12px; }
+.theme-preview .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bg-drop img { width: 100%; max-width: 420px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); display: block; }
+@media (max-width: 640px) {
+  .admin-bar-in { padding: 10px 14px; }
+  .admin-bar-title { font-size: .95rem; white-space: nowrap; }
+  .admin-bar-actions { flex-wrap: nowrap; gap: 6px; }
+  .admin-bar-actions .btn { padding: 6px 10px; font-size: .8rem; white-space: nowrap; }
+  .admin-wrap { padding-left: 14px; padding-right: 14px; }
 }
