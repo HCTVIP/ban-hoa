@@ -37,7 +37,7 @@ export function floristJsonLd(site: Site = defaultSite) {
     description: site.description,
     telephone: site.phoneE164,
     email: site.email,
-    priceRange: '480.000₫ – 7.300.000₫',
+    priceRange: '180.000₫ – 3.000.000₫',
     currenciesAccepted: 'VND',
     paymentAccepted: 'Tiền mặt, Chuyển khoản',
     foundingDate: String(site.foundingYear),

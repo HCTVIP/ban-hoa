@@ -6,7 +6,9 @@ import { categories, getCategory } from '@/data/categories'
 import { getProducts, productsByCategory } from '@/lib/catalog'
 import { posts } from '@/data/posts'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
-import { ProductGrid } from '@/components/ProductGrid'
+import { ProductCard } from '@/components/ProductCard'
+import { Pagination } from '@/components/Pagination'
+import { pageCount, slicePage } from '@/lib/paging'
 import { JsonLd } from '@/components/JsonLd'
 import { faqJsonLd, itemListJsonLd, pageMeta } from '@/lib/seo'
 import { areaPath, areas, getAreaByParam } from '@/data/areas'
@@ -59,8 +61,10 @@ export default async function CategoryPage({ params }: Props) {
         <p>{c.intro}</p>
       </header>
 
-      {/* chỉ gửi các trường thẻ cần, không gửi mô tả dài của hàng trăm mẫu */}
-      <ProductGrid items={items.map(({ slug, name, category, price, oldPrice, photo, imageId }) => ({ slug, name, category, price, oldPrice, photo, imageId }))} />
+      <div className='grid'>
+        {slicePage(items, 1).map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 4} eager />)}
+      </div>
+      <Pagination basePath={`/${c.slug}`} page={1} pages={pageCount(items.length)} />
 
       <section className='section prose'>
         {c.guide.map((g) => (
@@ -88,7 +92,7 @@ export default async function CategoryPage({ params }: Props) {
           </details>
         ))}
       </section>
-      <JsonLd data={[itemListJsonLd(items), faqJsonLd(c.faqs)]} />
+      <JsonLd data={[itemListJsonLd(slicePage(items, 1)), faqJsonLd(c.faqs)]} />
     </div>
   )
 }

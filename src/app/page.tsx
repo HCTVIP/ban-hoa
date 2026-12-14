@@ -17,7 +17,7 @@ import { areaPath, areas } from '@/data/areas'
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSite()
   return pageMeta({
-    title: `Shop hoa tươi ${defaultSite.city}, ${defaultSite.province} – Đặt hoa giao tận nơi | ${s.name}`,
+    title: `Bán hoa tươi ${defaultSite.city}, ${defaultSite.province} – Shop hoa giao tận nơi | ${s.name}`,
     description: s.description,
     siteName: s.name,
     path: '/',
