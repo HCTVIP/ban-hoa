@@ -42,6 +42,9 @@ function HeroTitle({ title, highlight }: { title: string; highlight: string }) {
   )
 }
 
+/** Số câu hỏi hiện sẵn ở trang chủ; còn lại gập trong "Xem thêm" */
+const FAQ_SHOWN = 4
+
 export default async function HomePage() {
   const [featured, all, c, site] = await Promise.all([featuredProducts(), getProducts(), getContent(), getSite()])
   // Mẫu nổi bật trước, thêm mẫu khác cho chẵn hàng. Máy tính hiện 8 (lưới 4 cột), điện thoại hiện 16 (CSS .home-picks)
@@ -199,12 +202,23 @@ export default async function HomePage() {
         </div>
         {c.faqs.length > 0 && (
           <div className='faq'>
-            {c.faqs.map((f) => (
+            {c.faqs.slice(0, FAQ_SHOWN).map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>
             ))}
+            {c.faqs.length > FAQ_SHOWN && (
+              <details className='faq-more'>
+                <summary>Xem thêm {c.faqs.length - FAQ_SHOWN} câu hỏi</summary>
+                {c.faqs.slice(FAQ_SHOWN).map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </details>
+            )}
           </div>
         )}
         {c.faqs.length > 0 && <JsonLd data={faqJsonLd(c.faqs)} />}

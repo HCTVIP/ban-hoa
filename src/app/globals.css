@@ -765,7 +765,6 @@ body:has(.content-form) .float-call { display: none; }
   .home-extras .post-card, .home-extras .post-card + .post-card { padding: 14px; }
   .home-extras .faq-wrap { gap: 8px; }
   .home-extras .faq-wrap .muted { font-size: .86rem; margin: 6px 0 0; }
-  .home-extras .faq details:nth-child(n + 5) { display: none; }
 }
 
 /* Hình nền trang (đặt trong tab Giao diện) */
@@ -804,3 +803,52 @@ body { background-image: var(--bg-image, none); background-size: cover; backgrou
   .add-btn { width: 100%; justify-content: center; }
 }
 .radius-demo { margin-top: 8px; display: inline-block; width: fit-content; padding: 4px 18px; background: var(--brand); color: #fff; font-weight: 600; font-size: .85rem; }
+
+/* ---- Trang chủ: các mục giới thiệu tiệm (lời hứa, về tiệm, khu vực, cẩm nang, hỏi đáp) gọn lại ---- */
+.faq .faq-more, .faq .faq-more[open] { border: 0; padding: 0; background: none; box-shadow: none; margin: 0; }
+.faq .faq-more > summary { display: inline-block; padding: 8px 0; font-size: .92rem; color: var(--brand-dark); }
+.faq .faq-more > summary::after { display: none; }
+.faq .faq-more[open] > summary { display: none; }
+@media (min-width: 561px) {
+  .home-extras { --sec: 36px; }
+  .home-extras h2, .home-extras .section-head h2 { font-size: 1.45rem; margin-bottom: 0; }
+  .home-extras .section-head { margin-bottom: 16px; }
+  .home-extras .section-head .link-arrow { background: none; color: var(--brand-dark); padding: 0; box-shadow: none; font-size: .9rem; }
+  .home-extras .eyebrow { margin-bottom: 4px; }
+  .home-extras h2 + .chip-list, .home-extras .section-head + .chip-list { margin-top: 0; }
+
+  .home-extras .usp-band { padding-block: 26px; }
+  .home-extras .usp-band::after { display: none; }
+  .home-extras .usp-band h2 { max-width: none; margin-bottom: 14px; }
+  .home-extras .usp-grid { gap: 12px; margin: 0; }
+  .home-extras .usp-grid li, .home-extras .usp-grid li:nth-child(2n), .home-extras .usp-grid li:not(:nth-child(3n + 1)) { padding: 12px 16px; display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; row-gap: 0; align-items: center; }
+  .home-extras .usp-grid li:hover { transform: none; box-shadow: none; }
+  .home-extras .usp-grid .icon { grid-row: span 2; width: 38px; height: 38px; padding: 9px; margin: 0; }
+  .home-extras .usp-grid strong { font-size: 1rem; }
+  .home-extras .usp-grid span { font-size: .85rem; line-height: 1.4; }
+
+  .home-extras .story { grid-template-columns: 190px 1fr; gap: 28px; align-items: center; }
+  .home-extras .story > img { aspect-ratio: 1; max-width: none; box-shadow: none; border-radius: var(--radius-lg); }
+  .home-extras .story blockquote, .home-extras .story .story-areas { display: none; }
+  .home-extras .story .prose { max-width: 860px; }
+  .home-extras .story .prose > p:not(.eyebrow) { margin-bottom: .6em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .home-extras .spaced { display: none; }
+  .home-extras .chip-list { gap: 8px; }
+  .home-extras .chip-list a { padding: 5px 12px; font-size: .84rem; }
+
+  .home-extras .post-card .muted, .home-extras .post-meta { display: none; }
+  .home-extras .post-card, .home-extras .post-card + .post-card { padding: 14px 16px; }
+  .home-extras .post-card h3 { margin: 0; font-size: 1rem; }
+
+  .home-extras .faq-wrap { grid-template-columns: .6fr 1.4fr; gap: 32px; }
+  .home-extras .faq details { padding: 0 18px; margin-bottom: 8px; }
+  .home-extras .faq summary { font-size: .98rem; padding: 12px 36px 12px 0; }
+  .home-extras .faq details p { margin-bottom: 14px; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .home-extras .story { grid-template-columns: 120px 1fr; gap: 18px; }
+  .home-extras .usp-grid span { display: none; }
+  .home-extras .usp-grid li, .home-extras .usp-grid li:nth-child(2n), .home-extras .usp-grid li:not(:nth-child(3n + 1)) { padding: 10px 14px; }
+  .home-extras .faq-wrap { grid-template-columns: 1fr; gap: 12px; }
+}
