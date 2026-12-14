@@ -233,7 +233,7 @@ p { margin: 0 0 1em; }
 .card-body h3 { margin: 0; font-size: 1.04rem; line-height: 1.35; }
 .card-body h3 a { color: var(--ink); }
 .card-body h3 a:hover { color: var(--brand); }
-.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; }
+.card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; }
 .price { color: var(--brand); font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
 .price del { color: var(--muted); font-weight: 400; font-size: .86em; margin-left: 6px; }
 .add-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--teal); background: transparent; color: var(--teal-dark); border-radius: 10px; padding: 6px 12px; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; transition: .2s; flex: none; }
@@ -794,3 +794,10 @@ body { background-image: var(--bg-image, none); background-size: cover; backgrou
 
 /* Chừa chỗ cho nút gọi nổi để không che chữ cuối trang */
 .copyright { padding-bottom: 88px; }
+
+/* Màn hình trung bình (tablet dọc, cửa sổ hẹp): thẻ sản phẩm 2 cột cho đủ chỗ, không tràn nút */
+@media (max-width: 800px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+  .card-foot { flex-direction: column; align-items: flex-start; }
+  .add-btn { width: 100%; justify-content: center; }
+}
