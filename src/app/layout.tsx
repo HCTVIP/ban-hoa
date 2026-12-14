@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import '@fontsource/be-vietnam-pro/700.css'
-import '@fontsource/fraunces/400.css'
-import '@fontsource/fraunces/400-italic.css'
 import './globals.css'
 import { site } from '@/config/site'
 import { getContent, getSite } from '@/lib/content'
@@ -60,7 +59,7 @@ const baseMetadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#5a1634',
+  themeColor: '#132742',
   width: 'device-width',
   initialScale: 1
 }

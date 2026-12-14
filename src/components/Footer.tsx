@@ -7,6 +7,19 @@ import { Icon } from './Icon'
 
 export function Footer({ site, quote }: { site: Site; quote: string }) {
   return (
+    <>
+    <div className='container cta-wrap'>
+      <section className='cta-band' aria-labelledby='cta-h'>
+        <div>
+          <h2 id='cta-h'>Đặt hoa hôm nay, giao tận nơi trong ngày</h2>
+          <p>Gọi hoặc nhắn Zalo cho {site.name}, tiệm tư vấn mẫu hoa và báo giá ngay, giao {site.city} và các xã lân cận.</p>
+        </div>
+        <div className='cta-actions'>
+          <a className='btn btn-navy btn-lg' href={`tel:${site.phoneE164}`}><Icon name='phone' size={18} /> Gọi {site.phone}</a>
+          <a className='btn btn-white btn-lg' href={site.zalo} target='_blank' rel='noopener noreferrer'><Icon name='chat' size={18} /> Nhắn Zalo</a>
+        </div>
+      </section>
+    </div>
     <footer className='footer'>
       <div className='container footer-top'>
         <div className='footer-brand'>
@@ -60,5 +73,6 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
         <span>Ảnh minh hoạ từ <a href='https://unsplash.com' target='_blank' rel='noopener noreferrer'>Unsplash</a></span>
       </p>
     </footer>
+    </>
   )
 }

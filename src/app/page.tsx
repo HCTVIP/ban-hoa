@@ -89,16 +89,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className='ticker' aria-hidden='true'>
-        <div className='ticker-track'>
-          {[0, 1].map((k) => (
-            <span key={k}>
-              {categories.map((cat) => <span key={cat.slug}>{cat.name} <i>✦</i> </span>)}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <section className='section container' aria-labelledby='cats'>
         <div className='section-head'>
           <div>
