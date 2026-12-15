@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { Site } from '@/config/site'
-import { categories } from '@/data/categories'
 import { Logo } from './Header'
 import { Icon } from './Icon'
 
@@ -34,27 +33,6 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
           <p><Icon name='clock' size={16} /> {site.openingHours.days}, {site.openingHours.opens} – {site.openingHours.closes}</p>
           <p><Icon name='card' size={16} /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
         </address>
-      </div>
-      <div className='container footer-grid'>
-        <div>
-          <p className='footer-title'>Danh mục hoa</p>
-          <ul>
-            {categories.map((c) => (
-              <li key={c.slug}><Link href={`/${c.slug}`}>{c.name}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className='footer-title'>Thông tin</p>
-          <ul>
-            <li><Link href='/san-pham'>Tất cả mẫu hoa</Link></li>
-            <li><Link href='/gioi-thieu'>Giới thiệu</Link></li>
-            <li><Link href='/chinh-sach-giao-hang'>Chính sách giao hàng</Link></li>
-            <li><Link href='/blog'>Cẩm nang hoa</Link></li>
-            <li><Link href='/lien-he'>Liên hệ</Link></li>
-            <li><Link href='/quan-tri' rel='nofollow'>Quản trị</Link></li>
-          </ul>
-        </div>
       </div>
       <p className='copyright container'>
         <span>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}.</span>
