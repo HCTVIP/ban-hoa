@@ -28,10 +28,6 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
             <span className='logo-name'>{site.name}</span>
           </Link>
           <p className='footer-quote'>{quote}</p>
-          <div className='buy-actions'>
-            <a className='btn btn-accent' href={`tel:${site.phoneE164}`}><Icon name='phone' size={18} /> Gọi {site.phone}</a>
-            <a className='btn btn-ghost-light' href={site.zalo} target='_blank' rel='noopener noreferrer'><Icon name='chat' size={18} /> Nhắn Zalo</a>
-          </div>
         </div>
         <address className='footer-contact'>
           <p className='footer-title'>Ghé tiệm</p>
