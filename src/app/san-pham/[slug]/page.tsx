@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
   const p = await getProduct((await params).slug)
   if (!p) notFound()
   const c = getCategory(p.category)!
-  const related = (await productsByCategory(p.category)).filter((x) => x.slug !== p.slug)
+  const related = (await productsByCategory(p.category)).filter((x) => x.slug !== p.slug).slice(0, 8)
   const [reviews, stats] = await Promise.all([approvedReviews(p.slug), reviewStats(p.slug)])
 
   return (

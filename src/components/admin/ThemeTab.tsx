@@ -126,7 +126,7 @@ export function ThemeTab({ onExpired }: { onExpired: () => void }) {
         <legend>Bộ màu dựng sẵn</legend>
         <div className='preset-list'>
           {THEME_PRESETS.map((p) => (
-            <button key={p.name} type='button' className='preset' onClick={() => patch(p.colors)}>
+            <button key={p.name} type='button' className='preset' onClick={() => patch({ ...p.colors, ...(p.font ? { font: p.font } : {}), ...(p.radius ? { radius: p.radius } : {}) })}>
               <i style={{ background: p.colors.brand }} />
               <i style={{ background: p.colors.navy }} />
               <i style={{ background: p.colors.teal }} />

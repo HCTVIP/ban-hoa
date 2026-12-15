@@ -39,11 +39,11 @@ export const RADII: Record<RadiusKey, { label: string; xs: string; sm: string; l
 }
 
 export const defaultTheme: Theme = {
-  brand: '#ff7a22',
-  navy: '#132742',
-  teal: '#2fb5d2',
-  yellow: '#f5d326',
-  paper: '#ffffff',
+  brand: '#c8432b',
+  navy: '#2a1b1f',
+  teal: '#55704f',
+  yellow: '#f0c75e',
+  paper: '#f6eee1',
   font: 'be-vietnam',
   radius: 'normal',
   bgImageId: null,
@@ -51,12 +51,19 @@ export const defaultTheme: Theme = {
 }
 
 /** Bộ màu dựng sẵn để chọn nhanh */
-export const THEME_PRESETS: { name: string; colors: Pick<Theme, 'brand' | 'navy' | 'teal' | 'yellow' | 'paper'> }[] = [
-  { name: 'Ban Mai (mặc định)', colors: { brand: '#ff7a22', navy: '#132742', teal: '#2fb5d2', yellow: '#f5d326', paper: '#ffffff' } },
+export const THEME_PRESETS: {
+  name: string
+  colors: Pick<Theme, 'brand' | 'navy' | 'teal' | 'yellow' | 'paper'>
+  /** Bộ dựng sẵn có thể kèm font / bo góc */
+  font?: FontKey
+  radius?: RadiusKey
+}[] = [
+  { name: 'Tạp chí hoa đồng nội (mặc định)', colors: { brand: '#c8432b', navy: '#2a1b1f', teal: '#55704f', yellow: '#f0c75e', paper: '#f6eee1' }, font: 'be-vietnam', radius: 'normal' },
   { name: 'Hồng phấn', colors: { brand: '#e0507a', navy: '#3a1f33', teal: '#c9809b', yellow: '#f6c85f', paper: '#fffafb' } },
   { name: 'Xanh lá tươi', colors: { brand: '#2f9e5f', navy: '#14322a', teal: '#3aa6a0', yellow: '#f2c94c', paper: '#fbfefb' } },
   { name: 'Tím lavender', colors: { brand: '#8b5cf6', navy: '#25193f', teal: '#b08bd8', yellow: '#f5d56b', paper: '#fcfaff' } },
-  { name: 'Đỏ rượu vang', colors: { brand: '#b3263f', navy: '#2a1218', teal: '#d27a5c', yellow: '#e9b949', paper: '#fffbf9' } }
+  { name: 'Đỏ rượu vang', colors: { brand: '#b3263f', navy: '#2a1218', teal: '#d27a5c', yellow: '#e9b949', paper: '#fffbf9' } },
+  { name: 'Ban Mai cũ (cam – xanh)', colors: { brand: '#ff7a22', navy: '#132742', teal: '#2fb5d2', yellow: '#f5d326', paper: '#ffffff' } }
 ]
 
 const HEX = /^#[0-9a-f]{6}$/i
@@ -99,12 +106,12 @@ export function themeVars(t: Theme): Record<string, string> {
     '--brand-dark': mix(t.brand, '#000000', 0.15),
     '--brand-soft': mix(t.brand, '#ffffff', 0.92),
     '--brand-tint': mix(t.brand, '#ffffff', 0.78),
-    '--paper-2': mix(t.brand, '#ffffff', 0.95),
+    '--paper-2': mix(t.paper, t.brand, 0.07),
     '--navy': t.navy,
     '--navy-2': mix(t.navy, '#ffffff', 0.28),
     '--ink': t.navy,
     '--ink-2': mix(t.navy, '#ffffff', 0.28),
-    '--muted': mix(t.navy, '#ffffff', 0.45),
+    '--muted': mix(t.navy, '#ffffff', 0.35),
     '--teal': t.teal,
     '--teal-dark': mix(t.teal, '#000000', 0.18),
     '--yellow': t.yellow,

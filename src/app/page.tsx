@@ -81,6 +81,17 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Dải chữ chạy ngang trang trí (ẩn với trình đọc màn hình; danh mục đã có ở lưới bên dưới) */}
+      <div className='ticker' aria-hidden='true'>
+        <div className='ticker-track'>
+          {[0, 1].map((k) => (
+            <ul key={k}>
+              {categories.map((cat) => <li key={cat.slug}>{cat.name}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+
       <section className='section container' aria-labelledby='cats'>
         <div className='section-head'>
           <div>
