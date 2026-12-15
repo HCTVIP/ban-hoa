@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Site } from '@/config/site'
 import { categories } from '@/data/categories'
-import { areaPath, areas } from '@/data/areas'
 import { Logo } from './Header'
 import { Icon } from './Icon'
 
@@ -54,14 +53,6 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
             <li><Link href='/blog'>Cẩm nang hoa</Link></li>
             <li><Link href='/lien-he'>Liên hệ</Link></li>
             <li><Link href='/quan-tri' rel='nofollow'>Quản trị</Link></li>
-          </ul>
-        </div>
-        <div className='footer-areas'>
-          <p className='footer-title'>Khu vực giao hoa</p>
-          <ul>
-            {areas.map((a) => (
-              <li key={a.slug}><Link href={areaPath(a)}>Shop hoa tươi {a.name}</Link></li>
-            ))}
           </ul>
         </div>
       </div>

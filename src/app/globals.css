@@ -390,7 +390,7 @@ blockquote { font-weight: 600; font-size: 1.25rem; line-height: 1.45; letter-spa
 .footer-contact { font-style: normal; }
 .footer-contact p { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; }
 .footer-contact .icon { margin-top: 3px; color: var(--brand); }
-.footer-grid { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 32px; padding: 40px 0; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 40px 0; }
 .footer-title { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; margin: 0 0 14px; }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer-areas ul { grid-template-columns: 1fr 1fr; column-gap: 24px; }
