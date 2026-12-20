@@ -1238,7 +1238,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (max-width: 560px) { .copyright { padding-bottom: 72px; } }
 
 /* Trang chủ: mỗi danh mục một hàng (ô tiêu đề + 3 thẻ trên máy tính, 4 thẻ 2 cột trên điện thoại) */
-@media (min-width: 561px) { .home-cat-grid > :nth-child(n + 5) { display: none; } }
 .home-cat + .home-cat { margin-top: 0; }
 /* Chân trang: chừa chỗ dưới dải kêu gọi */
 .footer { padding-top: 48px; }
@@ -1286,3 +1285,11 @@ html, body { max-width: 100%; overflow-x: clip; }
 .hero h1 .ht-line { display: block; text-wrap: balance; }
 .hero h1 .ht-right { text-align: right; padding-left: 14%; }
 @media (max-width: 700px) { .hero h1 .ht-right { padding-left: 8%; } }
+
+/* Trang chủ: mỗi danh mục 9 ảnh. ≥1100px: ô tiêu đề + 9 thẻ = 2 hàng × 5; 561–1099px: thanh tiêu đề + lưới 3 cột; điện thoại: 8 thẻ (2 cột) */
+@media (min-width: 1100px) { .home-cat-grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 561px) and (max-width: 1099px) {
+  .home-cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .home-cat-grid .sig-panel { grid-column: 1 / -1; aspect-ratio: auto; flex-direction: row; justify-content: space-between; padding: 18px 24px; }
+}
+@media (max-width: 560px) { .home-cat-grid > :nth-child(n + 10) { display: none; } }
