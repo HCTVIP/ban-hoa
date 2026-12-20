@@ -22,6 +22,7 @@ const SECTIONS: Record<string, { title: string; label: string; fields: F[] }> = 
       { t: 'text', path: 'shop.topbarLeft', label: 'Chữ bên trái' },
       { t: 'text', path: 'shop.topbarMid', label: 'Chữ ở giữa', hint: '{freeFrom} = mức miễn phí giao' },
       { t: 'text', path: 'shop.phone', label: 'Hotline' },
+      { t: 'text', path: 'shop.messenger', label: 'Liên kết Messenger (nút nổi)', hint: 'https://m.me/tên-trang. Để trống = ẩn nút' },
       { t: 'color', key: 'topbarBg', label: 'Màu nền' },
       { t: 'color', key: 'topbar', label: 'Màu chữ' }
     ]
@@ -112,7 +113,7 @@ const OVERLAY_CSS = `
 .ve-btn{position:absolute;top:8px;right:8px;z-index:9999;background:#e11d48;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.92}
 .ve-btn:hover{opacity:1}
 .header-bar[data-edit] .ve-btn,.topbar[data-edit] .ve-btn{top:50%;transform:translateY(-50%);right:6px}
-.float-call{display:none!important}
+.float-call,.float-msg{display:none!important}
 `
 
 export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; openTab: (t: 'products' | 'content') => void }) {

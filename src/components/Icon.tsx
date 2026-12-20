@@ -11,7 +11,8 @@ const paths = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   arrow: 'M5 12h14 M13 6l6 6-6 6',
   bag: 'M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2',
-  chat: 'M4 5h16v11H9l-5 4z'
+  chat: 'M4 5h16v11H9l-5 4z',
+  messenger: 'M12 3a9 9 0 0 0-9 8.8c0 2.5 1.1 4.7 2.9 6.2V21l3-1.6c.9.2 1.9.4 3.1.4a9 9 0 0 0 0-17.8z M7 13.5l4-4.5 2.5 2.5L17 8.5l-4 4.5-2.5-2.5z'
 } as const
 
 export type IconName = keyof typeof paths

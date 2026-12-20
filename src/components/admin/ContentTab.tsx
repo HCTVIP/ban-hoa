@@ -181,6 +181,7 @@ export function ContentTab({ onExpired, section = 'home' }: { onExpired: () => v
           {field('shop.topbarMid', 'Dải trên cùng – chữ ở giữa', { hint: '{freeFrom} tự thay bằng mức miễn phí giao' })}
           {field('shop.phone', 'Hotline', { required: true, inputMode: 'tel' })}
           {field('shop.zaloPhone', 'Số Zalo nhận đơn', { required: true, inputMode: 'tel' })}
+          {field('shop.messenger', 'Liên kết Messenger (nút nổi)', { hint: 'Dạng https://m.me/tên-trang-facebook. Để trống = ẩn nút' })}
           {field('shop.email', 'Email', { inputMode: 'email', type: 'email' })}
           {field('shop.street', 'Địa chỉ (thôn, đường)')}
           {field('shop.district', 'Huyện / thị xã')}

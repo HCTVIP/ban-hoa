@@ -17,6 +17,8 @@ export interface SiteContent {
     topbarMid: string
     phone: string
     zaloPhone: string
+    /** Liên kết Messenger; để trống = ẩn nút nổi */
+    messenger: string
     email: string
     street: string
     district: string
@@ -141,6 +143,7 @@ export const defaultContent: SiteContent = {
     topbarMid: 'Miễn phí giao cho đơn từ {freeFrom}',
     phone: site.phone,
     zaloPhone: site.zaloPhone,
+    messenger: site.messenger,
     email: site.email,
     street: site.address.street,
     district: site.address.district,
@@ -287,6 +290,7 @@ function mergeRaw(input: unknown): SiteContent {
     contact: { intro: bodyStr(contact.intro, d.contact.intro) },
     shop: {
       ...pick(shop, d.shop, ['name', 'logoSub', 'topbarLeft', 'topbarMid', 'phone', 'zaloPhone', 'email', 'street', 'district', 'city', 'hoursDays', 'opens', 'closes']),
+      messenger: str(shop.messenger, d.shop.messenger, 300),
       footerQuote: str(shop.footerQuote, d.shop.footerQuote, LIMIT.long),
       shippingFee: num(shop.shippingFee, d.shop.shippingFee),
       freeFrom: num(shop.freeFrom, d.shop.freeFrom)
@@ -326,6 +330,7 @@ export function validateContent(c: SiteContent): Record<string, string> {
   for (const [k, v] of required) if (!v) errors[k] = need
   if (c.shop.phone && digits(c.shop.phone).length < 9) errors['shop.phone'] = 'Số điện thoại chưa đúng'
   if (c.shop.zaloPhone && digits(c.shop.zaloPhone).length < 9) errors['shop.zaloPhone'] = 'Số Zalo chưa đúng'
+  if (c.shop.messenger && !/^https?:\/\/\S+$/i.test(c.shop.messenger)) errors['shop.messenger'] = 'Liên kết phải bắt đầu bằng https://'
   if (c.shop.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.shop.email)) errors['shop.email'] = 'Email chưa đúng'
   for (const k of ['opens', 'closes'] as const) if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(c.shop[k])) errors[`shop.${k}`] = 'Giờ theo dạng 07:00'
   c.branches.forEach((b, i) => {
@@ -351,6 +356,7 @@ export function siteFrom(c: SiteContent): Site {
     phoneE164: toE164(c.shop.phone),
     zalo: `https://zalo.me/${digits(c.shop.zaloPhone)}`,
     zaloPhone: c.shop.zaloPhone,
+    messenger: c.shop.messenger,
     email: c.shop.email,
     address: { ...site.address, street: c.shop.street, district: c.shop.district, city: c.shop.city, region: c.shop.city },
     branches: c.branches,

@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteChrome
             header={<Header site={s} logoSub={content.shop.logoSub} topbarLeft={content.shop.topbarLeft} topbarMid={content.shop.topbarMid} />}
             footer={<Footer site={s} quote={content.shop.footerQuote} ctaTitle={content.sections.ctaTitle} ctaText={content.sections.ctaText} />}
-            floating={<a className='float-call' href={`tel:${s.phoneE164}`} aria-label={`Gọi ${s.phone}`}><Icon name='phone' size={24} /></a>}
+            floating={<>{s.messenger && <a className='float-msg' href={s.messenger} target='_blank' rel='noopener noreferrer' aria-label='Nhắn Messenger'><Icon name='messenger' size={26} /></a>}<a className='float-call' href={`tel:${s.phoneE164}`} aria-label={`Gọi ${s.phone}`}><Icon name='phone' size={24} /></a></>}
           >
             {children}
           </SiteChrome>
