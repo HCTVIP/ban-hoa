@@ -34,7 +34,7 @@ export function AddToCart({ slug, compact = false, priceLabel }: { slug: string;
     return (
       <button type='button' className={`add-btn${added ? ' is-added' : ''}`} onClick={onAdd} aria-label={added ? 'Đã thêm vào giỏ' : 'Thêm vào giỏ'}>
         <Icon name={added ? 'check' : 'bag'} size={18} />
-        <span aria-live='polite'>{added ? 'Đã thêm' : 'Thêm'}</span>
+        <span aria-live='polite'>{added ? 'Đã thêm' : 'Thêm vào giỏ'}</span>
       </button>
     )
   }

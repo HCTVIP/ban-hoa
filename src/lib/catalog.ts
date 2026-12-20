@@ -16,13 +16,16 @@ function buildProducts() {
   return buildAttempt
 }
 
+/** Chỉ bán 4 danh mục hiện tại; sản phẩm thuộc danh mục cũ bị ẩn khỏi web */
+const sellable = (list: Product[]) => list.filter((p) => isActiveCategory(p.category))
+
 export const getProducts = cache(async (): Promise<Product[]> => {
-  if (isBuildPhase() && hasDb()) return buildProducts()
+  if (isBuildPhase() && hasDb()) return sellable(await buildProducts())
   try {
-    return await dbListProducts(false)
+    return sellable(await dbListProducts(false))
   } catch (e) {
     console.error('getProducts failed, dùng dữ liệu mẫu', e)
-    return seedProducts
+    return sellable(seedProducts)
   }
 })
 
