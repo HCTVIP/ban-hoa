@@ -7,20 +7,22 @@ import { adminFetch, isExpired } from './AdminApp'
 
 const HEX = /^#[0-9a-f]{6}$/i
 
-const COLORS: { key: 'brand' | 'navy' | 'text' | 'heading' | 'heroTitle' | 'nav' | 'topbar' | 'footer' | 'ticker' | 'cta' | 'muted' | 'eyebrow' | 'buttonText' | 'teal' | 'yellow' | 'paper'; label: string; hint: string }[] = [
+const COLORS: { key: 'brand' | 'navy' | 'text' | 'heading' | 'heroTitle' | 'nav' | 'topbar' | 'footer' | 'topbarBg' | 'footerBg' | 'ticker' | 'cta' | 'muted' | 'eyebrow' | 'buttonText' | 'teal' | 'yellow' | 'paper'; label: string; hint: string }[] = [
   { key: 'brand', label: 'Màu chủ đạo', hint: 'Nút chính, giá, điểm nhấn' },
   { key: 'text', label: 'Màu chữ nội dung', hint: 'Đoạn văn, mô tả, đường viền' },
   { key: 'heading', label: 'Màu tiêu đề', hint: 'Các tiêu đề lớn trong trang' },
   { key: 'heroTitle', label: 'Màu tiêu đề đầu trang chủ', hint: 'Dòng chữ lớn ở đầu trang chủ' },
   { key: 'nav', label: 'Màu chữ menu & tên shop', hint: 'Menu và tên shop ở đầu trang' },
+  { key: 'topbarBg', label: 'Màu nền thanh trên cùng', hint: 'Dải mỏng trên cùng của trang' },
   { key: 'topbar', label: 'Màu chữ thanh trên cùng', hint: 'Dải chữ trên cùng của trang' },
+  { key: 'footerBg', label: 'Màu nền chân trang', hint: 'Nền khối chân trang' },
   { key: 'footer', label: 'Màu chữ chân trang', hint: 'Chữ ở chân trang' },
   { key: 'cta', label: 'Màu chữ dải kêu gọi', hint: 'Dải "Đặt hoa hôm nay, giao tận nơi" cuối trang' },
   { key: 'muted', label: 'Màu chữ phụ', hint: 'Mô tả nhỏ, chú thích, đường dẫn' },
   { key: 'eyebrow', label: 'Màu nhãn nhỏ in hoa', hint: 'Chữ nhỏ phía trên các tiêu đề' },
   { key: 'buttonText', label: 'Màu chữ trên nút chính', hint: 'Chữ trong nút Đặt hoa, Chọn mẫu hoa…' },
   { key: 'ticker', label: 'Màu chữ dải chạy ngang', hint: 'Dải tên danh mục chạy ngang dưới đầu trang chủ' },
-  { key: 'navy', label: 'Màu thanh trên & chân trang', hint: 'Thanh trên cùng, chân trang, nút tối' },
+  { key: 'navy', label: 'Màu nút tối & dải chạy ngang', hint: 'Nền nút Giỏ hàng, nút tối, dải tên danh mục chạy ngang' },
   { key: 'teal', label: 'Màu nút phụ', hint: 'Nút Giỏ hàng, nút Thêm' },
   { key: 'yellow', label: 'Màu dải kêu gọi', hint: 'Dải "Đặt hoa hôm nay…" cuối trang' },
   { key: 'paper', label: 'Màu nền trang', hint: 'Nền các trang' }

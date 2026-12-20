@@ -1180,3 +1180,36 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .cta-band h2, .cta-band p { color: var(--cta-text); }
 .eyebrow, .usp-band .eyebrow { color: var(--eyebrow-text); }
 .btn-primary, .btn-primary:hover:not(:disabled) { color: var(--btn-text); }
+
+/* Gọn bố cục máy tính: bớt khoảng trống, hero nhỏ gọn để người xem tập trung */
+@media (min-width: 901px) {
+  :root { --sec: 60px; --head-gap: 28px; }
+  .hero-grid { grid-template-columns: 1.25fr .75fr; gap: 40px; padding: 28px 0 40px; }
+  .hero-visual { width: min(100%, 400px); }
+  .hero-visual > img { aspect-ratio: 4 / 4.7; }
+  .hero-note { bottom: 24px; }
+  .hero h1 { margin-bottom: .3em; }
+  .hero .lead { margin-bottom: 22px; }
+  .ticker { margin-top: 0; }
+}
+
+/* Nền thanh trên và chân trang chỉnh được; cỡ chữ đầu/cuối trang cân đối */
+:root { --topbar-bg: #2a1b1f; --footer-bg: #2a1b1f; }
+.topbar { background: var(--topbar-bg); font-size: .8rem; }
+.topbar a { font-size: .76rem; }
+.nav > ul > li > a { font-size: .86rem; }
+.cta-band { padding: 36px 48px; }
+.cta-band h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); max-width: 28ch; line-height: 1.2; }
+.cta-band p { font-size: .98rem; line-height: 1.55; max-width: 56ch; }
+.footer { background: var(--footer-bg); font-size: .92rem; padding-top: 48px; }
+.footer-brand .logo-name { font-size: 1.35rem; }
+.footer-quote { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 1rem; line-height: 1.65; letter-spacing: 0; max-width: 52ch; margin: 16px 0 0; }
+.footer-title { font-family: var(--sans); font-style: normal; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+.footer-contact p { font-size: .92rem; line-height: 1.5; }
+.copyright { font-size: .8rem; }
+@media (max-width: 560px) {
+  .cta-band { padding: 28px 22px; }
+  .cta-band h2 { font-size: 1.35rem; }
+  .cta-band p { font-size: .92rem; }
+  .footer-quote { font-size: .95rem; }
+}

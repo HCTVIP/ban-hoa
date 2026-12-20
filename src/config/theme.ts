@@ -22,6 +22,10 @@ export interface Theme {
   topbar: string
   /** Màu chữ chân trang */
   footer: string
+  /** Màu nền thanh trên cùng */
+  topbarBg: string
+  /** Màu nền chân trang */
+  footerBg: string
   /** Màu chữ dải chạy ngang (tên các danh mục) */
   ticker: string
   /** Màu chữ dải kêu gọi "Đặt hoa hôm nay…" */
@@ -69,6 +73,8 @@ export const defaultTheme: Theme = {
   nav: '#4a3d41',
   topbar: '#f6eee1',
   footer: '#f6eee1',
+  topbarBg: '#2a1b1f',
+  footerBg: '#2a1b1f',
   ticker: '#f6eee1',
   cta: '#2a1b1f',
   muted: '#756b6d',
@@ -117,6 +123,9 @@ export function mergeTheme(input: unknown): Theme {
     nav: color(i.nav, d.nav),
     topbar: color(i.topbar, d.topbar),
     footer: color(i.footer, d.footer),
+    // Bản lưu cũ: thanh trên và chân trang từng dùng chung màu navy
+    topbarBg: color(i.topbarBg, color(i.navy, d.navy)),
+    footerBg: color(i.footerBg, color(i.navy, d.navy)),
     ticker: color(i.ticker, d.ticker),
     cta: color(i.cta, color(i.navy, d.navy)),
     // Bản lưu cũ chưa có màu chữ phụ / nhãn: giữ cách tính cũ theo màu chữ
@@ -160,6 +169,8 @@ export function themeVars(t: Theme): Record<string, string> {
     '--nav-text': t.nav,
     '--topbar-text': t.topbar,
     '--footer-text': t.footer,
+    '--topbar-bg': t.topbarBg,
+    '--footer-bg': t.footerBg,
     '--ticker-text': t.ticker,
     '--cta-text': t.cta,
     '--eyebrow-text': t.eyebrow,
