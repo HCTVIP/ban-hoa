@@ -121,6 +121,7 @@ const PAGE_SECTIONS: Record<string, Def> = {
     title: 'Khu vực giao – đầu trang',
     label: 'Sửa đầu trang',
     fields: [
+      { t: 'image', path: 'areasPage.image', label: 'Ảnh đầu trang' },
       { t: 'text', path: 'areasPage.title', label: 'Tiêu đề lớn' },
       { t: 'text', path: 'areasPage.intro', label: 'Đoạn giới thiệu', area: true, hint: 'Dòng trống tách đoạn' }
     ]
@@ -209,6 +210,7 @@ function defFor(name: string, c: SiteContent): Def | null {
       title: `Khu vực: ${c.areas[i].name}`,
       label: 'Sửa khu vực',
       fields: [
+        { t: 'image', path: p + 'imageId', label: 'Ảnh thẻ khu vực' },
         { t: 'text', path: p + 'cardTitle', label: 'Tiêu đề thẻ' },
         { t: 'text', path: p + 'cardDesc', label: 'Mô tả thẻ', area: true },
         { t: 'text', path: p + 'name', label: 'Tên khu vực' },

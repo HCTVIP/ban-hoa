@@ -68,6 +68,8 @@ export interface SiteContent {
   areasPage: {
     title: string
     intro: string
+    /** Ảnh đầu trang Khu vực giao; null = tự lấy ảnh sản phẩm */
+    image: number | null
     listTitle: string
     listLead: string
     otherTitle: string
@@ -104,6 +106,8 @@ export interface AreaEdit {
   /** Tiêu đề và mô tả ngắn trên thẻ ở trang Khu vực giao */
   cardTitle: string
   cardDesc: string
+  /** Ảnh thẻ khu vực (id trong bảng images); null = tự lấy ảnh sản phẩm */
+  imageId: number | null
   eta: string
   highlight: string
   intro: string
@@ -133,6 +137,7 @@ const AREA_CARDS: Record<string, [string, string]> = {"hai-chau":["Shop Hoa Tư�
 
 export const defaultContent: SiteContent = {
   areasPage: {
+    image: null,
     title: 'Shop Hoa Tươi Đà Nẵng - Đặt Hoa Đẹp, Giao Hoa Tận Nơi',
     intro: "Bạn đang tìm shop hoa tươi Đà Nẵng uy tín để đặt hoa sinh nhật, hoa khai trương, hoa chúc mừng hoặc hoa tang lễ?\n\nShop Hoa Tươi Ngọc Bích cung cấp dịch vụ đặt hoa tươi, điện hoa Đà Nẵng và giao hoa tận nơi tại Hải Châu, Thanh Khê, Sơn Trà, Ngũ Hành Sơn, Cẩm Lệ, Liên Chiểu cùng nhiều khu vực khác trên địa bàn thành phố.\n\nVới nhiều mẫu hoa đẹp, đa dạng kiểu dáng và mức giá, chúng tôi giúp bạn dễ dàng lựa chọn những bó hoa, giỏ hoa và kệ hoa phù hợp để gửi tặng người thân, bạn bè, đồng nghiệp hoặc đối tác.\n\nDù bạn muốn đặt hoa sinh nhật, hoa khai trương, hoa chúc mừng hay hoa chia buồn, Shop Hoa Tươi Ngọc Bích luôn sẵn sàng tư vấn và hỗ trợ giao hoa đến địa chỉ người nhận.",
     listTitle: 'Khu Vực Giao Hoa Tận Nơi Tại Đà Nẵng',
@@ -149,7 +154,7 @@ export const defaultContent: SiteContent = {
     'gio-trai-cay': []
   },
   theme: defaultTheme,
-  areas: defaultAreas.map((a) => ({ slug: a.slug, name: a.name, cardTitle: AREA_CARDS[a.slug]?.[0] ?? `Shop Hoa Tươi ${a.name}`, cardDesc: AREA_CARDS[a.slug]?.[1] ?? '', eta: a.eta, highlight: a.highlight, intro: a.intro, tip: a.tip, places: a.places })),
+  areas: defaultAreas.map((a) => ({ slug: a.slug, name: a.name, cardTitle: AREA_CARDS[a.slug]?.[0] ?? `Shop Hoa Tươi ${a.name}`, cardDesc: AREA_CARDS[a.slug]?.[1] ?? '', imageId: null, eta: a.eta, highlight: a.highlight, intro: a.intro, tip: a.tip, places: a.places })),
   otherAreas: defaultOtherAreas,
   posts: defaultPosts.map((p) => ({
     slug: p.slug,
@@ -314,6 +319,7 @@ function mergeRaw(input: unknown): SiteContent {
         slug: a.slug,
         name: str(o.name, a.name, 60) || a.name,
         cardTitle: str(o.cardTitle, d.areas.find((x) => x.slug === a.slug)?.cardTitle ?? '', 120),
+        imageId: imgId(o.imageId, null),
         cardDesc: str(o.cardDesc, d.areas.find((x) => x.slug === a.slug)?.cardDesc ?? '', 400),
         eta: str(o.eta, a.eta, 40),
         highlight: str(o.highlight, a.highlight, 200),
@@ -325,6 +331,7 @@ function mergeRaw(input: unknown): SiteContent {
     otherAreas: Array.isArray(i.otherAreas) ? i.otherAreas.map((t) => str(t, '', 60)).filter(Boolean).slice(0, 80) : d.otherAreas,
     areasPage: {
       title: str(obj(i.areasPage).title, d.areasPage.title, 160),
+      image: imgId(obj(i.areasPage).image, null),
       intro: bodyStr(obj(i.areasPage).intro, d.areasPage.intro),
       listTitle: str(obj(i.areasPage).listTitle, d.areasPage.listTitle, 160),
       listLead: str(obj(i.areasPage).listLead, d.areasPage.listLead, LIMIT.long),
