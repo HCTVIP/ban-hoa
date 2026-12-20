@@ -11,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()
   return pageMeta({
     siteName: site.name,
-    title: `Khu vực giao hoa tận nơi tại ${site.city}`,
-    description: `${site.name} giao hoa tận nơi Hà Lam và các xã ${site.city}, Quế Sơn, Duy Xuyên, Tam Kỳ. Xem khu vực giao, thời gian và phí giao.`,
+    title: 'Shop Hoa Tươi Đà Nẵng - Điện Hoa Đẹp, Giao Tận Nơi',
+    description: 'Shop hoa tươi Đà Nẵng Ngọc Bích nhận đặt hoa sinh nhật, khai trương, hoa tang lễ. Điện hoa online, giao tận nơi Hải Châu, Sơn Trà, Thanh Khê.',
     path: '/khu-vuc-giao-hoa'
   })
 }
@@ -39,7 +39,7 @@ export default async function AreasPage() {
               <Link href={`/${AREA_PREFIX}${a.slug}`}>
                 <strong>{a.cardTitle || `Shop hoa tươi ${a.name}`}</strong>
                 {a.cardDesc && <span>{a.cardDesc}</span>}
-                <span className='muted'>Thời gian giao dự kiến: {a.eta}.</span>
+                {a.eta && <span className='muted'>Thời gian giao dự kiến: {a.eta}.</span>}
               </Link>
             </li>
           ))}

@@ -59,7 +59,7 @@ export async function UspGrid({ title, dark = false }: { title: string; dark?: b
 
 export function areaFaqs(a: Area, site: Site) {
   return [
-    { q: `Shop có giao hoa tận nơi tại ${a.name} không?`, a: `Có. ${site.name} giao hoa tận nơi tại ${a.name}, thời gian giao dự kiến ${a.eta} kể từ khi xác nhận đơn.` },
+    { q: `Shop có giao hoa tận nơi tại ${a.name} không?`, a: `Có. ${site.name} giao hoa tận nơi tại ${a.name}, ${a.eta ? `thời gian giao dự kiến ${a.eta} kể từ khi xác nhận đơn` : 'thời gian giao shop xác nhận theo địa chỉ khi nhận đơn'}.` },
     { q: `Phí giao hoa đến ${a.name} là bao nhiêu?`, a: `Miễn phí với đơn từ ${formatPrice(site.shipping.freeFrom)}; đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)}.` },
     { q: `Có giao hoa khai trương, hoa chia buồn gấp tại ${a.name} không?`, a: 'Có. Shop ưu tiên đơn gấp, gọi xác nhận ngay và giao trong khung giờ sớm nhất có thể.' },
     { q: `Cần lưu ý gì khi gửi hoa đến ${a.name}?`, a: a.tip },
@@ -81,7 +81,7 @@ export async function AreaPage({ area, reviews, products }: { area: Area; review
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Khu vực giao hoa', path: '/khu-vuc-giao-hoa' }, { name: `Shop hoa tươi ${area.name}`, path }]} />
       <header className='page-head'>
-        <p className='eyebrow'>Giao hoa tận nơi · {area.eta}</p>
+        <p className='eyebrow'>Giao hoa tận nơi{area.eta ? ` · ${area.eta}` : ''}</p>
         <h1>Shop hoa tươi {area.name}</h1>
         <p className='lead'>{area.intro}</p>
       </header>
@@ -113,7 +113,7 @@ export async function AreaPage({ area, reviews, products }: { area: Area; review
         <h2>Lưu ý khi giao hoa {area.name}</h2>
         <p>{area.tip}</p>
         <p>
-          Thời gian giao dự kiến đến {area.name} là {area.eta} kể từ khi xác nhận đơn. Hoa được cắm trong ngày, chụp ảnh gửi bạn duyệt
+          {area.eta ? `Thời gian giao dự kiến đến ${area.name} là ${area.eta} kể từ khi xác nhận đơn.` : `Thời gian giao đến ${area.name} phụ thuộc địa chỉ và thời điểm đặt, shop xác nhận khi nhận đơn.`} Hoa được cắm trong ngày, chụp ảnh gửi bạn duyệt
           trước khi giao.
         </p>
         <h2>Cách đặt hoa giao {area.name}</h2>

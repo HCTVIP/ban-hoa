@@ -62,9 +62,10 @@ export function MainNav({ categories, phone, phoneE164, zalo }: { categories: Na
   // Menu điện thoại mở: khoá cuộn trang phía sau
   useEffect(() => {
     if (!mobileOpen) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => { root.style.overflow = prev }
   }, [mobileOpen])
 
   // Rộng ra máy tính thì đóng menu điện thoại

@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: Props) {
   const area = await findArea(param)
   if (area) {
     return pageMeta({ siteName: (await getSite()).name,
-      title: `Shop hoa tươi ${area.name} – Giao hoa nhanh ${area.eta}`,
-      description: `Shop hoa tươi ${area.name}, ${site.city}: ${area.popular.slice(0, 3).map((c) => getCategory(c)?.name.toLowerCase()).join(', ')}. Giao tận nơi ${area.eta}, gửi ảnh thật trước khi giao.`,
+      title: area.eta ? `Shop hoa tươi ${area.name} – Giao hoa nhanh ${area.eta}` : `Shop hoa tươi ${area.name} – Giao hoa tận nơi`,
+      description: `Shop hoa tươi ${area.name}, ${site.city}: ${area.popular.slice(0, 3).map((c) => getCategory(c)?.name.toLowerCase()).join(', ')}. Giao tận nơi${area.eta ? ` ${area.eta}` : ''}, gửi ảnh thật trước khi giao.`,
       path: areaPath(area)
     })
   }

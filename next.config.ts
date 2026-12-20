@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
   compress: true,
   eslint: { ignoreDuringBuilds: true },
   trailingSlash: false,
+  async redirects() {
+    return ['ha-lam', 'binh-tu', 'binh-nguyen', 'binh-quy', 'binh-duong', 'binh-minh', 'que-son', 'tam-ky'].map((slug) => ({
+      source: `/shop-hoa-tuoi-${slug}`,
+      destination: '/khu-vuc-giao-hoa',
+      permanent: true
+    }))
+  },
   async headers() {
     return [
       {
