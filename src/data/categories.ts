@@ -100,12 +100,13 @@ export const categories: Category[] = [
   {
     slug: 'gio-trai-cay',
     name: 'Giỏ trái cây',
+    heading: 'Giỏ Trái Cây Đà Nẵng',
     navName: 'Giỏ trái cây',
     seoTitle: 'Giỏ trái cây tươi đẹp, giao tận nơi Thăng Bình',
     metaDescription:
       'Giỏ trái cây tươi tặng sinh nhật, thăm bệnh, biếu tặng, lễ Tết. Chọn trái cây theo mùa, trang trí đẹp, giao tận nơi tại Hà Lam, Thăng Bình.',
     intro:
-      'Giỏ trái cây tươi là món quà thiết thực cho thăm bệnh, biếu tặng và chúc mừng. Shop chọn trái theo mùa, sắp xếp gọn đẹp và giao tận nơi trong ngày.',
+      'Khám phá các mẫu giỏ trái cây Đà Nẵng, giỏ trái cây quà tặng, giỏ trái cây nhập khẩu và giỏ trái cây cao cấp đẹp, sang trọng tại Shop Hoa Tươi Ngọc Bích. Phù hợp làm quà tặng sinh nhật, thăm bệnh, chúc mừng và tri ân đối tác. Nhận thiết kế giỏ quà theo yêu cầu, đặt hàng online và giao tận nơi tại Đà Nẵng. Nhắn Zalo để được tư vấn mẫu giỏ trái cây phù hợp ngân sách.',
     guide: [
       {
         heading: 'Chọn giỏ trái cây theo dịp',

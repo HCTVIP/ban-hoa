@@ -64,6 +64,17 @@ export interface SiteContent {
   areas: AreaEdit[]
   /** Các xã khác shop vẫn giao (không có trang riêng) */
   otherAreas: string[]
+  /** Nội dung trang Khu vực giao */
+  areasPage: {
+    title: string
+    intro: string
+    listTitle: string
+    listLead: string
+    otherTitle: string
+    otherLead: string
+    otherNote: string
+    bottom: string
+  }
   /** Cẩm nang: toàn bộ bài viết (thêm / sửa / xoá được) */
   posts: PostEdit[]
   /** Trang Giới thiệu */
@@ -90,6 +101,9 @@ export interface SiteContent {
 export interface AreaEdit {
   slug: string
   name: string
+  /** Tiêu đề và mô tả ngắn trên thẻ ở trang Khu vực giao */
+  cardTitle: string
+  cardDesc: string
   eta: string
   highlight: string
   intro: string
@@ -115,7 +129,19 @@ export const KEYWORD_CATEGORIES = ['hoa-khai-truong', 'hoa-chia-buon', 'hoa-sinh
 export const FOOTER_SIZES = ['0.85', '0.95', '1', '1.1']
 export const FOOTER_WEIGHTS = ['400', '500', '700']
 
+const AREA_CARDS: Record<string, [string, string]> = {"ha-lam":["Shop Hoa Tươi Hà Lam - Giao Hoa Tận Nơi","Đặt hoa tươi tại Hà Lam với nhiều lựa chọn như hoa sinh nhật, hoa khai trương, hoa chúc mừng và hoa chia buồn. Shop hỗ trợ tư vấn mẫu hoa và sắp xếp giao đến địa chỉ người nhận."],"binh-tu":["Shop Hoa Tươi Bình Tú - Đặt Hoa Online Nhanh Chóng","Dịch vụ điện hoa Bình Tú giúp bạn dễ dàng đặt hoa từ xa. Lựa chọn bó hoa sinh nhật, giỏ hoa chúc mừng, kệ hoa khai trương hoặc hoa tang lễ phù hợp với nhu cầu."],"binh-nguyen":["Shop Hoa Tươi Bình Nguyên - Hoa Đẹp Cho Mọi Dịp","Bạn cần tìm cửa hàng hoa tươi Bình Nguyên? Shop Hoa Tươi Ngọc Bích nhận đặt hoa sinh nhật, hoa khai trương, hoa kỷ niệm và hoa chia buồn, hỗ trợ giao đến địa chỉ theo yêu cầu."],"binh-quy":["Shop Hoa Tươi Bình Quý - Giao Hoa Tận Nhà","Dịch vụ giao hoa tươi Bình Quý với nhiều mẫu bó hoa, giỏ hoa và kệ hoa phù hợp để tặng người thân, bạn bè, đồng nghiệp hoặc đối tác."],"binh-duong":["Shop Hoa Tươi Bình Dương - Đặt Hoa Theo Yêu Cầu","Nhận đặt hoa sinh nhật, hoa khai trương, hoa chúc mừng và hoa tang lễ tại Bình Dương. Khách hàng có thể lựa chọn mẫu hoa và trao đổi trực tiếp với shop để được tư vấn."],"binh-minh":["Shop Hoa Tươi Bình Minh - Điện Hoa Tận Nơi","Dịch vụ điện hoa Bình Minh giúp bạn gửi tặng những bó hoa tươi đẹp trong các dịp sinh nhật, kỷ niệm, khai trương hoặc chia buồn."],"que-son":["Shop Hoa Tươi Quế Sơn - Đặt Hoa Giao Tận Nơi","Shop nhận đặt hoa tươi giao đến Quế Sơn với nhiều mẫu hoa sinh nhật, hoa khai trương, hoa chúc mừng và hoa tang lễ."],"tam-ky":["Shop Hoa Tươi Tam Kỳ - Hoa Sinh Nhật, Khai Trương, Tang Lễ","Dịch vụ đặt hoa tươi giao đến Tam Kỳ giúp khách hàng dễ dàng gửi hoa chúc mừng, hoa sinh nhật, hoa khai trương hoặc hoa chia buồn."]}
+
 export const defaultContent: SiteContent = {
+  areasPage: {
+    title: 'Shop Hoa Tươi Thăng Bình - Đặt Hoa Đẹp, Giao Hoa Tận Nơi',
+    intro: "Bạn đang tìm shop hoa tươi Thăng Bình uy tín để đặt hoa sinh nhật, hoa khai trương, hoa chúc mừng hoặc hoa tang lễ?\n\nShop Hoa Tươi Ngọc Bích cung cấp dịch vụ đặt hoa tươi, điện hoa và giao hoa tận nơi tại Thăng Bình, Quảng Nam cùng các khu vực lân cận.\n\nVới nhiều mẫu hoa đẹp, phù hợp từng dịp và ngân sách, chúng tôi giúp bạn dễ dàng lựa chọn những bó hoa, giỏ hoa và kệ hoa ý nghĩa để gửi tặng người thân, bạn bè hoặc đối tác.",
+    listTitle: 'Khu Vực Giao Hoa Tận Nơi Tại Thăng Bình',
+    listLead: 'Chọn khu vực người nhận để xem các mẫu hoa phù hợp, tham khảo thời gian giao dự kiến và đặt hoa nhanh chóng.',
+    otherTitle: 'Các Xã Và Khu Vực Khác Shop Vẫn Hỗ Trợ Giao Hoa',
+    otherLead: 'Ngoài những địa điểm trên, Shop Hoa Tươi Ngọc Bích còn hỗ trợ giao hoa đến nhiều khu vực khác như:',
+    otherNote: 'Nếu không tìm thấy địa điểm cần giao, bạn có thể liên hệ trực tiếp qua hotline hoặc Zalo để được tư vấn thời gian và chi phí vận chuyển.',
+    bottom: "## Dịch Vụ Hoa Tươi Tại Thăng Bình\n\n## Hoa Sinh Nhật Thăng Bình\n\nNhiều mẫu hoa hồng, hoa hướng dương, hoa baby và hoa kết hợp dành tặng người yêu, bạn bè, người thân hoặc đồng nghiệp.\n\n## Hoa Khai Trương Thăng Bình\n\nCác mẫu kệ hoa khai trương, giỏ hoa chúc mừng phù hợp gửi tặng cửa hàng, doanh nghiệp và đối tác nhân dịp khai trương.\n\n## Hoa Tang Lễ Thăng Bình\n\nNhận đặt vòng hoa tang lễ, kệ hoa chia buồn với thiết kế trang trọng, phù hợp để gửi lời phân ưu và tưởng nhớ người đã khuất.\n\n## Điện Hoa Thăng Bình - Đặt Hoa Online\n\nDù bạn đang ở Đà Nẵng hay bất kỳ tỉnh thành nào, bạn vẫn có thể liên hệ đặt hoa và cung cấp địa chỉ người nhận tại Thăng Bình.\n\n## Đặt Hoa Tươi Thăng Bình Tại Shop Hoa Ngọc Bích\n\nĐể đặt hoa, bạn chỉ cần:\n\n- Chọn khu vực cần giao hoa.\n- Lựa chọn mẫu hoa sinh nhật, khai trương, chúc mừng hoặc tang lễ.\n- Cung cấp địa chỉ và thời gian nhận hoa.\n- Liên hệ hotline hoặc Zalo để xác nhận mẫu hoa, giá và phí giao hàng.\n\nShop Hoa Tươi Ngọc Bích - Gửi hoa tươi, trao gửi yêu thương đến mọi địa chỉ tại Thăng Bình và khu vực lân cận.\n\nThời gian giao hàng là dự kiến và có thể thay đổi theo địa chỉ, tình trạng hoa và thời điểm đặt hàng."
+  },
   keywords: {
     'hoa-khai-truong': ["hoa khai trương Đà Nẵng","kệ hoa khai trương Đà Nẵng","lẵng hoa khai trương Đà Nẵng","hoa chúc mừng khai trương Đà Nẵng","vòng hoa khai trương Đà Nẵng","giỏ hoa khai trương Đà Nẵng","đặt hoa khai trương Đà Nẵng","mua hoa khai trương Đà Nẵng","hoa mừng khai trương Đà Nẵng","hoa khai trương đẹp Đà Nẵng","hoa khai trương giá rẻ Đà Nẵng","hoa khai trương sang trọng Đà Nẵng","hoa khai trương cao cấp Đà Nẵng","kệ hoa khai trương 1 tầng Đà Nẵng","kệ hoa khai trương 2 tầng Đà Nẵng","kệ hoa khai trương 3 tầng Đà Nẵng","hoa khai trương hồng phát Đà Nẵng","hoa khai trương phát tài Đà Nẵng","hoa khai trương tông đỏ Đà Nẵng","hoa khai trương tông vàng Đà Nẵng","hoa khai trương màu hồng Đà Nẵng","hoa khai trương hướng dương Đà Nẵng","hoa khai trương lan hồ điệp Đà Nẵng","hoa khai trương cửa hàng Đà Nẵng","hoa khai trương công ty Đà Nẵng","hoa khai trương nhà hàng Đà Nẵng","hoa khai trương khách sạn Đà Nẵng","hoa khai trương spa Đà Nẵng","hoa khai trương showroom Đà Nẵng","giao hoa khai trương tận nơi Đà Nẵng","đặt kệ hoa khai trương Đà Nẵng","shop hoa khai trương Đà Nẵng","hoa chúc mừng công ty Đà Nẵng","lẵng hoa chúc mừng Đà Nẵng","hoa khai trương giao nhanh Đà Nẵng"],
     'hoa-chia-buon': ["hoa tang lễ Đà Nẵng","hoa đám tang Đà Nẵng","vòng hoa đám tang Đà Nẵng","hoa viếng Đà Nẵng","hoa chia buồn Đà Nẵng","vòng hoa tang lễ Đà Nẵng","vòng hoa viếng Đà Nẵng","hoa viếng đám tang Đà Nẵng","đặt hoa tang lễ Đà Nẵng","đặt vòng hoa đám tang Đà Nẵng","hoa kính viếng Đà Nẵng","kệ hoa tang lễ Đà Nẵng","kệ hoa chia buồn Đà Nẵng","lẵng hoa chia buồn Đà Nẵng","vòng hoa kính viếng Đà Nẵng","hoa tang lễ giá rẻ Đà Nẵng","vòng hoa đám tang giá rẻ Đà Nẵng","hoa tang lễ đẹp Đà Nẵng","hoa tang lễ cao cấp Đà Nẵng","đặt hoa viếng Đà Nẵng","đặt hoa chia buồn Đà Nẵng","giao hoa tang lễ Đà Nẵng","giao vòng hoa viếng Đà Nẵng","hoa phúng điếu Đà Nẵng","hoa tang trắng Đà Nẵng","hoa tang lễ Công giáo Đà Nẵng","hoa tang lễ Phật giáo Đà Nẵng","vòng hoa tang lễ 2 tầng Đà Nẵng","vòng hoa tang lễ 1 tầng Đà Nẵng","hoa viếng giao tận nơi Đà Nẵng","hoa chia buồn giao nhanh Đà Nẵng","vòng hoa viếng nhà tang lễ Đà Nẵng","hoa cúc trắng đám tang Đà Nẵng","hoa lan trắng tang lễ Đà Nẵng","shop hoa tang lễ Đà Nẵng"],
@@ -123,7 +149,7 @@ export const defaultContent: SiteContent = {
     'gio-trai-cay': []
   },
   theme: defaultTheme,
-  areas: defaultAreas.map((a) => ({ slug: a.slug, name: a.name, eta: a.eta, highlight: a.highlight, intro: a.intro, tip: a.tip, places: a.places })),
+  areas: defaultAreas.map((a) => ({ slug: a.slug, name: a.name, cardTitle: AREA_CARDS[a.slug]?.[0] ?? `Shop Hoa Tươi ${a.name}`, cardDesc: AREA_CARDS[a.slug]?.[1] ?? '', eta: a.eta, highlight: a.highlight, intro: a.intro, tip: a.tip, places: a.places })),
   otherAreas: defaultOtherAreas,
   posts: defaultPosts.map((p) => ({
     slug: p.slug,
@@ -287,6 +313,8 @@ function mergeRaw(input: unknown): SiteContent {
       return {
         slug: a.slug,
         name: str(o.name, a.name, 60) || a.name,
+        cardTitle: str(o.cardTitle, d.areas.find((x) => x.slug === a.slug)?.cardTitle ?? '', 120),
+        cardDesc: str(o.cardDesc, d.areas.find((x) => x.slug === a.slug)?.cardDesc ?? '', 400),
         eta: str(o.eta, a.eta, 40),
         highlight: str(o.highlight, a.highlight, 200),
         intro: str(o.intro, a.intro, LIMIT.long),
@@ -295,6 +323,16 @@ function mergeRaw(input: unknown): SiteContent {
       }
     }),
     otherAreas: Array.isArray(i.otherAreas) ? i.otherAreas.map((t) => str(t, '', 60)).filter(Boolean).slice(0, 80) : d.otherAreas,
+    areasPage: {
+      title: str(obj(i.areasPage).title, d.areasPage.title, 160),
+      intro: bodyStr(obj(i.areasPage).intro, d.areasPage.intro),
+      listTitle: str(obj(i.areasPage).listTitle, d.areasPage.listTitle, 160),
+      listLead: str(obj(i.areasPage).listLead, d.areasPage.listLead, LIMIT.long),
+      otherTitle: str(obj(i.areasPage).otherTitle, d.areasPage.otherTitle, 160),
+      otherLead: str(obj(i.areasPage).otherLead, d.areasPage.otherLead, LIMIT.long),
+      otherNote: str(obj(i.areasPage).otherNote, d.areasPage.otherNote, LIMIT.long),
+      bottom: bodyStr(obj(i.areasPage).bottom, d.areasPage.bottom)
+    },
     posts,
     about: {
       title: str(about.title, d.about.title),

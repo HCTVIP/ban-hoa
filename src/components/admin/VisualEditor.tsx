@@ -117,7 +117,38 @@ export const PAGES = [
 ]
 
 const PAGE_SECTIONS: Record<string, Def> = {
-  otherareas: { title: 'Các xã, khu vực khác', label: 'Sửa danh sách', fields: [{ t: 'lines', path: 'otherAreas', label: 'Mỗi dòng một khu vực' }] },
+  'areas-head': {
+    title: 'Khu vực giao – đầu trang',
+    label: 'Sửa đầu trang',
+    fields: [
+      { t: 'text', path: 'areasPage.title', label: 'Tiêu đề lớn' },
+      { t: 'text', path: 'areasPage.intro', label: 'Đoạn giới thiệu', area: true, hint: 'Dòng trống tách đoạn' }
+    ]
+  },
+  'areas-list': {
+    title: 'Khu vực giao – danh sách',
+    label: 'Sửa tiêu đề danh sách',
+    fields: [
+      { t: 'text', path: 'areasPage.listTitle', label: 'Tiêu đề' },
+      { t: 'text', path: 'areasPage.listLead', label: 'Mô tả', area: true },
+      { t: 'note', text: 'Từng thẻ khu vực có nút sửa riêng.' }
+    ]
+  },
+  otherareas: {
+    title: 'Các xã, khu vực khác',
+    label: 'Sửa phần này',
+    fields: [
+      { t: 'text', path: 'areasPage.otherTitle', label: 'Tiêu đề' },
+      { t: 'text', path: 'areasPage.otherLead', label: 'Câu dẫn', area: true },
+      { t: 'lines', path: 'otherAreas', label: 'Danh sách (mỗi dòng một khu vực)' },
+      { t: 'text', path: 'areasPage.otherNote', label: 'Ghi chú cuối', area: true }
+    ]
+  },
+  'areas-bottom': {
+    title: 'Khu vực giao – nội dung cuối trang',
+    label: 'Sửa nội dung cuối',
+    fields: [{ t: 'text', path: 'areasPage.bottom', label: 'Nội dung', area: true, hint: '"## " = tiêu đề; "- " = gạch đầu dòng; dòng trống tách đoạn' }]
+  },
   'about-top': {
     title: 'Giới thiệu – đầu trang',
     label: 'Sửa đầu trang',
@@ -178,6 +209,8 @@ function defFor(name: string, c: SiteContent): Def | null {
       title: `Khu vực: ${c.areas[i].name}`,
       label: 'Sửa khu vực',
       fields: [
+        { t: 'text', path: p + 'cardTitle', label: 'Tiêu đề thẻ' },
+        { t: 'text', path: p + 'cardDesc', label: 'Mô tả thẻ', area: true },
         { t: 'text', path: p + 'name', label: 'Tên khu vực' },
         { t: 'text', path: p + 'eta', label: 'Thời gian giao dự kiến' },
         { t: 'text', path: p + 'highlight', label: 'Điểm nhấn' },
