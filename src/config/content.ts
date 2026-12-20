@@ -55,7 +55,20 @@ export interface SiteContent {
   /** Cẩm nang: toàn bộ bài viết (thêm / sửa / xoá được) */
   posts: PostEdit[]
   /** Trang Giới thiệu */
-  about: { eyebrow: string; title: string; body: string }
+  about: {
+    title: string
+    lead: string
+    /** 2 ảnh cạnh nhau ở đầu trang + 1 ảnh rộng; null = lấy ảnh sản phẩm */
+    image1: number | null
+    image2: number | null
+    imageWide: number | null
+    storyTitle: string
+    /** "## " = tiêu đề nhỏ, "- " = gạch đầu dòng, dòng trống tách đoạn */
+    storyBody: string
+    ctaLabel: string
+    /** 4 điểm nổi bật (biểu tượng cố định theo thứ tự) */
+    features: { title: string; desc: string }[]
+  }
   /** Trang Liên hệ: đoạn giới thiệu phía trên thông tin liên hệ (để trống thì ẩn) */
   contact: { intro: string }
   /** Màu, font, bo góc, hình nền (tab "Giao diện") */
@@ -101,13 +114,23 @@ export const defaultContent: SiteContent = {
     related: p.related
   })),
   about: {
-    eyebrow: 'Về tiệm',
-    title: `Giới thiệu ${site.name}`,
-    body: [
+    title: 'Hoa tươi cắm thủ công, giao tận tay',
+    lead: 'Mỗi bó hoa là một lời nhắn. Chúng tôi chọn hoa, cắm thủ công và giao đúng hẹn để lời nhắn ấy đến đúng lúc.',
+    image1: null,
+    image2: null,
+    imageWide: null,
+    storyTitle: `Vì sao chọn ${site.name}?`,
+    storyBody: [
       `${site.name} là tiệm hoa tươi tại ${site.address.street}, ${site.address.district}, ${site.address.city}, hoạt động từ năm ${site.foundingYear}. Chúng tôi tin rằng mỗi bó hoa là một lời nhắn gửi, vì vậy từng sản phẩm đều được chọn hoa và cắm thủ công.`,
-      '## Cam kết của chúng tôi',
-      '- Hoa nhập mới mỗi sáng, không dùng hoa tồn.\n- Gửi ảnh thực tế trước khi giao.\n- Giao đúng hẹn, hỗ trợ giao gấp trong khu vực Thăng Bình.\n- Giá niêm yết rõ ràng trên website.'
-    ].join('\n\n')
+      'Hoa được nhập mới mỗi sáng và cắm theo từng đơn, không cắm sẵn, không để qua đêm. Trước khi giao, shop gửi ảnh thực tế để bạn duyệt.'
+    ].join('\n\n'),
+    ctaLabel: 'Xem mẫu hoa',
+    features: [
+      { title: 'Cắm theo câu chuyện của bạn', desc: 'Chọn hoa, màu và lời nhắn theo đúng dịp và người nhận.' },
+      { title: 'Hoa nhập mới mỗi sáng', desc: 'Không dùng hoa tồn, cắm thủ công từng đơn.' },
+      { title: 'Gửi ảnh thực tế trước khi giao', desc: 'Bạn duyệt ảnh hoa trước, giao khi bạn đồng ý.' },
+      { title: 'Giao đúng hẹn', desc: 'Hỗ trợ giao gấp trong ngày tại Thăng Bình và lân cận.' }
+    ]
   },
   contact: { intro: '' },
   shop: {
@@ -246,7 +269,20 @@ function mergeRaw(input: unknown): SiteContent {
     }),
     otherAreas: Array.isArray(i.otherAreas) ? i.otherAreas.map((t) => str(t, '', 60)).filter(Boolean).slice(0, 80) : d.otherAreas,
     posts,
-    about: { eyebrow: str(about.eyebrow, d.about.eyebrow), title: str(about.title, d.about.title), body: bodyStr(about.body, d.about.body) },
+    about: {
+      title: str(about.title, d.about.title),
+      lead: str(about.lead, d.about.lead, LIMIT.long),
+      image1: imgId(about.image1, d.about.image1),
+      image2: imgId(about.image2, d.about.image2),
+      imageWide: imgId(about.imageWide, d.about.imageWide),
+      storyTitle: str(about.storyTitle, d.about.storyTitle),
+      storyBody: bodyStr(about.storyBody, d.about.storyBody),
+      ctaLabel: str(about.ctaLabel, d.about.ctaLabel, 40),
+      features: d.about.features.map((f, k) => {
+        const o = obj((Array.isArray(about.features) ? about.features : [])[k])
+        return { title: str(o.title, f.title, 60), desc: str(o.desc, f.desc, 160) }
+      })
+    },
     contact: { intro: bodyStr(contact.intro, d.contact.intro) },
     shop: {
       ...pick(shop, d.shop, ['name', 'logoSub', 'topbarLeft', 'topbarMid', 'phone', 'zaloPhone', 'email', 'street', 'district', 'city', 'hoursDays', 'opens', 'closes']),

@@ -325,11 +325,29 @@ export function ContentTab({ onExpired, section = 'home' }: { onExpired: () => v
 
       <fieldset>
         <legend>Trang Giới thiệu</legend>
+        <p className='muted'>Bố cục: 2 ảnh + tiêu đề lớn → ảnh rộng → câu chuyện → 4 điểm nổi bật. Ảnh để trống thì dùng ảnh sản phẩm.</p>
         <div className='content-grid'>
-          {field('about.eyebrow', 'Nhãn nhỏ')}
-          {field('about.title', 'Tiêu đề')}
+          {field('about.title', 'Tiêu đề lớn')}
+          {field('about.lead', 'Câu giới thiệu ngắn dưới tiêu đề', { long: true })}
         </div>
-        {field('about.body', 'Nội dung', { long: true, rows: 12, hint: '"## " = tiêu đề nhỏ, "- " = gạch đầu dòng, dòng trống tách đoạn' })}
+        <div className='content-grid content-grid-3'>
+          <ImagePick label='Ảnh đầu trang (trái)' value={c.about.image1} onChange={(id) => set('about.image1', id)} onExpired={onExpired} emptyText='Đang dùng ảnh sản phẩm' />
+          <ImagePick label='Ảnh đầu trang (phải)' value={c.about.image2} onChange={(id) => set('about.image2', id)} onExpired={onExpired} emptyText='Đang dùng ảnh sản phẩm' />
+          <ImagePick label='Ảnh rộng giữa trang' value={c.about.imageWide} onChange={(id) => set('about.imageWide', id)} onExpired={onExpired} emptyText='Đang dùng ảnh sản phẩm' />
+        </div>
+        <p className='content-sub'>Câu chuyện</p>
+        {field('about.storyTitle', 'Tiêu đề câu chuyện')}
+        {field('about.storyBody', 'Nội dung', { long: true, rows: 10, hint: '"## " = tiêu đề nhỏ, "- " = gạch đầu dòng, dòng trống tách đoạn' })}
+        {field('about.ctaLabel', 'Chữ trên nút (dẫn tới trang sản phẩm)')}
+        <p className='content-sub'>4 điểm nổi bật</p>
+        <div className='content-grid content-grid-3'>
+          {c.about.features.map((_, i) => (
+            <div key={i} className='content-pair'>
+              {field(`about.features.${i}.title`, `Điểm ${i + 1}`)}
+              {field(`about.features.${i}.desc`, 'Mô tả', { long: true })}
+            </div>
+          ))}
+        </div>
       </fieldset>
 
       <fieldset>

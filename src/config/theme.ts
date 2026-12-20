@@ -10,8 +10,18 @@ export interface Theme {
   brand: string
   /** Màu chữ, đầu trang, chân trang */
   navy: string
-  /** Màu chữ nội dung, tiêu đề, đường viền */
+  /** Màu chữ nội dung, đường viền */
   text: string
+  /** Màu các tiêu đề (H1–H3) */
+  heading: string
+  /** Màu dòng tiêu đề lớn đầu trang chủ */
+  heroTitle: string
+  /** Màu chữ menu và tên shop ở đầu trang */
+  nav: string
+  /** Màu chữ thanh trên cùng */
+  topbar: string
+  /** Màu chữ chân trang */
+  footer: string
   /** Màu nút phụ (Giỏ hàng, Thêm) */
   teal: string
   /** Màu dải kêu gọi + điểm nhấn nhỏ */
@@ -44,6 +54,11 @@ export const defaultTheme: Theme = {
   brand: '#c8432b',
   navy: '#2a1b1f',
   text: '#2a1b1f',
+  heading: '#2a1b1f',
+  heroTitle: '#111111',
+  nav: '#4a3d41',
+  topbar: '#f6eee1',
+  footer: '#f6eee1',
   teal: '#55704f',
   yellow: '#f0c75e',
   paper: '#f6eee1',
@@ -82,6 +97,11 @@ export function mergeTheme(input: unknown): Theme {
     navy: color(i.navy, d.navy),
     // Bản lưu cũ chưa có màu chữ riêng: chữ từng dùng chung màu navy
     text: color(i.text, color(i.navy, d.navy)),
+    heading: color(i.heading, color(i.navy, d.navy)),
+    heroTitle: color(i.heroTitle, d.heroTitle),
+    nav: color(i.nav, d.nav),
+    topbar: color(i.topbar, d.topbar),
+    footer: color(i.footer, d.footer),
     teal: color(i.teal, d.teal),
     yellow: color(i.yellow, d.yellow),
     paper: color(i.paper, d.paper),
@@ -114,6 +134,11 @@ export function themeVars(t: Theme): Record<string, string> {
     '--paper-2': mix(t.paper, t.brand, 0.07),
     '--navy': t.navy,
     '--navy-2': mix(t.navy, '#ffffff', 0.28),
+    '--heading': t.heading,
+    '--hero-title': t.heroTitle,
+    '--nav-text': t.nav,
+    '--topbar-text': t.topbar,
+    '--footer-text': t.footer,
     '--ink': t.text,
     '--ink-2': mix(t.text, '#ffffff', 0.28),
     '--muted': mix(t.text, '#ffffff', 0.35),

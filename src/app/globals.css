@@ -58,7 +58,7 @@ a:hover { color: var(--brand); }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 ::selection { background: var(--brand-tint); }
 
-h1, h2, h3 { font-family: var(--sans); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 .5em; color: var(--navy); }
+h1, h2, h3 { font-family: var(--sans); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 .5em; color: var(--heading, var(--navy)); }
 h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
 h2 { font-size: var(--h2); }
 h3 { font-size: 1.2rem; }
@@ -1145,3 +1145,30 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .post-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); margin: 0 0 20px; }
 @media (max-width: 560px) { .post-list article.has-thumb { grid-template-columns: 1fr; gap: 12px; } }
+
+/* Màu chữ chỉnh được trong quản trị (tab Giao diện) */
+.hero h1 { color: var(--hero-title, var(--heading)); font-size: clamp(1.9rem, 3.7vw, 3.5rem); line-height: 1.08; text-wrap: balance; }
+.header .logo-name, .header .logo-sub { color: var(--nav-text); }
+.nav > ul > li > a { color: var(--nav-text); }
+.topbar, .topbar a, .topbar span { color: var(--topbar-text); }
+.footer, .footer a, .footer-quote, .footer-title, .footer .logo-name, .copyright { color: var(--footer-text); }
+.footer a:hover { color: var(--yellow); }
+
+/* Trang Giới thiệu (bố cục kiểu bloomingtales: ảnh đôi, ảnh rộng, câu chuyện, 4 điểm nổi bật) */
+.about-hero { text-align: center; padding-bottom: 8px; }
+.about-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 36px; }
+.about-pair img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
+.about-hero h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); max-width: 18ch; margin-inline: auto; text-wrap: balance; }
+.about-hero .lead { margin: 0 auto 36px; max-width: 60ch; }
+.about-wide { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 64px; }
+.about-story { max-width: 760px; text-align: center; margin-bottom: 64px; }
+.about-story .prose { text-align: left; margin-bottom: 28px; }
+.about-features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; margin-bottom: 72px; }
+.about-features h3 { font-size: 1.05rem; margin: 12px 0 6px; }
+.about-features p { margin: 0; font-size: .92rem; color: var(--ink-2); }
+.about-ico { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--brand-soft); color: var(--brand-dark); }
+@media (max-width: 860px) { .about-features { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .about-pair { gap: 8px; } .about-wide { aspect-ratio: 4 / 3; margin-bottom: 40px; } .about-features { gap: 20px; } }
+:root { --heading: #2a1b1f; --hero-title: #111111; --nav-text: #4a3d41; --topbar-text: #f6eee1; --footer-text: #f6eee1; }
+.about-pair img { aspect-ratio: 1 / 1; }
+@media (max-width: 560px) { .about-pair img { aspect-ratio: 4 / 5; } }

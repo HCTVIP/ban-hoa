@@ -7,9 +7,14 @@ import { adminFetch, isExpired } from './AdminApp'
 
 const HEX = /^#[0-9a-f]{6}$/i
 
-const COLORS: { key: 'brand' | 'navy' | 'text' | 'teal' | 'yellow' | 'paper'; label: string; hint: string }[] = [
+const COLORS: { key: 'brand' | 'navy' | 'text' | 'heading' | 'heroTitle' | 'nav' | 'topbar' | 'footer' | 'teal' | 'yellow' | 'paper'; label: string; hint: string }[] = [
   { key: 'brand', label: 'Màu chủ đạo', hint: 'Nút chính, giá, điểm nhấn' },
-  { key: 'text', label: 'Màu chữ', hint: 'Chữ nội dung, tiêu đề, đường viền' },
+  { key: 'text', label: 'Màu chữ nội dung', hint: 'Đoạn văn, mô tả, đường viền' },
+  { key: 'heading', label: 'Màu tiêu đề', hint: 'Các tiêu đề lớn trong trang' },
+  { key: 'heroTitle', label: 'Màu tiêu đề đầu trang chủ', hint: 'Dòng chữ lớn ở đầu trang chủ' },
+  { key: 'nav', label: 'Màu chữ menu & tên shop', hint: 'Menu và tên shop ở đầu trang' },
+  { key: 'topbar', label: 'Màu chữ thanh trên cùng', hint: 'Dải chữ trên cùng của trang' },
+  { key: 'footer', label: 'Màu chữ chân trang', hint: 'Chữ ở chân trang' },
   { key: 'navy', label: 'Màu thanh trên & chân trang', hint: 'Thanh trên cùng, chân trang, nút tối' },
   { key: 'teal', label: 'Màu nút phụ', hint: 'Nút Giỏ hàng, nút Thêm' },
   { key: 'yellow', label: 'Màu dải kêu gọi', hint: 'Dải "Đặt hoa hôm nay…" cuối trang' },
@@ -127,7 +132,7 @@ export function ThemeTab({ onExpired }: { onExpired: () => void }) {
         <legend>Bộ màu dựng sẵn</legend>
         <div className='preset-list'>
           {THEME_PRESETS.map((p) => (
-            <button key={p.name} type='button' className='preset' onClick={() => patch({ ...p.colors, text: p.colors.navy, ...(p.font ? { font: p.font } : {}), ...(p.radius ? { radius: p.radius } : {}) })}>
+            <button key={p.name} type='button' className='preset' onClick={() => patch({ ...p.colors, text: p.colors.navy, heading: p.colors.navy, ...(p.font ? { font: p.font } : {}), ...(p.radius ? { radius: p.radius } : {}) })}>
               <i style={{ background: p.colors.brand }} />
               <i style={{ background: p.colors.navy }} />
               <i style={{ background: p.colors.teal }} />
