@@ -6,7 +6,7 @@ import { OrdersTab } from './OrdersTab'
 import { ReviewsTab } from './ReviewsTab'
 import { ContentTab } from './ContentTab'
 import { ThemeTab } from './ThemeTab'
-import { VisualEditor } from './VisualEditor'
+import { PAGES, VisualEditor } from './VisualEditor'
 
 type Tab = 'visual' | 'content' | 'pages' | 'theme' | 'products' | 'orders' | 'reviews'
 
@@ -29,6 +29,7 @@ export function AdminApp() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [tab, setTab] = useState<Tab>('visual')
+  const [page, setPage] = useState('/')
 
   useEffect(() => {
     adminFetch<{ admin: boolean }>('/api/admin/me')
@@ -107,15 +108,18 @@ export function AdminApp() {
       </div>
       <div className='admin-wrap'>
       <div className='tabs' role='tablist'>
-        <button type='button' role='tab' aria-selected={tab === 'visual'} onClick={() => setTab('visual')}>Sửa trực tiếp</button>
-        <button type='button' role='tab' aria-selected={tab === 'content'} onClick={() => setTab('content')}>Nội dung trang chủ</button>
-        <button type='button' role='tab' aria-selected={tab === 'pages'} onClick={() => setTab('pages')}>Trang &amp; cẩm nang</button>
+        {PAGES.map((p) => (
+          <button key={p.href} type='button' role='tab' aria-selected={tab === 'visual' && page === p.href} onClick={() => { setPage(p.href); setTab('visual') }}>{p.label}</button>
+        ))}
         <button type='button' role='tab' aria-selected={tab === 'theme'} onClick={() => setTab('theme')}>Giao diện</button>
         <button type='button' role='tab' aria-selected={tab === 'products'} onClick={() => setTab('products')}>Sản phẩm</button>
         <button type='button' role='tab' aria-selected={tab === 'orders'} onClick={() => setTab('orders')}>Đơn hàng</button>
         <button type='button' role='tab' aria-selected={tab === 'reviews'} onClick={() => setTab('reviews')}>Đánh giá</button>
       </div>
-      {tab === 'visual' && <VisualEditor onExpired={onExpired} openTab={setTab} />}
+      {(tab === 'content' || tab === 'pages') && (
+        <p><button type='button' className='link-btn' onClick={() => setTab('visual')}>← Quay lại sửa trực tiếp</button></p>
+      )}
+      {tab === 'visual' && <VisualEditor onExpired={onExpired} openTab={setTab} page={page} onPage={setPage} />}
       {tab === 'content' && <ContentTab onExpired={onExpired} />}
       {tab === 'pages' && <ContentTab onExpired={onExpired} section='pages' />}
       {tab === 'theme' && <ThemeTab onExpired={onExpired} />}

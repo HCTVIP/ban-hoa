@@ -228,7 +228,6 @@ export function ContentTab({ onExpired, section = 'home' }: { onExpired: () => v
         <legend>Đầu trang chủ (hero)</legend>
         <div className='content-grid content-grid-img'>
           <div>
-            {field('hero.kicker', 'Dòng nhỏ phía trên tiêu đề')}
             {field('hero.title', 'Tiêu đề lớn', { required: true })}
             {field('hero.highlight', 'Cụm từ in nghiêng trong tiêu đề', { hint: 'Phải nằm trong tiêu đề, ví dụ: mỗi sáng' })}
             {field('hero.lead', 'Đoạn giới thiệu', { long: true })}

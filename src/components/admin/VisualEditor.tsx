@@ -13,6 +13,8 @@ type F =
   | { t: 'color'; key: string; label: string }
   | { t: 'image'; path: string; label: string }
   | { t: 'lines'; path: string; label: string; hint?: string }
+  | { t: 'select'; path: string; label: string; options: [string, string][] }
+  | { t: 'branches' }
   | { t: 'note'; text: string }
 
 const SECTIONS: Record<string, Def> = {
@@ -41,8 +43,7 @@ const SECTIONS: Record<string, Def> = {
     title: 'Banner đầu trang',
     label: 'Sửa banner',
     fields: [
-      { t: 'text', path: 'hero.kicker', label: 'Dòng nhỏ phía trên' },
-      { t: 'text', path: 'hero.title', label: 'Tiêu đề lớn' },
+      { t: 'text', path: 'hero.title', label: 'Tiêu đề lớn', hint: 'Dùng dấu " - " để tách 2 dòng so le (trái / phải); dấu gạch không hiện ra' },
       { t: 'text', path: 'hero.highlight', label: 'Cụm từ tô màu trong tiêu đề' },
       { t: 'text', path: 'hero.lead', label: 'Mô tả', area: true },
       { t: 'text', path: 'hero.ctaLabel', label: 'Chữ nút chính' },
@@ -66,7 +67,11 @@ const SECTIONS: Record<string, Def> = {
     title: 'Hàng sản phẩm theo danh mục',
     label: 'Sửa mục này',
     fields: [
-      { t: 'note', text: 'Tên, giá, ảnh sản phẩm sửa ở tab "Sản phẩm". Ở đây chỉnh màu chữ.' },
+      { t: 'note', text: 'Tên, giá, ảnh sản phẩm sửa ở tab "Sản phẩm". Ở đây chỉnh màu chữ và từ khoá.' },
+      { t: 'lines', path: 'keywords.hoa-khai-truong', label: 'Từ khoá – Hoa khai trương', hint: 'Mỗi dòng một từ khoá, gắn lần lượt dưới giá từng ảnh' },
+      { t: 'lines', path: 'keywords.hoa-chia-buon', label: 'Từ khoá – Hoa tang' },
+      { t: 'lines', path: 'keywords.hoa-sinh-nhat', label: 'Từ khoá – Hoa sinh nhật' },
+      { t: 'lines', path: 'keywords.gio-trai-cay', label: 'Từ khoá – Giỏ trái cây' },
       { t: 'color', key: 'heading', label: 'Màu tiêu đề' },
       { t: 'color', key: 'text', label: 'Màu chữ nội dung' },
       { t: 'color', key: 'eyebrow', label: 'Màu nhãn nhỏ' }
@@ -86,11 +91,14 @@ const SECTIONS: Record<string, Def> = {
     title: 'Chân trang',
     label: 'Sửa chân trang',
     fields: [
-      { t: 'text', path: 'shop.footerQuote', label: 'Câu trích', area: true },
-      { t: 'text', path: 'shop.street', label: 'Địa chỉ (thôn, đường)' },
+      { t: 'text', path: 'shop.footerQuote', label: 'Đoạn chữ bên trái', area: true },
+      { t: 'text', path: 'shop.footerTitle', label: 'Tiêu đề cột địa chỉ (bên phải)', hint: 'Để trống = ẩn' },
+      { t: 'select', path: 'shop.footerSize', label: 'Cỡ chữ chân trang', options: [['0.85', 'Nhỏ'], ['0.95', 'Vừa'], ['1', 'Lớn'], ['1.1', 'Rất lớn']] },
+      { t: 'select', path: 'shop.footerWeight', label: 'Độ đậm chữ', options: [['400', 'Thường'], ['500', 'Vừa'], ['700', 'Đậm']] },
+      { t: 'text', path: 'shop.street', label: 'Địa chỉ chính (thôn, đường)' },
       { t: 'text', path: 'shop.district', label: 'Huyện / thị xã' },
       { t: 'text', path: 'shop.city', label: 'Tỉnh / thành phố' },
-      { t: 'note', text: 'Thêm/sửa chi nhánh ở tab "Nội dung trang chủ".' },
+      { t: 'branches' },
       { t: 'color', key: 'footerBg', label: 'Màu nền' },
       { t: 'color', key: 'footer', label: 'Màu chữ' }
     ]
@@ -99,7 +107,7 @@ const SECTIONS: Record<string, Def> = {
 
 type Def = { title: string; label: string; fields: F[] }
 
-const PAGES = [
+export const PAGES = [
   { href: '/', label: 'Trang chủ' },
   { href: '/khu-vuc-giao-hoa', label: 'Khu vực giao' },
   { href: '/blog', label: 'Cẩm nang' },
@@ -151,7 +159,7 @@ const PAGE_SECTIONS: Record<string, Def> = {
       { t: 'text', path: 'shop.hoursDays', label: 'Ngày mở cửa' },
       { t: 'text', path: 'shop.opens', label: 'Giờ mở (07:00)' },
       { t: 'text', path: 'shop.closes', label: 'Giờ đóng (23:00)' },
-      { t: 'note', text: 'Chi nhánh sửa ở tab "Nội dung trang chủ".' }
+      { t: 'note', text: 'Chi nhánh sửa ở cụm Chân trang.' }
     ]
   }
 }
@@ -216,7 +224,7 @@ const OVERLAY_CSS = `
 .float-call,.float-msg,.float-zalo{display:none!important}
 `
 
-export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; openTab: (t: 'products' | 'content') => void }) {
+export function VisualEditor({ onExpired, openTab, page, onPage }: { onExpired: () => void; openTab: (t: 'products' | 'pages') => void; page: string; onPage: (href: string) => void }) {
   const [content, setContent] = useState<SiteContent | null>(null)
   const [saved, setSaved] = useState<SiteContent | null>(null)
   const [active, setActive] = useState<string | null>(null)
@@ -224,7 +232,6 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [page, setPage] = useState('/')
   const [stamp, setStamp] = useState(0)
   const src = `${page}?_=${stamp}`
   const frame = useRef<HTMLIFrameElement>(null)
@@ -302,10 +309,10 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
     applyTheme(contentRef.current)
   }
 
-  const goPage = (href: string) => {
+  const goPage = onPage
+  useEffect(() => {
     setActive(null)
-    setPage(href)
-  }
+  }, [page])
 
   const change = (path: string, v: unknown) => {
     setNotice('')
@@ -356,11 +363,6 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
   return (
     <div className='ve'>
       <div className='ve-stage'>
-        <div className='ve-pages' role='tablist' aria-label='Chọn trang để sửa'>
-          {PAGES.map((p) => (
-            <button key={p.href} type='button' role='tab' aria-selected={page === p.href} className={`btn btn-sm ${page === p.href ? 'btn-primary' : 'btn-outline'}`} onClick={() => goPage(p.href)}>{p.label}</button>
-          ))}
-        </div>
         <div className='ve-toolbar'>
           <span className='muted'>Chọn trang ở trên, rồi bấm nút đỏ “✎ Sửa …” trên từng cụm.</span>
           <span>
@@ -396,6 +398,38 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
                 </label>
               )
             }
+            if (f.t === 'select') {
+              return (
+                <label className='field' key={f.path}>
+                  <span>{f.label}</span>
+                  <select value={String(getPath(content, f.path) ?? '')} onChange={(e) => change(f.path, e.target.value)}>
+                    {f.options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                </label>
+              )
+            }
+            if (f.t === 'branches') {
+              return (
+                <div className='field' key='branches'>
+                  <span>Chi nhánh khác (hiện ở chân trang)</span>
+                  {content.branches.map((b, i) => (
+                    <div className='ve-branch' key={i}>
+                      {(['name', 'street', 'district', 'city', 'phone'] as const).map((k) => (
+                        <label className='field' key={k}>
+                          <span>{{ name: 'Tên chi nhánh', street: 'Địa chỉ (thôn, đường)', district: 'Huyện / thị xã', city: 'Tỉnh / thành phố', phone: 'Điện thoại riêng' }[k]}</span>
+                          <input value={b[k] ?? ''} onChange={(e) => change(`branches.${i}.${k}`, e.target.value)} />
+                        </label>
+                      ))}
+                      <button type='button' className='link-btn danger' onClick={() => change('branches', content.branches.filter((_, j) => j !== i))}>Xoá chi nhánh</button>
+                    </div>
+                  ))}
+                  {content.branches.length < 10 && (
+                    <button type='button' className='btn btn-outline btn-sm' onClick={() => change('branches', [...content.branches, { name: '', street: '', district: '', city: '', phone: '' }])}>+ Thêm chi nhánh</button>
+                  )}
+                  <small className='muted'>Chi nhánh để trống địa chỉ sẽ bị bỏ khi lưu.</small>
+                </div>
+              )
+            }
             if (f.t === 'lines') {
               const arr = (getPath(content, f.path) as string[] | undefined) ?? []
               return (
@@ -422,8 +456,8 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
         {active === 'products' && (
           <button type='button' className='btn btn-outline btn-sm' onClick={() => openTab('products')}>Mở tab Sản phẩm</button>
         )}
-        {active === 'footer' && (
-          <button type='button' className='btn btn-outline btn-sm' onClick={() => openTab('content')}>Mở tab Nội dung (chi nhánh)</button>
+        {page === '/blog' && (
+          <button type='button' className='btn btn-outline btn-sm' onClick={() => openTab('pages')}>Thêm / xoá / sắp xếp bài viết</button>
         )}
         <div className='ve-save'>
           {error && <p className='err' role='alert'>{error}</p>}

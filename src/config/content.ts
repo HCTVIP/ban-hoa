@@ -29,7 +29,14 @@ export interface SiteContent {
     shippingFee: number
     freeFrom: number
     footerQuote: string
+    /** Tiêu đề cột địa chỉ ở chân trang */
+    footerTitle: string
+    /** Cỡ chữ (rem) và độ đậm chân trang */
+    footerSize: string
+    footerWeight: string
   }
+  /** Từ khoá SEO gắn dưới giá từng thẻ sản phẩm, theo danh mục (xoay vòng) */
+  keywords: Record<string, string[]>
   /** Chi nhánh / địa chỉ khác ngoài địa chỉ chính */
   branches: Branch[]
   hero: {
@@ -102,7 +109,17 @@ export interface PostEdit {
   related: string[]
 }
 
+export const KEYWORD_CATEGORIES = ['hoa-khai-truong', 'hoa-chia-buon', 'hoa-sinh-nhat', 'gio-trai-cay']
+export const FOOTER_SIZES = ['0.85', '0.95', '1', '1.1']
+export const FOOTER_WEIGHTS = ['400', '500', '700']
+
 export const defaultContent: SiteContent = {
+  keywords: {
+    'hoa-khai-truong': [],
+    'hoa-chia-buon': ["hoa tang lễ Đà Nẵng","hoa đám tang Đà Nẵng","vòng hoa đám tang Đà Nẵng","hoa viếng Đà Nẵng","hoa chia buồn Đà Nẵng","vòng hoa tang lễ Đà Nẵng","vòng hoa viếng Đà Nẵng","hoa viếng đám tang Đà Nẵng","đặt hoa tang lễ Đà Nẵng","đặt vòng hoa đám tang Đà Nẵng","hoa kính viếng Đà Nẵng","kệ hoa tang lễ Đà Nẵng","kệ hoa chia buồn Đà Nẵng","lẵng hoa chia buồn Đà Nẵng","vòng hoa kính viếng Đà Nẵng","hoa tang lễ giá rẻ Đà Nẵng","vòng hoa đám tang giá rẻ Đà Nẵng","hoa tang lễ đẹp Đà Nẵng","hoa tang lễ cao cấp Đà Nẵng","đặt hoa viếng Đà Nẵng","đặt hoa chia buồn Đà Nẵng","giao hoa tang lễ Đà Nẵng","giao vòng hoa viếng Đà Nẵng","hoa phúng điếu Đà Nẵng","hoa tang trắng Đà Nẵng","hoa tang lễ Công giáo Đà Nẵng","hoa tang lễ Phật giáo Đà Nẵng","vòng hoa tang lễ 2 tầng Đà Nẵng","vòng hoa tang lễ 1 tầng Đà Nẵng","hoa viếng giao tận nơi Đà Nẵng","hoa chia buồn giao nhanh Đà Nẵng","vòng hoa viếng nhà tang lễ Đà Nẵng","hoa cúc trắng đám tang Đà Nẵng","hoa lan trắng tang lễ Đà Nẵng","shop hoa tang lễ Đà Nẵng"],
+    'hoa-sinh-nhat': [],
+    'gio-trai-cay': []
+  },
   theme: defaultTheme,
   areas: defaultAreas.map((a) => ({ slug: a.slug, name: a.name, eta: a.eta, highlight: a.highlight, intro: a.intro, tip: a.tip, places: a.places })),
   otherAreas: defaultOtherAreas,
@@ -153,6 +170,9 @@ export const defaultContent: SiteContent = {
     closes: site.openingHours.closes,
     shippingFee: site.shipping.fee,
     freeFrom: site.shipping.freeFrom,
+    footerTitle: 'Ghé tiệm',
+    footerSize: '0.95',
+    footerWeight: '500',
     footerQuote: 'Mỗi bó hoa là một lời nhắn. Chúng tôi cắm nó thật chậm, và giao nó thật nhanh.'
   },
   branches: [],
@@ -287,11 +307,18 @@ function mergeRaw(input: unknown): SiteContent {
         return { title: str(o.title, f.title, 60), desc: str(o.desc, f.desc, 160) }
       })
     },
+    keywords: Object.fromEntries(KEYWORD_CATEGORIES.map((slug) => {
+      const raw = obj(i.keywords)[slug]
+      return [slug, Array.isArray(raw) ? raw.map((t) => str(t, '', 80)).filter(Boolean).slice(0, 100) : d.keywords[slug]]
+    })),
     contact: { intro: bodyStr(contact.intro, d.contact.intro) },
     shop: {
       ...pick(shop, d.shop, ['name', 'logoSub', 'topbarLeft', 'topbarMid', 'phone', 'zaloPhone', 'email', 'street', 'district', 'city', 'hoursDays', 'opens', 'closes']),
       messenger: str(shop.messenger, d.shop.messenger, 300),
       footerQuote: str(shop.footerQuote, d.shop.footerQuote, LIMIT.long),
+      footerTitle: str(shop.footerTitle, d.shop.footerTitle, 40),
+      footerSize: FOOTER_SIZES.includes(String(shop.footerSize)) ? String(shop.footerSize) : d.shop.footerSize,
+      footerWeight: FOOTER_WEIGHTS.includes(String(shop.footerWeight)) ? String(shop.footerWeight) : d.shop.footerWeight,
       shippingFee: num(shop.shippingFee, d.shop.shippingFee),
       freeFrom: num(shop.freeFrom, d.shop.freeFrom)
     },

@@ -1,12 +1,16 @@
 import Link from 'next/link'
 import { formatPrice } from '@/config/site'
 import { productImage, type Product } from '@/data/products'
+import { getContent } from '@/lib/content'
 import { AddToCart } from './cart/AddToCart'
 
 /** priority: ảnh đầu trang (ưu tiên cao). eager: tải ngay không chờ cuộn tới (dùng cho lưới đã giới hạn số thẻ) */
 export type CardProduct = Pick<Product, 'slug' | 'name' | 'category' | 'price' | 'oldPrice' | 'photo' | 'imageId'>
 
-export function ProductCard({ p, priority = false, eager = false }: { p: CardProduct; priority?: boolean; eager?: boolean }) {
+export async function ProductCard({ p, priority = false, eager = false }: { p: CardProduct; priority?: boolean; eager?: boolean }) {
+  const list = (await getContent()).keywords[p.category] ?? []
+  const hash = [...p.slug].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7)
+  const kw = list.length ? list[hash % list.length] : ''
   return (
     <article className='card'>
       <div className='card-media'>
@@ -16,7 +20,7 @@ export function ProductCard({ p, priority = false, eager = false }: { p: CardPro
             src={productImage(p, 600)}
             srcSet={`${productImage(p, 300)} 300w, ${productImage(p, 600)} 600w`}
             sizes='(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 280px'
-            alt={p.name}
+            alt={kw ? `${p.name} – ${kw}` : p.name}
             width={600}
             height={750}
             loading={priority || eager ? 'eager' : 'lazy'}
@@ -34,6 +38,7 @@ export function ProductCard({ p, priority = false, eager = false }: { p: CardPro
         <p className='price'>
           {formatPrice(p.price)} {p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}
         </p>
+        {kw && <p className='card-kw'>{kw}</p>}
       </div>
     </article>
   )

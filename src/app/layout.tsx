@@ -85,7 +85,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CartProvider>
           <SiteChrome
             header={<Header site={s} logoSub={content.shop.logoSub} topbarLeft={content.shop.topbarLeft} topbarMid={content.shop.topbarMid} />}
-            footer={<Footer site={s} quote={content.shop.footerQuote} ctaTitle={content.sections.ctaTitle} ctaText={content.sections.ctaText} />}
+            footer={<Footer site={s} quote={content.shop.footerQuote} ctaTitle={content.sections.ctaTitle} ctaText={content.sections.ctaText} title={content.shop.footerTitle} size={content.shop.footerSize} weight={content.shop.footerWeight} />}
             floating={<>{s.zaloPhone && <a className='float-zalo' href={s.zalo} target='_blank' rel='noopener noreferrer' aria-label='Nhắn Zalo'><svg width='30' height='30' viewBox='0 0 48 48' aria-hidden='true'><text x='24' y='31' textAnchor='middle' fontSize='19' fontWeight='800' fontFamily='Arial, sans-serif' fill='#fff'>Zalo</text></svg></a>}{s.messenger && <a className='float-msg' href={s.messenger} target='_blank' rel='noopener noreferrer' aria-label='Nhắn Messenger'><Icon name='messenger' size={26} /></a>}<a className='float-call' href={`tel:${s.phoneE164}`} aria-label={`Gọi ${s.phone}`}><Icon name='phone' size={24} /></a></>}
           >
             {children}

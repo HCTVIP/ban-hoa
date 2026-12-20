@@ -24,14 +24,26 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 300
 
 /** Tiêu đề hero: cụm từ `highlight` được in nghiêng, tô màu */
-function HeroTitle({ title, highlight }: { title: string; highlight: string }) {
-  const i = highlight ? title.indexOf(highlight) : -1
-  if (i < 0) return <>{title}</>
+function Marked({ text, highlight }: { text: string; highlight: string }) {
+  const i = highlight ? text.indexOf(highlight) : -1
+  if (i < 0) return <>{text}</>
   return (
     <>
-      {title.slice(0, i)}
+      {text.slice(0, i)}
       <em>{highlight}</em>
-      {title.slice(i + highlight.length)}
+      {text.slice(i + highlight.length)}
+    </>
+  )
+}
+
+/** Tiêu đề: có dấu gạch ngang thì tách 2 dòng so le (dòng 1 canh trái, dòng 2 canh phải), bỏ dấu gạch */
+function HeroTitle({ title, highlight }: { title: string; highlight: string }) {
+  const parts = title.split(/\s+[-–—]\s+/).map((t) => t.trim()).filter(Boolean)
+  if (parts.length < 2) return <Marked text={title} highlight={highlight} />
+  return (
+    <>
+      <span className='ht-line ht-left'><Marked text={parts[0]} highlight={highlight} /></span>
+      <span className='ht-line ht-right'><Marked text={parts.slice(1).join(' ')} highlight={highlight} /></span>
     </>
   )
 }
@@ -45,7 +57,6 @@ export default async function HomePage() {
         <div className='container hero-grid'>
           <div className='hero-copy'>
             <h1>
-              <span className='h1-kicker'>{c.hero.kicker}</span>
               <HeroTitle title={c.hero.title} highlight={c.hero.highlight} />
             </h1>
             <p className='lead'>{c.hero.lead}</p>
