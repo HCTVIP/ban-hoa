@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { formatPrice, type Site } from '@/config/site'
+import { formatPrice, type Site, fullAddress } from '@/config/site'
 import { getAreas, getContent, getSite } from '@/lib/content'
 import { areaPath, type Area } from '@/data/areas'
 import { categories, getCategory } from '@/data/categories'
@@ -18,13 +18,13 @@ const USP_ICONS: IconName[] = ['truck', 'wallet', 'gift', 'camera', 'leaf', 'car
 
 export async function ContactBox({ areaName }: { areaName?: string }) {
   const site = await getSite()
-  const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.district}, ${site.address.city}`)
+  const mapQuery = encodeURIComponent(`${fullAddress(site.address)}`)
   return (
     <aside className='contact-box' aria-label='Thông tin liên hệ'>
       <div>
         <p className='eyebrow'>Đặt hoa nhanh</p>
         <p className='contact-title'>Đặt hoa {areaName ? `giao ${areaName}` : ''} – liên hệ ngay</p>
-        <p><Icon name='pin' size={16} /> {site.address.street}, {site.address.district}, {site.address.city}</p>
+        <p><Icon name='pin' size={16} /> {fullAddress(site.address)}</p>
         <p><Icon name='clock' size={16} /> {site.openingHours.days}: {site.openingHours.opens} – {site.openingHours.closes}</p>
       </div>
       <div className='buy-actions'>

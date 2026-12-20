@@ -76,7 +76,7 @@ export function ContentTab({ onExpired, section = 'home' }: { onExpired: () => v
     setNotice('')
     // Trường bắt buộc: báo ngay dưới ô (quy ước chung của web)
     const req: Errors = {}
-    for (const p of ['shop.name', 'shop.phone', 'shop.zaloPhone', 'shop.street', 'shop.city', 'hero.title'])
+    for (const p of ['shop.name', 'shop.phone', 'shop.zaloPhone', 'hero.title'])
       if (!String(getAt(c, p) ?? '').trim()) req[p] = 'Vui lòng điền đầy đủ thông tin'
     setErrors(req)
     if (Object.keys(req).length) return focusFirstError()
@@ -182,9 +182,9 @@ export function ContentTab({ onExpired, section = 'home' }: { onExpired: () => v
           {field('shop.phone', 'Hotline', { required: true, inputMode: 'tel' })}
           {field('shop.zaloPhone', 'Số Zalo nhận đơn', { required: true, inputMode: 'tel' })}
           {field('shop.email', 'Email', { inputMode: 'email', type: 'email' })}
-          {field('shop.street', 'Địa chỉ (thôn, đường)', { required: true })}
+          {field('shop.street', 'Địa chỉ (thôn, đường)')}
           {field('shop.district', 'Huyện / thị xã')}
-          {field('shop.city', 'Tỉnh / thành phố', { required: true })}
+          {field('shop.city', 'Tỉnh / thành phố')}
           {field('shop.hoursDays', 'Ngày mở cửa')}
           <div className='row2'>
             {field('shop.opens', 'Mở cửa', { hint: 'Dạng 07:00' })}

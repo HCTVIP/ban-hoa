@@ -1,3 +1,4 @@
+import { fullAddress } from '@/config/site'
 import { getContent, getSite } from '@/lib/content'
 import { RichText } from '@/components/RichText'
 import type { Metadata } from 'next'
@@ -9,7 +10,7 @@ export async function generateMetadata() {
   const site = await getSite()
   return pageMeta({ siteName: (await getSite()).name,
   title: `Liên hệ đặt hoa – Hotline ${site.phone}`,
-  description: `Liên hệ ${site.name}: ${site.address.street}, ${site.address.district}, ${site.address.city}. Hotline ${site.phone}, mở cửa ${site.openingHours.opens}–${site.openingHours.closes} hằng ngày.`,
+  description: `Liên hệ ${site.name}: ${fullAddress(site.address)}. Hotline ${site.phone}, mở cửa ${site.openingHours.opens}–${site.openingHours.closes} hằng ngày.`,
   path: '/lien-he'
 })
 }
@@ -17,7 +18,7 @@ export async function generateMetadata() {
 export default async function ContactPage() {
   // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
   const [site, content] = await Promise.all([getSite(), getContent()])
-  const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.district}, ${site.address.city}`)
+  const mapQuery = encodeURIComponent(`${fullAddress(site.address)}`)
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Liên hệ', path: '/lien-he' }]} />
@@ -27,7 +28,7 @@ export default async function ContactPage() {
           <h1>Liên hệ {site.name}</h1>
           {content.contact.intro && <RichText text={content.contact.intro} />}
           <address style={{ fontStyle: 'normal' }}>
-            <p><strong>Địa chỉ:</strong> {site.address.street}, {site.address.district}, {site.address.city}</p>
+            <p><strong>Địa chỉ:</strong> {fullAddress(site.address)}</p>
             {site.branches.map((b, i) => (
               <p key={i}>
                 <strong>{b.name || `Chi nhánh ${i + 1}`}:</strong> {[b.street, b.district, b.city].filter(Boolean).join(', ')}

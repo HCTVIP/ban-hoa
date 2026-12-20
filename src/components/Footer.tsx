@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Site } from '@/config/site'
+import { fullAddress, type Site } from '@/config/site'
 import { Logo } from './Header'
 import { Icon } from './Icon'
 
@@ -29,7 +29,7 @@ export function Footer({ site, quote, ctaTitle, ctaText }: { site: Site; quote: 
         </div>
         <address className='footer-contact'>
           <p className='footer-title'>Ghé tiệm</p>
-          <p><Icon name='pin' size={16} /> {site.address.street}, {site.address.district}, {site.address.city}</p>
+          {fullAddress(site.address) && <p><Icon name='pin' size={16} /> {fullAddress(site.address)}</p>}
           {site.branches.map((b, i) => (
             <p key={i}><Icon name='pin' size={16} /> {b.name && <strong>{b.name}: </strong>}{[b.street, b.district, b.city].filter(Boolean).join(', ')}</p>
           ))}

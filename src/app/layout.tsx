@@ -10,7 +10,7 @@ import '@fontsource-variable/playfair-display'
 import '@fontsource-variable/fraunces'
 import '@fontsource-variable/fraunces/wght-italic.css'
 import './globals.css'
-import { site } from '@/config/site'
+import { site, fullAddress } from '@/config/site'
 import { getContent, getSite } from '@/lib/content'
 import { SiteProvider } from '@/components/SiteContext'
 import { Header } from '@/components/Header'
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: s.name,
     publisher: s.name,
     other: {
-      'geo.placename': `${s.address.street}, ${s.address.district}, ${s.address.city}`,
+      'geo.placename': `${fullAddress(s.address)}`,
       ...(site.geo ? { 'geo.position': `${site.geo.lat};${site.geo.lng}`, ICBM: `${site.geo.lat}, ${site.geo.lng}` } : {})
     }
   }
@@ -61,7 +61,7 @@ const baseMetadata: Metadata = {
   // Mã xác minh Google Search Console (công khai). Biến môi trường GOOGLE_SITE_VERIFICATION, nếu có, được ưu tiên.
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || '_DCf7-o9mgxGhyZFiQALh88xdGfnFPCe41rh1PRUshk' },
   other: {
-    'geo.placename': `${site.address.street}, ${site.address.district}, ${site.address.city}`,
+    'geo.placename': `${fullAddress(site.address)}`,
     ...(site.geo ? { 'geo.position': `${site.geo.lat};${site.geo.lng}`, ICBM: `${site.geo.lat}, ${site.geo.lng}` } : {})
   }
 }

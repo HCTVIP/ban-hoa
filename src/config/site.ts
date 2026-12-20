@@ -58,3 +58,6 @@ export const absoluteUrl = (path = '/') =>
   /^https?:\/\//.test(path) ? path : `${site.url}${path.startsWith('/') ? path : `/${path}`}`
 
 export const formatPrice = (n: number) => `${new Intl.NumberFormat('vi-VN').format(n)}₫`
+
+/** Ghép địa chỉ, bỏ phần để trống */
+export const fullAddress = (a: { street: string; district: string; city: string }) => [a.street, a.district, a.city].filter(Boolean).join(', ')

@@ -321,8 +321,6 @@ export function validateContent(c: SiteContent): Record<string, string> {
     ['shop.name', c.shop.name],
     ['shop.phone', c.shop.phone],
     ['shop.zaloPhone', c.shop.zaloPhone],
-    ['shop.street', c.shop.street],
-    ['shop.city', c.shop.city],
     ['hero.title', c.hero.title]
   ]
   for (const [k, v] of required) if (!v) errors[k] = need
