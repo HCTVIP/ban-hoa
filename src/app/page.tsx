@@ -108,7 +108,7 @@ export default async function HomePage() {
                 <h2 aria-hidden='true'>{cat.name}</h2>
                 <Link href={`/${cat.slug}`} className='sig-link'>Xem tất cả {items.length} mẫu</Link>
               </div>
-              {items.slice(0, 9).map((p, i) => <ProductCard key={p.slug} p={p} eager={i < 4} />)}
+              {items.slice(0, 29).map((p, i) => <ProductCard key={p.slug} p={p} eager={i < 4} />)}
             </div>
             <div className='m-more'>
               <Link href={`/${cat.slug}`} className='btn btn-outline btn-block'>Xem tất cả {items.length} mẫu {cat.name.toLowerCase()} <Icon name='arrow' size={16} /></Link>

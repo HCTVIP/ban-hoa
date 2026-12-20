@@ -1293,7 +1293,6 @@ html, body { max-width: 100%; overflow-x: clip; }
   .home-cat-grid { grid-template-columns: repeat(3, 1fr); }
   .home-cat-grid .sig-panel { grid-column: 1 / -1; aspect-ratio: auto; flex-direction: row; justify-content: space-between; padding: 18px 24px; }
 }
-@media (max-width: 560px) { .home-cat-grid > :nth-child(n + 10) { display: none; } }
 
 /* Giá trên thẻ sản phẩm: đỏ, đậm, nổi bật */
 .card-body .price { color: #d4141c; font-weight: 700; font-size: 1.05rem; }
@@ -1377,3 +1376,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 .about-features .about-values-title { grid-column: 1 / -1; text-align: center; margin: 0 0 8px; }
 .about-story .prose h3 { margin-top: 1.6em; }
+
+/* Trang chủ: 29 ảnh mỗi danh mục. ≥1100px: ô tiêu đề + 29 thẻ = 6 hàng × 5; máy tính bảng: 27 thẻ (9 hàng × 3); điện thoại: 28 thẻ (14 hàng × 2) */
+@media (min-width: 561px) and (max-width: 1099px) { .home-cat-grid > :nth-child(n + 29) { display: none; } }
+@media (max-width: 560px) { .home-cat-grid > :nth-child(n + 30) { display: none; } }
