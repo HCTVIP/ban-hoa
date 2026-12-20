@@ -52,12 +52,13 @@ export const categories: Category[] = [
   {
     slug: 'hoa-chia-buon',
     name: 'Hoa chia buồn',
+    heading: 'Hoa Chia Buồn Đà Nẵng',
     navName: 'Chia buồn',
     seoTitle: 'Kệ hoa chia buồn, vòng hoa tang lễ Thăng Bình',
     metaDescription:
       'Kệ hoa chia buồn, vòng hoa viếng tang lễ trang nghiêm, tông trắng – tím. Ghi băng rôn miễn phí, giao nhanh đến tư gia, nhà tang lễ tại Thăng Bình.',
     intro:
-      'Kệ hoa chia buồn thay lời tiễn biệt và sẻ chia cùng gia đình người đã khuất. Shop thiết kế trang nhã, ghi băng rôn miễn phí và giao nhanh đến nhà tang lễ.',
+      'Shop Hoa Tươi Ngọc Bích chuyên thiết kế hoa chia buồn Đà Nẵng, vòng hoa đám tang, hoa viếng và kệ hoa tang lễ trang trọng, tinh tế. Đa dạng mẫu hoa kính viếng, thành kính phân ưu với nhiều mức giá phù hợp. Nhận đặt hoa online, thiết kế theo yêu cầu và giao hoa tận nơi tại Đà Nẵng. Liên hệ Zalo để được tư vấn mẫu hoa chia buồn phù hợp.',
     guide: [
       {
         heading: 'Nội dung băng rôn hoa chia buồn',
@@ -72,12 +73,13 @@ export const categories: Category[] = [
   {
     slug: 'hoa-sinh-nhat',
     name: 'Hoa sinh nhật',
+    heading: 'Hoa Sinh Nhật Đà Nẵng',
     navName: 'Sinh nhật',
     seoTitle: 'Hoa sinh nhật đẹp, giao tận nơi Thăng Bình',
     metaDescription:
       'Đặt hoa sinh nhật đẹp tại Hà Lam, Thăng Bình: bó hoa hướng dương, giỏ hoa hồng, hoa cắm theo yêu cầu. Tặng thiệp viết tay, giao tận nơi.',
     intro:
-      'Một bó hoa sinh nhật tươi rói là cách nói “chúc mừng” chân thành nhất. Tiệm cắm mới mỗi sáng, tặng kèm thiệp viết tay và giao tận nơi trong ngày tại Thăng Bình và lân cận.',
+      'Khám phá các mẫu hoa sinh nhật Đà Nẵng, bó hoa sinh nhật, giỏ hoa chúc mừng sinh nhật đẹp, tinh tế tại Shop Hoa Tươi Ngọc Bích. Đa dạng mẫu hoa tặng mẹ, người yêu, bạn bè và đối tác. Nhận thiết kế theo yêu cầu, đặt hoa online và giao tận nơi tại Đà Nẵng. Nhắn Zalo để được tư vấn và chọn mẫu hoa phù hợp ngân sách.',
     guide: [
       {
         heading: 'Chọn hoa sinh nhật theo người nhận',
