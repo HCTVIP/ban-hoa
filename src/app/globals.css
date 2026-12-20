@@ -1364,3 +1364,16 @@ html, body { max-width: 100%; overflow-x: clip; }
   .areas-hero-sub { left: -12px; }
 }
 @media (max-width: 600px) { .area-cards { grid-template-columns: 1fr; gap: 18px; } }
+
+/* Bài cẩm nang: ảnh minh hoạ */
+.post-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+.post-gallery a { display: block; color: var(--ink); text-decoration: none; }
+.post-gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); display: block; }
+.post-gallery span { display: block; margin-top: 8px; font-size: .86rem; line-height: 1.35; text-align: center; color: var(--ink-2); }
+.post-figure { margin: 22px 0; }
+.post-figure img { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; }
+.post-figure figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); text-align: center; }
+@media (max-width: 560px) { .post-gallery { gap: 8px; } .post-gallery span { font-size: .78rem; } }
+
+.about-features .about-values-title { grid-column: 1 / -1; text-align: center; margin: 0 0 8px; }
+.about-story .prose h3 { margin-top: 1.6em; }

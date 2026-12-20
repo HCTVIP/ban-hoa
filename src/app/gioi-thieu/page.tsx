@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-const FEATURE_ICONS: IconName[] = ['gift', 'leaf', 'camera', 'truck']
+const FEATURE_ICONS: IconName[] = ['gift', 'leaf', 'chat', 'check']
 
 export default async function AboutPage() {
   // Nội dung trang đã áp dụng bản chỉnh trong trang quản trị
@@ -59,11 +59,12 @@ export default async function AboutPage() {
       <section className='container about-story' data-edit='about-story'>
         <h2>{a.storyTitle}</h2>
         <div className='prose'>
-          <RichText text={a.storyBody} />
+          <RichText text={a.storyBody} products={products} />
         </div>
         <Link href='/san-pham' className='btn btn-primary btn-lg'>{a.ctaLabel} <Icon name='arrow' size={18} /></Link>
       </section>
       <section className='container about-features' data-edit='about-features' aria-label='Điểm nổi bật'>
+        <h2 className='about-values-title'>Giá trị chúng tôi hướng đến</h2>
         {a.features.map((f, i) => (
           <div key={i}>
             <span className='about-ico'><Icon name={FEATURE_ICONS[i]} size={26} /></span>

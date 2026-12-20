@@ -56,7 +56,7 @@ export default async function PostPage({ params }: Props) {
           <img className='post-cover' src={cover} alt={p.title} width={900} height={560} fetchPriority='high' />
         )}
         <p><strong>{p.description}</strong></p>
-        <RichText text={p.body} />
+        <RichText text={p.body} products={all} />
         <aside>
           <h2>Đặt hoa tại {site.name}</h2>
           <ul>

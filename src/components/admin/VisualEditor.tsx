@@ -249,7 +249,7 @@ function defFor(name: string, c: SiteContent): Def | null {
         { t: 'text', path: p + 'title', label: 'Tiêu đề' },
         { t: 'text', path: p + 'description', label: 'Mô tả ngắn', area: true },
         { t: 'image', path: p + 'imageId', label: 'Ảnh bìa' },
-        { t: 'text', path: p + 'body', label: 'Nội dung', area: true, hint: 'Dòng trống tách đoạn; "## " = tiêu đề nhỏ; "- " = gạch đầu dòng' }
+        { t: 'text', path: p + 'body', label: 'Nội dung', area: true, hint: 'Dòng trống tách đoạn; "## " / "### " = tiêu đề; "- " = gạch đầu dòng; ![mô tả](số-ảnh) = chèn ảnh đã tải lên; [[hinh:hoa-sinh-nhat]] = chèn 3 ảnh sản phẩm' }
       ]
     }
   }
