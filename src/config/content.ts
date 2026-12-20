@@ -115,9 +115,9 @@ export const FOOTER_WEIGHTS = ['400', '500', '700']
 
 export const defaultContent: SiteContent = {
   keywords: {
-    'hoa-khai-truong': [],
+    'hoa-khai-truong': ["hoa khai trương Đà Nẵng","kệ hoa khai trương Đà Nẵng","lẵng hoa khai trương Đà Nẵng","hoa chúc mừng khai trương Đà Nẵng","vòng hoa khai trương Đà Nẵng","giỏ hoa khai trương Đà Nẵng","đặt hoa khai trương Đà Nẵng","mua hoa khai trương Đà Nẵng","hoa mừng khai trương Đà Nẵng","hoa khai trương đẹp Đà Nẵng","hoa khai trương giá rẻ Đà Nẵng","hoa khai trương sang trọng Đà Nẵng","hoa khai trương cao cấp Đà Nẵng","kệ hoa khai trương 1 tầng Đà Nẵng","kệ hoa khai trương 2 tầng Đà Nẵng","kệ hoa khai trương 3 tầng Đà Nẵng","hoa khai trương hồng phát Đà Nẵng","hoa khai trương phát tài Đà Nẵng","hoa khai trương tông đỏ Đà Nẵng","hoa khai trương tông vàng Đà Nẵng","hoa khai trương màu hồng Đà Nẵng","hoa khai trương hướng dương Đà Nẵng","hoa khai trương lan hồ điệp Đà Nẵng","hoa khai trương cửa hàng Đà Nẵng","hoa khai trương công ty Đà Nẵng","hoa khai trương nhà hàng Đà Nẵng","hoa khai trương khách sạn Đà Nẵng","hoa khai trương spa Đà Nẵng","hoa khai trương showroom Đà Nẵng","giao hoa khai trương tận nơi Đà Nẵng","đặt kệ hoa khai trương Đà Nẵng","shop hoa khai trương Đà Nẵng","hoa chúc mừng công ty Đà Nẵng","lẵng hoa chúc mừng Đà Nẵng","hoa khai trương giao nhanh Đà Nẵng"],
     'hoa-chia-buon': ["hoa tang lễ Đà Nẵng","hoa đám tang Đà Nẵng","vòng hoa đám tang Đà Nẵng","hoa viếng Đà Nẵng","hoa chia buồn Đà Nẵng","vòng hoa tang lễ Đà Nẵng","vòng hoa viếng Đà Nẵng","hoa viếng đám tang Đà Nẵng","đặt hoa tang lễ Đà Nẵng","đặt vòng hoa đám tang Đà Nẵng","hoa kính viếng Đà Nẵng","kệ hoa tang lễ Đà Nẵng","kệ hoa chia buồn Đà Nẵng","lẵng hoa chia buồn Đà Nẵng","vòng hoa kính viếng Đà Nẵng","hoa tang lễ giá rẻ Đà Nẵng","vòng hoa đám tang giá rẻ Đà Nẵng","hoa tang lễ đẹp Đà Nẵng","hoa tang lễ cao cấp Đà Nẵng","đặt hoa viếng Đà Nẵng","đặt hoa chia buồn Đà Nẵng","giao hoa tang lễ Đà Nẵng","giao vòng hoa viếng Đà Nẵng","hoa phúng điếu Đà Nẵng","hoa tang trắng Đà Nẵng","hoa tang lễ Công giáo Đà Nẵng","hoa tang lễ Phật giáo Đà Nẵng","vòng hoa tang lễ 2 tầng Đà Nẵng","vòng hoa tang lễ 1 tầng Đà Nẵng","hoa viếng giao tận nơi Đà Nẵng","hoa chia buồn giao nhanh Đà Nẵng","vòng hoa viếng nhà tang lễ Đà Nẵng","hoa cúc trắng đám tang Đà Nẵng","hoa lan trắng tang lễ Đà Nẵng","shop hoa tang lễ Đà Nẵng"],
-    'hoa-sinh-nhat': [],
+    'hoa-sinh-nhat': ["hoa sinh nhật Đà Nẵng","hoa chúc mừng sinh nhật Đà Nẵng","bó hoa sinh nhật Đà Nẵng","đặt hoa sinh nhật Đà Nẵng","shop hoa sinh nhật Đà Nẵng","hoa sinh nhật đẹp Đà Nẵng","hoa sinh nhật giá rẻ Đà Nẵng","hoa sinh nhật cao cấp Đà Nẵng","giỏ hoa sinh nhật Đà Nẵng","lẵng hoa sinh nhật Đà Nẵng","hộp hoa sinh nhật Đà Nẵng","hoa tặng sinh nhật Đà Nẵng","bó hoa hồng sinh nhật Đà Nẵng","hoa hồng sinh nhật Đà Nẵng","hoa hướng dương sinh nhật Đà Nẵng","hoa tulip sinh nhật Đà Nẵng","hoa baby sinh nhật Đà Nẵng","hoa sinh nhật tặng mẹ Đà Nẵng","hoa sinh nhật tặng vợ Đà Nẵng","hoa sinh nhật tặng người yêu Đà Nẵng","hoa sinh nhật tặng bạn gái Đà Nẵng","hoa sinh nhật tặng bạn trai Đà Nẵng","hoa sinh nhật tặng sếp Đà Nẵng","hoa sinh nhật tặng bạn thân Đà Nẵng","hoa sinh nhật tặng chồng Đà Nẵng","hoa sinh nhật sang trọng Đà Nẵng","bó hoa sinh nhật đẹp Đà Nẵng","giao hoa sinh nhật tận nơi Đà Nẵng","đặt hoa sinh nhật online Đà Nẵng","hoa sinh nhật giao nhanh Đà Nẵng"],
     'gio-trai-cay': []
   },
   theme: defaultTheme,
@@ -309,7 +309,9 @@ function mergeRaw(input: unknown): SiteContent {
     },
     keywords: Object.fromEntries(KEYWORD_CATEGORIES.map((slug) => {
       const raw = obj(i.keywords)[slug]
-      return [slug, Array.isArray(raw) ? raw.map((t) => str(t, '', 80)).filter(Boolean).slice(0, 100) : d.keywords[slug]]
+      const list = Array.isArray(raw) ? raw.map((t) => str(t, '', 80)).filter(Boolean).slice(0, 100) : []
+      // Danh sách trống = dùng bộ từ khoá mặc định
+      return [slug, list.length ? list : d.keywords[slug]]
     })),
     contact: { intro: bodyStr(contact.intro, d.contact.intro) },
     shop: {

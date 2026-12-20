@@ -60,7 +60,7 @@ export default async function CategoryPagePaged({ params }: Props) {
         <h1>{c.name} – trang {n}</h1>
       </header>
       <div className='grid'>
-        {shown.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 4} eager />)}
+        {shown.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 4} eager={i < 8} />)}
       </div>
       <Pagination basePath={`/${c.slug}`} page={n} pages={pages} />
       <JsonLd data={itemListJsonLd(shown)} />

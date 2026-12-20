@@ -61,7 +61,7 @@ export default async function CategoryPage({ params }: Props) {
       </header>
 
       <div className='grid'>
-        {slicePage(items, 1).map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 4} eager />)}
+        {slicePage(items, 1).map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 4} eager={i < 8} />)}
       </div>
       <Pagination basePath={`/${c.slug}`} page={1} pages={pageCount(items.length)} />
 

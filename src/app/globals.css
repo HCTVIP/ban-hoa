@@ -1293,3 +1293,8 @@ html, body { max-width: 100%; overflow-x: clip; }
   .home-cat-grid .sig-panel { grid-column: 1 / -1; aspect-ratio: auto; flex-direction: row; justify-content: space-between; padding: 18px 24px; }
 }
 @media (max-width: 560px) { .home-cat-grid > :nth-child(n + 10) { display: none; } }
+
+/* Giá trên thẻ sản phẩm: đỏ, đậm, nổi bật */
+.card-body .price { color: #d4141c; font-weight: 700; font-size: 1.05rem; }
+.card-body .price del { color: #8a8a8a; font-weight: 400; font-size: .85rem; opacity: 1; }
+@media (max-width: 560px) { .card-body .price { font-size: .98rem; } }
