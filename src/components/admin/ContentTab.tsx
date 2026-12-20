@@ -156,6 +156,8 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
         <div className='content-grid'>
           {field('shop.name', 'Tên shop', { required: true })}
           {field('shop.logoSub', 'Dòng nhỏ dưới tên (logo)')}
+          {field('shop.topbarLeft', 'Dải trên cùng – chữ bên trái')}
+          {field('shop.topbarMid', 'Dải trên cùng – chữ ở giữa', { hint: '{freeFrom} tự thay bằng mức miễn phí giao' })}
           {field('shop.phone', 'Hotline', { required: true, inputMode: 'tel' })}
           {field('shop.zaloPhone', 'Số Zalo nhận đơn', { required: true, inputMode: 'tel' })}
           {field('shop.email', 'Email', { inputMode: 'email', type: 'email' })}

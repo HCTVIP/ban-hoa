@@ -949,10 +949,10 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .h1-kicker { font-family: var(--sans); background: none; color: var(--ink); padding: 0; border-radius: 0; letter-spacing: .16em; font-weight: 600; font-size: .74rem; gap: 14px; margin-bottom: 26px; letter-spacing: .16em; }
 .h1-kicker::before { content: ''; width: 38px; height: 1.5px; background: var(--ink); flex: none; }
 .hero .lead { font-size: 1.15rem; max-width: 46ch; }
-.hero-facts { display: flex; gap: 0; max-width: 540px; border-top: 1.5px solid var(--ink); margin-top: 44px; }
+.hero-facts { display: flex; gap: 0; max-width: 620px; border-top: 1.5px solid var(--ink); margin-top: 44px; }
 .hero-facts div { flex: 1; min-width: 0; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 16px 14px 0 0; margin: 0; }
 .hero-facts div + div { padding-left: 18px; border-left: 1px solid var(--line-strong); }
-.hero-facts dt { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 2rem; color: var(--brand-dark); }
+.hero-facts dt { font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.15; white-space: normal; color: var(--brand-dark); }
 .hero-facts dd { font-size: .8rem; letter-spacing: .02em; }
 .hero-visual { width: min(100%, 470px); }
 .hero-visual > img { aspect-ratio: 4 / 5.1; border-radius: var(--arch); border: 1.5px solid var(--ink); box-shadow: none; }
@@ -1080,7 +1080,7 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
   .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
   .hero-facts div { padding: 12px 6px 0 0; }
   .hero-facts div + div { padding-left: 10px; }
-  .hero-facts dt { font-size: 1.15rem; }
+  .hero-facts dt { font-size: 1.05rem; white-space: normal; }
   .hero-facts dd { font-size: .7rem; }
   .cat-grid { gap: 14px; }
   .cat-grid a { aspect-ratio: auto; }

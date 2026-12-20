@@ -9,6 +9,9 @@ export interface SiteContent {
   shop: {
     name: string
     logoSub: string
+    /** Dải chữ trên cùng: trái / giữa (để trống thì ẩn). {freeFrom} = mức miễn phí giao */
+    topbarLeft: string
+    topbarMid: string
     phone: string
     zaloPhone: string
     email: string
@@ -54,6 +57,8 @@ export const defaultContent: SiteContent = {
   shop: {
     name: site.name,
     logoSub: `Atelier hoa tươi · từ ${site.foundingYear}`,
+    topbarLeft: `Giao hoa tận nơi ${site.city} – ${site.province}`,
+    topbarMid: 'Miễn phí giao cho đơn từ {freeFrom}',
     phone: site.phone,
     zaloPhone: site.zaloPhone,
     email: site.email,
@@ -150,7 +155,7 @@ function mergeRaw(input: unknown): SiteContent {
   return {
     theme: mergeTheme(i.theme),
     shop: {
-      ...pick(shop, d.shop, ['name', 'logoSub', 'phone', 'zaloPhone', 'email', 'street', 'district', 'city', 'hoursDays', 'opens', 'closes']),
+      ...pick(shop, d.shop, ['name', 'logoSub', 'topbarLeft', 'topbarMid', 'phone', 'zaloPhone', 'email', 'street', 'district', 'city', 'hoursDays', 'opens', 'closes']),
       footerQuote: str(shop.footerQuote, d.shop.footerQuote, LIMIT.long),
       shippingFee: num(shop.shippingFee, d.shop.shippingFee),
       freeFrom: num(shop.freeFrom, d.shop.freeFrom)

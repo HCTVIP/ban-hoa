@@ -15,13 +15,13 @@ export function Logo() {
   )
 }
 
-export function Header({ site, logoSub }: { site: Site; logoSub: string }) {
+export function Header({ site, logoSub, topbarLeft, topbarMid }: { site: Site; logoSub: string; topbarLeft: string; topbarMid: string }) {
   return (
     <header className='header'>
       <div className='topbar'>
         <div className='container'>
-          <span>Giao hoa tận nơi {site.city} – {site.province}</span>
-          <span className='topbar-mid'>Miễn phí giao cho đơn từ {formatPrice(site.shipping.freeFrom)}</span>
+          <span>{topbarLeft}</span>
+          <span className='topbar-mid'>{topbarMid.split('{freeFrom}').join(formatPrice(site.shipping.freeFrom))}</span>
           <span className='topbar-links'>
             <a href={`tel:${site.phoneE164}`}>Hotline {site.phone}</a>
           </span>
