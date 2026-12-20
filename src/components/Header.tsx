@@ -18,7 +18,7 @@ export function Logo() {
 export function Header({ site, logoSub, topbarLeft, topbarMid }: { site: Site; logoSub: string; topbarLeft: string; topbarMid: string }) {
   return (
     <header className='header'>
-      <div className='topbar'>
+      <div className='topbar' data-edit='topbar'>
         <div className='container'>
           <span>{topbarLeft}</span>
           <span className='topbar-mid'>{topbarMid.split('{freeFrom}').join(formatPrice(site.shipping.freeFrom))}</span>
@@ -27,7 +27,7 @@ export function Header({ site, logoSub, topbarLeft, topbarMid }: { site: Site; l
           </span>
         </div>
       </div>
-      <div className='header-bar'>
+      <div className='header-bar' data-edit='header'>
         <div className='container header-main'>
           <Link href='/' className='logo' aria-label={`${site.name} – Trang chủ`}>
             <Logo />

@@ -3,14 +3,14 @@ import type { Site } from '@/config/site'
 import { Logo } from './Header'
 import { Icon } from './Icon'
 
-export function Footer({ site, quote }: { site: Site; quote: string }) {
+export function Footer({ site, quote, ctaTitle, ctaText }: { site: Site; quote: string; ctaTitle: string; ctaText: string }) {
   return (
     <>
     <div className='container cta-wrap'>
-      <section className='cta-band' aria-labelledby='cta-h'>
+      <section className='cta-band' aria-labelledby='cta-h' data-edit='cta'>
         <div>
-          <h2 id='cta-h'>Đặt hoa hôm nay, giao tận nơi trong ngày</h2>
-          <p>Gọi hoặc nhắn Zalo cho {site.name}, tiệm tư vấn mẫu hoa và báo giá ngay, giao {site.city} và các xã lân cận.</p>
+          <h2 id='cta-h'>{ctaTitle}</h2>
+          <p>{ctaText}</p>
         </div>
         <div className='cta-actions'>
           <a className='btn btn-navy btn-lg' href={`tel:${site.phoneE164}`}><Icon name='phone' size={18} /> Gọi {site.phone}</a>
@@ -18,7 +18,7 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
         </div>
       </section>
     </div>
-    <footer className='footer'>
+    <footer className='footer' data-edit='footer'>
       <div className='container footer-top'>
         <div className='footer-brand'>
           <Link href='/' className='logo logo-light' aria-label={`${site.name} – Trang chủ`}>

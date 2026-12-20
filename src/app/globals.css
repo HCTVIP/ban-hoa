@@ -1243,3 +1243,14 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Chân trang: chừa chỗ dưới dải kêu gọi */
 .footer { padding-top: 48px; }
 .footer-top { padding: 28px 0 22px; }
+
+/* Trình sửa trực tiếp trong quản trị */
+.ve { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.ve-stage { min-width: 0; }
+.ve-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ve-frame-wrap { background: #e5e7eb; border: 1px solid var(--line-strong); border-radius: 10px; overflow: auto; height: calc(100vh - 190px); min-height: 480px; display: flex; justify-content: center; }
+.ve-frame { border: 0; background: #fff; height: 100%; max-width: 100%; }
+.ve-panel { position: sticky; top: 12px; max-height: calc(100vh - 40px); overflow: auto; background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 16px; }
+.ve-panel h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.ve-save { position: sticky; bottom: -16px; background: #fff; padding: 12px 0 0; margin-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+@media (max-width: 900px) { .ve { grid-template-columns: 1fr; } .ve-panel { position: static; max-height: none; } .ve-frame-wrap { height: 70vh; } }

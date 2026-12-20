@@ -6,8 +6,9 @@ import { OrdersTab } from './OrdersTab'
 import { ReviewsTab } from './ReviewsTab'
 import { ContentTab } from './ContentTab'
 import { ThemeTab } from './ThemeTab'
+import { VisualEditor } from './VisualEditor'
 
-type Tab = 'content' | 'pages' | 'theme' | 'products' | 'orders' | 'reviews'
+type Tab = 'visual' | 'content' | 'pages' | 'theme' | 'products' | 'orders' | 'reviews'
 
 /** fetch cho trang quản trị: gửi cookie phiên, ném lỗi có thông điệp tiếng Việt */
 export async function adminFetch<T = Record<string, unknown>>(url: string, init: RequestInit = {}): Promise<T> {
@@ -27,7 +28,7 @@ export function AdminApp() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [tab, setTab] = useState<Tab>('content')
+  const [tab, setTab] = useState<Tab>('visual')
 
   useEffect(() => {
     adminFetch<{ admin: boolean }>('/api/admin/me')
@@ -106,6 +107,7 @@ export function AdminApp() {
       </div>
       <div className='admin-wrap'>
       <div className='tabs' role='tablist'>
+        <button type='button' role='tab' aria-selected={tab === 'visual'} onClick={() => setTab('visual')}>Sửa trực tiếp</button>
         <button type='button' role='tab' aria-selected={tab === 'content'} onClick={() => setTab('content')}>Nội dung trang chủ</button>
         <button type='button' role='tab' aria-selected={tab === 'pages'} onClick={() => setTab('pages')}>Trang &amp; cẩm nang</button>
         <button type='button' role='tab' aria-selected={tab === 'theme'} onClick={() => setTab('theme')}>Giao diện</button>
@@ -113,6 +115,7 @@ export function AdminApp() {
         <button type='button' role='tab' aria-selected={tab === 'orders'} onClick={() => setTab('orders')}>Đơn hàng</button>
         <button type='button' role='tab' aria-selected={tab === 'reviews'} onClick={() => setTab('reviews')}>Đánh giá</button>
       </div>
+      {tab === 'visual' && <VisualEditor onExpired={onExpired} openTab={setTab} />}
       {tab === 'content' && <ContentTab onExpired={onExpired} />}
       {tab === 'pages' && <ContentTab onExpired={onExpired} section='pages' />}
       {tab === 'theme' && <ThemeTab onExpired={onExpired} />}

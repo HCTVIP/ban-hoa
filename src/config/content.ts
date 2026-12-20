@@ -43,6 +43,9 @@ export interface SiteContent {
   sections: {
     uspEyebrow: string
     uspTitle: string
+    /** Dải kêu gọi cuối trang */
+    ctaTitle: string
+    ctaText: string
   }
   /** 6 ô "Lời hứa của tiệm" (biểu tượng cố định theo thứ tự) */
   usps: { title: string; desc: string }[]
@@ -160,7 +163,9 @@ export const defaultContent: SiteContent = {
   },
   sections: {
     uspEyebrow: 'Lời hứa của tiệm',
-    uspTitle: `Vì sao nên đặt hoa tại ${site.name}?`
+    uspTitle: `Vì sao nên đặt hoa tại ${site.name}?`,
+    ctaTitle: 'Đặt hoa hôm nay, giao tận nơi trong ngày',
+    ctaText: `Gọi hoặc nhắn Zalo cho ${site.name}, tiệm tư vấn mẫu hoa và báo giá ngay, giao ${site.city} và các xã lân cận.`
   },
   usps: [
     { title: 'Giao nhanh, đúng giờ', desc: 'Giao trong ngày, hẹn khung giờ chính xác theo yêu cầu.' },

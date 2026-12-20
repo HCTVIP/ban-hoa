@@ -41,7 +41,7 @@ export default async function HomePage() {
   const heroSrc = c.hero.imageId ? uploadedImage(c.hero.imageId, 900) : photoUrl(site.heroPhoto, 760, 950)
   return (
     <>
-      <section className='hero'>
+      <section className='hero' data-edit='hero'>
         <div className='container hero-grid'>
           <div className='hero-copy'>
             <h1>
@@ -70,7 +70,7 @@ export default async function HomePage() {
       </section>
 
       {/* Dải chữ chạy ngang trang trí (ẩn với trình đọc màn hình; danh mục đã có ở lưới bên dưới) */}
-      <div className='ticker' aria-hidden='true'>
+      <div className='ticker' aria-hidden='true' data-edit='ticker'>
         <div className='ticker-track'>
           {[0, 1].map((k) => (
             <ul key={k}>
@@ -85,7 +85,7 @@ export default async function HomePage() {
         const items = all.filter((p) => p.category === cat.slug)
         if (items.length === 0) return null
         return (
-          <section key={cat.slug} className='section container home-cat' aria-labelledby={`h-${cat.slug}`}>
+          <section key={cat.slug} className='section container home-cat' data-edit='products' aria-labelledby={`h-${cat.slug}`}>
             <div className='section-head sig-head'>
               <div>
                 <h2 id={`h-${cat.slug}`}>{cat.name}</h2>
