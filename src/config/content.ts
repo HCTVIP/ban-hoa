@@ -42,18 +42,9 @@ export interface SiteContent {
     featuredTitle: string
     uspEyebrow: string
     uspTitle: string
-    areasEyebrow: string
-    areasTitle: string
-    blogEyebrow: string
-    blogTitle: string
-    faqEyebrow: string
-    faqTitle: string
-    faqNote: string
   }
   /** 6 ô "Lời hứa của tiệm" (biểu tượng cố định theo thứ tự) */
   usps: { title: string; desc: string }[]
-  story: { eyebrow: string; title: string; quote: string; body1: string; body2: string; imageId: number | null }
-  faqs: { q: string; a: string }[]
   /** Màu, font, bo góc, hình nền (tab "Giao diện") */
   theme: Theme
 }
@@ -96,14 +87,7 @@ export const defaultContent: SiteContent = {
     featuredEyebrow: 'Bộ sưu tập',
     featuredTitle: 'Mẫu hoa nổi bật',
     uspEyebrow: 'Lời hứa của tiệm',
-    uspTitle: `Vì sao nên đặt hoa tại ${site.name}?`,
-    areasEyebrow: 'Khu vực giao',
-    areasTitle: `Giao hoa tận nơi tại ${site.city}`,
-    blogEyebrow: 'Cẩm nang',
-    blogTitle: 'Mẹo chọn & giữ hoa tươi',
-    faqEyebrow: 'Hỏi đáp',
-    faqTitle: 'Câu hỏi thường gặp',
-    faqNote: 'Chưa thấy câu trả lời? Gọi tiệm, trả lời ngay trong giờ mở cửa:'
+    uspTitle: `Vì sao nên đặt hoa tại ${site.name}?`
   },
   usps: [
     { title: 'Giao nhanh, đúng giờ', desc: 'Giao trong ngày, hẹn khung giờ chính xác theo yêu cầu.' },
@@ -113,21 +97,6 @@ export const defaultContent: SiteContent = {
     { title: 'Hoa tươi mỗi ngày', desc: 'Hoa nhập mới mỗi sáng, cắm thủ công.' },
     { title: 'Thanh toán linh hoạt', desc: 'Tiền mặt khi nhận hoặc chuyển khoản.' }
   ],
-  story: {
-    eyebrow: 'Về tiệm',
-    title: `Vì sao chọn ${site.name}?`,
-    quote: 'Hoa được nhập mới mỗi sáng và cắm thủ công theo từng đơn — không cắm sẵn, không để qua đêm.',
-    body1: `Chúng tôi là tiệm hoa tươi tại ${site.address.district}, ${site.address.city}, chuyên cắm hoa theo yêu cầu cho mọi dịp: sinh nhật, kỷ niệm, khai trương, đám cưới, chia buồn.`,
-    body2: `Shop giao hoa tận nơi tại ${site.areaServed.join(', ')}. Mỗi đơn hàng đều được chụp ảnh gửi bạn trước khi giao và kèm thiệp viết tay miễn phí.`,
-    imageId: null
-  },
-  faqs: [
-    { q: 'Shop giao hoa trong bao lâu?', a: `Khu vực Hà Lam giao trong khoảng 1–2 giờ, các xã xa hơn giao trong ngày kể từ khi xác nhận đơn, từ ${site.openingHours.opens} đến ${site.openingHours.closes} hằng ngày.` },
-    { q: 'Phí giao hoa là bao nhiêu?', a: `Miễn phí giao cho đơn từ ${formatPrice(site.shipping.freeFrom)}; đơn nhỏ hơn phí ${formatPrice(site.shipping.fee)} quanh Hà Lam; nơi xa shop báo phí khi xác nhận.` },
-    { q: 'Thanh toán bằng cách nào?', a: 'Bạn có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản. Shop gọi xác nhận đơn trước khi cắm hoa.' },
-    { q: 'Hoa giao có giống ảnh không?', a: 'Shop cắm theo mẫu, hoa có thể thay thế loại tương đương cùng tông màu khi hết mùa và sẽ báo trước cho bạn.' },
-    { q: 'Có gửi ảnh hoa trước khi giao không?', a: 'Có. Shop gửi ảnh thực tế qua Zalo trước khi giao để bạn kiểm tra.' }
-  ]
 }
 
 // ---------- Kiểm tra & chuẩn hoá dữ liệu nhập ----------
@@ -172,13 +141,11 @@ function mergeRaw(input: unknown): SiteContent {
   const shop = obj(i.shop)
   const hero = obj(i.hero)
   const sec = obj(i.sections)
-  const story = obj(i.story)
   const pick = <K extends string>(src: Record<string, unknown>, def: Record<K, string>, keys: K[], max?: number) =>
     Object.fromEntries(keys.map((k) => [k, str(src[k], def[k], max)])) as Record<K, string>
 
   const facts = Array.isArray(hero.facts) ? hero.facts : []
   const usps = Array.isArray(i.usps) ? i.usps : []
-  const faqs = Array.isArray(i.faqs) ? i.faqs : null
 
   return {
     theme: mergeTheme(i.theme),
@@ -205,24 +172,9 @@ function mergeRaw(input: unknown): SiteContent {
       facts: d.hero.facts.map((f, k) => ({ value: str(obj(facts[k]).value, f.value, 30), label: str(obj(facts[k]).label, f.label, 40) }))
     },
     sections: {
-      ...pick(sec, d.sections, Object.keys(d.sections) as (keyof SiteContent['sections'])[]),
-      faqNote: str(sec.faqNote, d.sections.faqNote, LIMIT.long)
+      ...pick(sec, d.sections, Object.keys(d.sections) as (keyof SiteContent['sections'])[])
     },
-    usps: d.usps.map((u, k) => ({ title: str(obj(usps[k]).title, u.title, 60), desc: str(obj(usps[k]).desc, u.desc, 160) })),
-    story: {
-      eyebrow: str(story.eyebrow, d.story.eyebrow),
-      title: str(story.title, d.story.title),
-      quote: str(story.quote, d.story.quote, LIMIT.long),
-      body1: str(story.body1, d.story.body1, LIMIT.long),
-      body2: str(story.body2, d.story.body2, LIMIT.long),
-      imageId: imgId(story.imageId, d.story.imageId)
-    },
-    faqs: faqs
-      ? faqs
-          .map((f) => ({ q: str(obj(f).q, '', 200), a: str(obj(f).a, '', LIMIT.long) }))
-          .filter((f) => f.q && f.a)
-          .slice(0, 12)
-      : d.faqs
+    usps: d.usps.map((u, k) => ({ title: str(obj(usps[k]).title, u.title, 60), desc: str(obj(usps[k]).desc, u.desc, 160) }))
   }
 }
 

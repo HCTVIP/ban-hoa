@@ -231,21 +231,14 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
           {field('sections.catsTitle', 'Danh mục – tiêu đề')}
           {field('sections.featuredEyebrow', 'Mẫu nổi bật – nhãn nhỏ')}
           {field('sections.featuredTitle', 'Mẫu nổi bật – tiêu đề')}
-          {field('sections.uspEyebrow', 'Lời hứa – nhãn nhỏ')}
-          {field('sections.uspTitle', 'Lời hứa – tiêu đề')}
-          {field('sections.areasEyebrow', 'Khu vực giao – nhãn nhỏ')}
-          {field('sections.areasTitle', 'Khu vực giao – tiêu đề')}
-          {field('sections.blogEyebrow', 'Cẩm nang – nhãn nhỏ')}
-          {field('sections.blogTitle', 'Cẩm nang – tiêu đề')}
-          {field('sections.faqEyebrow', 'Hỏi đáp – nhãn nhỏ')}
-          {field('sections.faqTitle', 'Hỏi đáp – tiêu đề')}
+          {field('sections.uspEyebrow', 'Lời hứa (trang khu vực) – nhãn nhỏ')}
+          {field('sections.uspTitle', 'Lời hứa (trang khu vực) – tiêu đề')}
         </div>
-        {field('sections.faqNote', 'Hỏi đáp – dòng gợi ý (số hotline tự thêm phía sau)')}
       </fieldset>
 
       <fieldset>
         <legend>Lời hứa của tiệm (6 ô)</legend>
-        <p className='muted'>Hiện ở trang chủ và các trang khu vực giao.</p>
+        <p className='muted'>Hiện ở các trang khu vực giao.</p>
         <div className='content-grid content-grid-3'>
           {c.usps.map((_, i) => (
             <div key={i} className='content-pair'>
@@ -254,42 +247,6 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
             </div>
           ))}
         </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Về tiệm</legend>
-        <div className='content-grid content-grid-img'>
-          <div>
-            {field('story.eyebrow', 'Nhãn nhỏ')}
-            {field('story.title', 'Tiêu đề')}
-            {field('story.quote', 'Câu trích (in nghiêng)', { long: true })}
-            {field('story.body1', 'Đoạn 1', { long: true })}
-            {field('story.body2', 'Đoạn 2', { long: true, hint: 'Đoạn này ẩn trên điện thoại cho gọn' })}
-          </div>
-          <ImagePick label='Ảnh khối Về tiệm' value={c.story.imageId} onChange={(id) => set('story.imageId', id)} onExpired={onExpired} emptyText='Đang dùng ảnh một mẫu hoa' />
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Câu hỏi thường gặp</legend>
-        {c.faqs.length === 0 && <p className='muted'>Chưa có câu hỏi – khối Hỏi đáp chỉ còn tiêu đề.</p>}
-        <ol className='content-faqs'>
-          {c.faqs.map((_, i) => (
-            <li key={i}>
-              {field(`faqs.${i}.q`, `Câu hỏi ${i + 1}`)}
-              {field(`faqs.${i}.a`, 'Trả lời', { long: true })}
-              <div className='content-faq-actions'>
-                <button type='button' className='link-btn' disabled={i === 0} onClick={() => set('faqs', move(c.faqs, i, i - 1))}>Lên</button>
-                <button type='button' className='link-btn' disabled={i === c.faqs.length - 1} onClick={() => set('faqs', move(c.faqs, i, i + 1))}>Xuống</button>
-                <button type='button' className='link-btn danger' onClick={() => set('faqs', c.faqs.filter((__, k) => k !== i))}>Xoá câu này</button>
-              </div>
-            </li>
-          ))}
-        </ol>
-        {c.faqs.length < 12 && (
-          <button type='button' className='btn btn-outline btn-sm' onClick={() => set('faqs', [...c.faqs, { q: '', a: '' }])}>+ Thêm câu hỏi</button>
-        )}
-        <small className='muted content-faq-note'>Câu hỏi để trống sẽ bị bỏ khi lưu. Tối đa 12 câu.</small>
       </fieldset>
 
       <div className='content-savebar'>
