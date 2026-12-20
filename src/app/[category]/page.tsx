@@ -1,17 +1,16 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getSite } from '@/lib/content'
+import { findArea, getPosts, getSite } from '@/lib/content'
 import Link from 'next/link'
 import { categories, getCategory } from '@/data/categories'
 import { getProducts, productsByCategory } from '@/lib/catalog'
-import { posts } from '@/data/posts'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ProductCard } from '@/components/ProductCard'
 import { Pagination } from '@/components/Pagination'
 import { pageCount, slicePage } from '@/lib/paging'
 import { JsonLd } from '@/components/JsonLd'
 import { faqJsonLd, itemListJsonLd, pageMeta } from '@/lib/seo'
-import { areaPath, areas, getAreaByParam } from '@/data/areas'
+import { areaPath, areas } from '@/data/areas'
 import { AreaPage } from '@/components/AreaPage'
 import { approvedReviews } from '@/lib/db'
 import { site } from '@/config/site'
@@ -30,7 +29,7 @@ type Props = { params: Promise<{ category: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const param = (await params).category
-  const area = getAreaByParam(param)
+  const area = await findArea(param)
   if (area) {
     return pageMeta({ siteName: (await getSite()).name,
       title: `Shop hoa tươi ${area.name} – Giao hoa nhanh ${area.eta}`,
@@ -45,12 +44,12 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CategoryPage({ params }: Props) {
   const param = (await params).category
-  const area = getAreaByParam(param)
+  const area = await findArea(param)
   if (area) return <AreaPage area={area} reviews={await approvedReviews(undefined, 6)} products={await getProducts()} />
   const c = getCategory(param)
   if (!c) notFound()
   const items = await productsByCategory(c.slug)
-  const related = posts.filter((p) => p.related.includes(c.slug))
+  const related = (await getPosts()).filter((p) => p.related.includes(c.slug))
 
   return (
     <div className='container'>

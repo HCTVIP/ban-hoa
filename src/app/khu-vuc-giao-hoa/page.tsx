@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { getSite } from '@/lib/content'
+import { getAreas, getContent, getSite } from '@/lib/content'
 import { site } from '@/config/site'
-import { areaPath, areas, otherAreas } from '@/data/areas'
+import { areaPath } from '@/data/areas'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ContactBox } from '@/components/AreaPage'
 import { pageMeta } from '@/lib/seo'
@@ -17,7 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-export default function AreasPage() {
+export default async function AreasPage() {
+  const [areas, content] = await Promise.all([getAreas(), getContent()])
+  const otherAreas = content.otherAreas
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Khu vực giao hoa', path: '/khu-vuc-giao-hoa' }]} />

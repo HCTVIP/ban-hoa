@@ -28,7 +28,7 @@ export const PUT = withErrors(async function PUT(req: Request) {
   const errors = validateContent(content)
   if (Object.keys(errors).length) return Response.json({ error: 'Thông tin chưa hợp lệ', errors }, { status: 422 })
   await dbSaveContent(content)
-  await refreshPages()
+  await refreshPages(content.posts.map((p) => `/blog/${p.slug}`))
   return Response.json({ ok: true, content }, { headers: noStore })
 })
 
@@ -36,11 +36,11 @@ export const PUT = withErrors(async function PUT(req: Request) {
 export const DELETE = withErrors(async function DELETE(req: Request) {
   if (!isAdmin(req)) return unauthorized()
   await dbSaveContent(null)
-  await refreshPages()
+  await refreshPages(defaultContent.posts.map((p) => `/blog/${p.slug}`))
   return Response.json({ ok: true, content: defaultContent }, { headers: noStore })
 })
 
-async function refreshPages() {
+async function refreshPages(extraPaths: string[] = []) {
   const slugs = (await dbListProducts(true).catch(() => [])).map((p) => p.slug)
-  revalidateEverything(slugs)
+  revalidateEverything(slugs, extraPaths)
 }

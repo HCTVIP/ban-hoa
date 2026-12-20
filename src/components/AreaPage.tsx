@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { formatPrice, type Site } from '@/config/site'
-import { getContent, getSite } from '@/lib/content'
-import { areaPath, areas, type Area } from '@/data/areas'
+import { getAreas, getContent, getSite } from '@/lib/content'
+import { areaPath, type Area } from '@/data/areas'
 import { categories, getCategory } from '@/data/categories'
 import type { Product } from '@/data/products'
 import { Breadcrumbs } from './Breadcrumbs'
@@ -68,7 +68,7 @@ export function areaFaqs(a: Area, site: Site) {
 }
 
 export async function AreaPage({ area, reviews, products }: { area: Area; reviews: ReviewRecord[]; products: Product[] }) {
-  const [site, content] = await Promise.all([getSite(), getContent()])
+  const [site, content, areas] = await Promise.all([getSite(), getContent(), getAreas()])
   const path = areaPath(area)
   const faqs = areaFaqs(area, site)
   const popularCats = area.popular.slice(0, 3).map((slug) => getCategory(slug)!).filter(Boolean)

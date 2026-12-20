@@ -3,13 +3,13 @@ import { absoluteUrl } from '@/config/site'
 import { categories } from '@/data/categories'
 import { productImage } from '@/data/products'
 import { getProducts } from '@/lib/catalog'
-import { posts } from '@/data/posts'
+import { getPosts } from '@/lib/content'
 import { areaPath, areas } from '@/data/areas'
 
 export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = await getProducts()
+  const [products, posts] = await Promise.all([getProducts(), getPosts()])
   const latest = products.reduce((d, p) => (p.updatedAt > d ? p.updatedAt : d), '2026-01-01')
   return [
     { url: absoluteUrl('/'), lastModified: latest, changeFrequency: 'daily', priority: 1 },

@@ -1,4 +1,5 @@
-import { getSite } from '@/lib/content'
+import { getContent, getSite } from '@/lib/content'
+import { RichText } from '@/components/RichText'
 import type { Metadata } from 'next'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ContactForm } from '@/components/ContactForm'
@@ -15,7 +16,7 @@ export async function generateMetadata() {
 
 export default async function ContactPage() {
   // Thông tin shop đã áp dụng bản chỉnh trong trang quản trị
-  const site = await getSite()
+  const [site, content] = await Promise.all([getSite(), getContent()])
   const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.district}, ${site.address.city}`)
   return (
     <div className='container'>
@@ -24,6 +25,7 @@ export default async function ContactPage() {
         <div className='prose'>
           <p className='eyebrow'>Hỗ trợ khách hàng</p>
           <h1>Liên hệ {site.name}</h1>
+          {content.contact.intro && <RichText text={content.contact.intro} />}
           <address style={{ fontStyle: 'normal' }}>
             <p><strong>Địa chỉ:</strong> {site.address.street}, {site.address.district}, {site.address.city}</p>
             {site.branches.map((b, i) => (

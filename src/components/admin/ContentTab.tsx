@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { uploadedImage, type SiteContent } from '@/config/content'
+import { categories } from '@/data/categories'
 import { adminFetch, isExpired } from './AdminApp'
 
 type Errors = Record<string, string>
@@ -18,7 +19,7 @@ function setAt<T>(o: T, path: string, v: unknown): T {
 
 const USP_LABELS = ['Giao nhanh', 'Phí giao', 'Thiệp & băng rôn', 'Ảnh thực tế', 'Hoa tươi', 'Thanh toán']
 
-export function ContentTab({ onExpired }: { onExpired: () => void }) {
+export function ContentTab({ onExpired, section = 'home' }: { onExpired: () => void; section?: 'home' | 'pages' }) {
   const [c, setC] = useState<SiteContent | null>(null)
   const [defaults, setDefaults] = useState<SiteContent | null>(null)
   const [errors, setErrors] = useState<Errors>({})
@@ -120,7 +121,7 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
   if (loadError) return <p className='err' role='alert'>{loadError} <button type='button' className='link-btn' onClick={load}>Thử lại</button></p>
   if (!c || !defaults) return <p className='muted'>Đang tải nội dung…</p>
 
-  const field = (path: string, label: string, opts: { required?: boolean; long?: boolean; hint?: string; inputMode?: 'numeric' | 'tel' | 'email'; type?: string } = {}) => {
+  const field = (path: string, label: string, opts: { required?: boolean; long?: boolean; rows?: number; hint?: string; inputMode?: 'numeric' | 'tel' | 'email'; type?: string } = {}) => {
     const id = `ct-${path.replace(/\./g, '-')}`
     const err = errors[path]
     const value = String(getAt(c, path) ?? '')
@@ -137,12 +138,30 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
     return (
       <label className='field' htmlFor={id}>
         <span>{label}{opts.required && <em aria-hidden='true'> *</em>}</span>
-        {opts.long ? <textarea rows={3} {...common} /> : <input type={opts.type || 'text'} inputMode={opts.inputMode} {...common} />}
+        {opts.long ? <textarea rows={opts.rows ?? 3} {...common} /> : <input type={opts.type || 'text'} inputMode={opts.inputMode} {...common} />}
         {opts.hint && !err && <small id={`${id}-hint`} className='muted'>{opts.hint}</small>}
         {err && <small id={`${id}-err`} className='err'>{err}</small>}
       </label>
     )
   }
+
+  const lines = (path: string, label: string, opts: { rows?: number; hint?: string } = {}) => {
+    const id = `ct-${path.replace(/\./g, '-')}`
+    const value = ((getAt(c, path) as string[] | undefined) ?? []).join('\n')
+    return (
+      <label className='field' htmlFor={id}>
+        <span>{label}</span>
+        <textarea id={id} rows={opts.rows ?? 4} value={value} onChange={(e) => set(path, e.target.value.split('\n'))} />
+        {opts.hint && <small className='muted'>{opts.hint}</small>}
+      </label>
+    )
+  }
+
+  const toggleRelated = (i: number, slug: string) => {
+    const cur = c.posts[i].related
+    set(`posts.${i}.related`, cur.includes(slug) ? cur.filter((x) => x !== slug) : [...cur, slug])
+  }
+  const today = new Date().toISOString().slice(0, 10)
 
   return (
     <form onSubmit={save} className='form content-form' noValidate>
@@ -150,6 +169,8 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
         Sửa nội dung rồi bấm <strong>Lưu nội dung</strong>. Ô để trống phần không bắt buộc sẽ ẩn mục đó trên trang (chữ mờ trong ô là nội dung mặc định).
       </p>
 
+      {section === 'home' && (
+        <>
       <fieldset>
         <legend>Thông tin shop</legend>
         <p className='muted'>Hiện ở đầu trang, chân trang, trang Liên hệ, giỏ hàng và dữ liệu Google trên mọi trang.</p>
@@ -220,8 +241,6 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
         <legend>Tiêu đề các khối</legend>
         <p className='muted'>Nhãn nhỏ (chữ in hoa phía trên) để trống thì ẩn.</p>
         <div className='content-grid'>
-          {field('sections.catsEyebrow', 'Danh mục – nhãn nhỏ')}
-          {field('sections.catsTitle', 'Danh mục – tiêu đề')}
           {field('sections.featuredEyebrow', 'Mẫu nổi bật – nhãn nhỏ')}
           {field('sections.featuredTitle', 'Mẫu nổi bật – tiêu đề')}
           {field('sections.uspEyebrow', 'Lời hứa (trang khu vực) – nhãn nhỏ')}
@@ -241,6 +260,86 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
           ))}
         </div>
       </fieldset>
+
+        </>
+      )}
+
+      {section === 'pages' && (
+        <>
+      <fieldset>
+        <legend>Khu vực giao</legend>
+        <p className='muted'>Sửa chữ trên trang từng khu vực (tên, thời gian giao, giới thiệu, lưu ý). Đường dẫn trang giữ nguyên.</p>
+        <ol className='content-faqs'>
+          {c.areas.map((a, i) => (
+            <li key={a.slug}>
+              <strong>Shop hoa tươi {a.name}</strong>
+              <div className='content-grid'>
+                {field(`areas.${i}.name`, 'Tên khu vực')}
+                {field(`areas.${i}.eta`, 'Thời gian giao dự kiến')}
+              </div>
+              {field(`areas.${i}.highlight`, 'Mô tả ngắn (shop thường giao hoa đến …)')}
+              {field(`areas.${i}.intro`, 'Đoạn mở đầu', { long: true })}
+              {lines(`areas.${i}.places`, 'Nơi khách hay gửi hoa (mỗi dòng một nơi)', { rows: 3 })}
+              {field(`areas.${i}.tip`, 'Lưu ý khi giao hoa', { long: true })}
+            </li>
+          ))}
+        </ol>
+        {lines('otherAreas', 'Các xã, khu vực khác shop vẫn giao (mỗi dòng một nơi)', { rows: 6, hint: 'Hiện ở cuối trang Khu vực giao hoa.' })}
+      </fieldset>
+
+      <fieldset>
+        <legend>Cẩm nang</legend>
+        <p className='muted'>Mỗi bài có ảnh bìa; không tải ảnh thì dùng ảnh một sản phẩm của danh mục liên quan. Nội dung: dòng bắt đầu bằng <code>## </code> là tiêu đề nhỏ, <code>- </code> là gạch đầu dòng, dòng trống tách đoạn. Tối đa 60 bài.</p>
+        {c.posts.length === 0 && <p className='muted'>Chưa có bài viết nào.</p>}
+        <ol className='content-faqs'>
+          {c.posts.map((p, i) => (
+            <li key={p.slug || i}>
+              {field(`posts.${i}.title`, `Bài ${i + 1} – tiêu đề`)}
+              {field(`posts.${i}.description`, 'Mô tả ngắn (hiện ở danh sách và Google)', { long: true })}
+              <ImagePick label='Ảnh bìa' value={p.imageId} onChange={(id) => set(`posts.${i}.imageId`, id)} onExpired={onExpired} emptyText='Đang dùng ảnh sản phẩm liên quan' />
+              {field(`posts.${i}.body`, 'Nội dung bài viết', { long: true, rows: 14 })}
+              <div className='field'>
+                <span>Danh mục liên quan (gợi ý mẫu hoa cuối bài)</span>
+                <div className='buy-actions'>
+                  {categories.map((cat) => (
+                    <label key={cat.slug} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+                      <input type='checkbox' checked={p.related.includes(cat.slug)} onChange={() => toggleRelated(i, cat.slug)} /> {cat.name}
+                    </label>
+                  ))}
+                </div>
+              </div>
+              {p.slug && <small className='muted'>Đường dẫn: /blog/{p.slug}</small>}
+              <div className='content-faq-actions'>
+                <button type='button' className='link-btn' disabled={i === 0} onClick={() => set('posts', move(c.posts, i, i - 1))}>Lên</button>
+                <button type='button' className='link-btn' disabled={i === c.posts.length - 1} onClick={() => set('posts', move(c.posts, i, i + 1))}>Xuống</button>
+                <button type='button' className='link-btn danger' onClick={() => set('posts', c.posts.filter((__, k) => k !== i))}>Xoá bài này</button>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {c.posts.length < 60 && (
+          <button type='button' className='btn btn-outline btn-sm' onClick={() => set('posts', [{ slug: '', title: '', description: '', body: '', imageId: null, publishedAt: today, updatedAt: today, related: [] }, ...c.posts])}>+ Thêm bài viết</button>
+        )}
+        <small className='muted content-faq-note'>Bài để trống tiêu đề sẽ bị bỏ khi lưu.</small>
+      </fieldset>
+
+      <fieldset>
+        <legend>Trang Giới thiệu</legend>
+        <div className='content-grid'>
+          {field('about.eyebrow', 'Nhãn nhỏ')}
+          {field('about.title', 'Tiêu đề')}
+        </div>
+        {field('about.body', 'Nội dung', { long: true, rows: 12, hint: '"## " = tiêu đề nhỏ, "- " = gạch đầu dòng, dòng trống tách đoạn' })}
+      </fieldset>
+
+      <fieldset>
+        <legend>Trang Liên hệ</legend>
+        <p className='muted'>Địa chỉ, SĐT, Zalo, email, giờ mở cửa sửa ở tab Nội dung trang chủ → Thông tin shop.</p>
+        {field('contact.intro', 'Đoạn giới thiệu phía trên thông tin liên hệ', { long: true, rows: 5, hint: 'Để trống thì không hiện' })}
+      </fieldset>
+
+        </>
+      )}
 
       <div className='content-savebar'>
         <div className='content-savebar-msg' aria-live='polite'>
@@ -276,7 +375,7 @@ function move<T>(arr: T[], from: number, to: number) {
   return copy
 }
 
-function ImagePick({
+export function ImagePick({
   label,
   value,
   onChange,

@@ -10,6 +10,8 @@ export interface Theme {
   brand: string
   /** Màu chữ, đầu trang, chân trang */
   navy: string
+  /** Màu chữ nội dung, tiêu đề, đường viền */
+  text: string
   /** Màu nút phụ (Giỏ hàng, Thêm) */
   teal: string
   /** Màu dải kêu gọi + điểm nhấn nhỏ */
@@ -41,6 +43,7 @@ export const RADII: Record<RadiusKey, { label: string; xs: string; sm: string; l
 export const defaultTheme: Theme = {
   brand: '#c8432b',
   navy: '#2a1b1f',
+  text: '#2a1b1f',
   teal: '#55704f',
   yellow: '#f0c75e',
   paper: '#f6eee1',
@@ -77,6 +80,8 @@ export function mergeTheme(input: unknown): Theme {
   return {
     brand: color(i.brand, d.brand),
     navy: color(i.navy, d.navy),
+    // Bản lưu cũ chưa có màu chữ riêng: chữ từng dùng chung màu navy
+    text: color(i.text, color(i.navy, d.navy)),
     teal: color(i.teal, d.teal),
     yellow: color(i.yellow, d.yellow),
     paper: color(i.paper, d.paper),
@@ -109,15 +114,15 @@ export function themeVars(t: Theme): Record<string, string> {
     '--paper-2': mix(t.paper, t.brand, 0.07),
     '--navy': t.navy,
     '--navy-2': mix(t.navy, '#ffffff', 0.28),
-    '--ink': t.navy,
-    '--ink-2': mix(t.navy, '#ffffff', 0.28),
-    '--muted': mix(t.navy, '#ffffff', 0.35),
+    '--ink': t.text,
+    '--ink-2': mix(t.text, '#ffffff', 0.28),
+    '--muted': mix(t.text, '#ffffff', 0.35),
     '--teal': t.teal,
     '--teal-dark': mix(t.teal, '#000000', 0.18),
     '--yellow': t.yellow,
     '--paper': t.paper,
-    '--line': rgba(t.navy, 0.1),
-    '--line-strong': rgba(t.navy, 0.22),
+    '--line': rgba(t.text, 0.1),
+    '--line-strong': rgba(t.text, 0.22),
     '--radius': RADII[t.radius].sm,
     '--radius-sm': RADII[t.radius].xs,
     '--radius-lg': RADII[t.radius].lg,

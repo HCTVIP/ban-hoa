@@ -7,9 +7,10 @@ import { adminFetch, isExpired } from './AdminApp'
 
 const HEX = /^#[0-9a-f]{6}$/i
 
-const COLORS: { key: 'brand' | 'navy' | 'teal' | 'yellow' | 'paper'; label: string; hint: string }[] = [
+const COLORS: { key: 'brand' | 'navy' | 'text' | 'teal' | 'yellow' | 'paper'; label: string; hint: string }[] = [
   { key: 'brand', label: 'Màu chủ đạo', hint: 'Nút chính, giá, điểm nhấn' },
-  { key: 'navy', label: 'Màu chữ & chân trang', hint: 'Chữ, thanh trên cùng, chân trang' },
+  { key: 'text', label: 'Màu chữ', hint: 'Chữ nội dung, tiêu đề, đường viền' },
+  { key: 'navy', label: 'Màu thanh trên & chân trang', hint: 'Thanh trên cùng, chân trang, nút tối' },
   { key: 'teal', label: 'Màu nút phụ', hint: 'Nút Giỏ hàng, nút Thêm' },
   { key: 'yellow', label: 'Màu dải kêu gọi', hint: 'Dải "Đặt hoa hôm nay…" cuối trang' },
   { key: 'paper', label: 'Màu nền trang', hint: 'Nền các trang' }
@@ -126,7 +127,7 @@ export function ThemeTab({ onExpired }: { onExpired: () => void }) {
         <legend>Bộ màu dựng sẵn</legend>
         <div className='preset-list'>
           {THEME_PRESETS.map((p) => (
-            <button key={p.name} type='button' className='preset' onClick={() => patch({ ...p.colors, ...(p.font ? { font: p.font } : {}), ...(p.radius ? { radius: p.radius } : {}) })}>
+            <button key={p.name} type='button' className='preset' onClick={() => patch({ ...p.colors, text: p.colors.navy, ...(p.font ? { font: p.font } : {}), ...(p.radius ? { radius: p.radius } : {}) })}>
               <i style={{ background: p.colors.brand }} />
               <i style={{ background: p.colors.navy }} />
               <i style={{ background: p.colors.teal }} />

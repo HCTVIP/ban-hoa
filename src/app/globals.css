@@ -915,8 +915,8 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .btn-primary:hover:not(:disabled) { background: var(--brand-dark); }
 .btn-outline { background: var(--paper); border-color: var(--ink); color: var(--ink); }
 .btn-outline:hover:not(:disabled) { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
-.btn-navy { background: var(--ink); color: var(--paper); }
-.btn-navy:hover { background: var(--ink); color: var(--yellow); }
+.btn-navy { background: var(--navy); color: var(--paper); }
+.btn-navy:hover { background: var(--navy); color: var(--yellow); }
 .btn-teal { border-color: var(--ink); }
 .btn-zalo { border-color: var(--ink); }
 .btn-sm { box-shadow: 2px 2px 0 var(--ink); }
@@ -925,14 +925,14 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .link-arrow { color: var(--ink); }
 
 /* ---------- Đầu trang ---------- */
-.topbar { background: var(--ink); color: color-mix(in srgb, var(--paper) 82%, transparent); font-family: var(--display); font-style: italic; font-size: .84rem; letter-spacing: .01em; }
+.topbar { background: var(--navy); color: color-mix(in srgb, var(--paper) 82%, transparent); font-family: var(--display); font-style: italic; font-size: .84rem; letter-spacing: .01em; }
 .topbar a { color: var(--paper); font-style: normal; font-family: var(--sans); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
 .header-bar { background: color-mix(in srgb, var(--paper) 93%, transparent); border-bottom: 1.5px solid var(--ink); }
 .logo-name { font-weight: 600; font-style: italic; letter-spacing: -.02em; }
 .logo { color: var(--brand); }
 .nav > ul > li > a, .nav-dd-btn { text-transform: uppercase; letter-spacing: .1em; font-size: .74rem; font-weight: 600; color: var(--ink); }
 .nav > ul > li > a:hover, .nav-dd-btn:hover, .nav-dd-btn[aria-expanded='true'], .nav > ul > li > a[aria-current='page'], .nav-dd-btn.is-active { color: var(--brand-dark); }
-.cart-link { background: var(--ink); color: var(--paper); border-radius: 999px; font-size: .84rem; letter-spacing: .04em; }
+.cart-link { background: var(--navy); color: var(--paper); border-radius: 999px; font-size: .84rem; letter-spacing: .04em; }
 .cart-link:hover { background: var(--brand-dark); color: #fff; }
 .nav-dd-panel > ul { border: 1.5px solid var(--ink); border-bottom: 0; box-shadow: none; }
 .nav-dd-all { border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
@@ -947,7 +947,7 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 @media (min-width: 901px) { .hero-grid { grid-template-columns: 1.12fr .88fr; } }
 .hero h1 { font-size: clamp(2.6rem, 6.2vw, 5.7rem); line-height: 1.01; letter-spacing: -.035em; font-weight: 540; }
 .h1-kicker { font-family: var(--sans); background: none; color: var(--ink); padding: 0; border-radius: 0; letter-spacing: .16em; font-weight: 600; font-size: .74rem; gap: 14px; margin-bottom: 26px; letter-spacing: .16em; }
-.h1-kicker::before { content: ''; width: 38px; height: 1.5px; background: var(--ink); flex: none; }
+.h1-kicker::before { content: ''; width: 38px; height: 1.5px; background: var(--navy); flex: none; }
 .hero .lead { font-size: 1.15rem; max-width: 46ch; }
 .hero-facts { display: flex; gap: 0; max-width: 620px; border-top: 1.5px solid var(--ink); margin-top: 44px; }
 .hero-facts div { flex: 1; min-width: 0; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 16px 14px 0 0; margin: 0; }
@@ -963,7 +963,7 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .hero-note img { border-radius: 50%; }
 
 /* ---------- Dải chữ chạy ---------- */
-.ticker { background: var(--ink); color: var(--paper); overflow: hidden; border-block: 1.5px solid var(--ink); }
+.ticker { background: var(--navy); color: var(--paper); overflow: hidden; border-block: 1.5px solid var(--ink); }
 .ticker-track { display: flex; width: max-content; animation: ticker 48s linear infinite; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
 .ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
@@ -1001,7 +1001,7 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .card-foot .price { font-size: 1.1rem; }
 .add-btn { border: 1.5px solid var(--ink); color: var(--ink); border-radius: 999px; padding: 6px 13px; }
 .add-btn:hover { background: var(--teal); border-color: var(--ink); color: #fff; }
-.add-btn.is-added { background: var(--ink); border-color: var(--ink); }
+.add-btn.is-added { background: var(--navy); border-color: var(--ink); }
 
 /* ---------- Các khối còn lại ---------- */
 .usp-band { background: var(--paper-2); border-block: 1.5px solid var(--ink); }
@@ -1017,7 +1017,7 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .faq details { background: transparent; border: 1.5px solid var(--ink); border-radius: var(--radius); }
 .faq details[open] { background: color-mix(in srgb, var(--yellow) 22%, var(--paper)); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .faq summary::after { background: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
-.faq details[open] summary::after { background: var(--ink); color: var(--yellow); }
+.faq details[open] summary::after { background: var(--navy); color: var(--yellow); }
 .chip-list a { border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); }
 .chip-list a:hover { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
 .area-grid a { border: 1.5px solid var(--ink); background: var(--paper); }
@@ -1026,7 +1026,7 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .breadcrumbs ol { font-style: italic; font-family: var(--display); font-size: .9rem; letter-spacing: 0; }
 .pager a, .pager .pager-cur { border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); }
 .pager a:hover { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
-.pager .pager-cur { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pager .pager-cur { background: var(--navy); border-color: var(--ink); color: var(--paper); }
 
 /* ---------- Chi tiết sản phẩm ---------- */
 .pdp > img { aspect-ratio: 4 / 5; border: 1.5px solid var(--ink); border-radius: 50% 50% 18px 18px / 34% 34% 18px 18px; box-shadow: 14px 14px 0 var(--brand-tint); }
@@ -1049,10 +1049,10 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .cta-band::after { content: ''; position: absolute; right: -50px; bottom: -70px; width: 230px; height: 230px; background: color-mix(in srgb, var(--brand) 28%, var(--yellow)); -webkit-mask: var(--flower) center / contain no-repeat; mask: var(--flower) center / contain no-repeat; pointer-events: none; opacity: .7; }
 .cta-band > * { position: relative; z-index: 1; }
 .cta-band h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); max-width: 20ch; line-height: 1.05; }
-.cta-band .btn-navy { background: var(--ink); color: var(--paper); }
+.cta-band .btn-navy { background: var(--navy); color: var(--paper); }
 .cta-band .btn-white { background: var(--paper); color: var(--ink); }
 .cta-band .btn-white:hover { background: var(--brand); color: #fff; }
-.footer { background: var(--ink); color: color-mix(in srgb, var(--paper) 74%, transparent); }
+.footer { background: var(--navy); color: color-mix(in srgb, var(--paper) 74%, transparent); }
 .footer a { color: var(--paper); }
 .footer-top { border-bottom-color: color-mix(in srgb, var(--paper) 18%, transparent); }
 .footer-quote { font-style: italic; font-weight: 450; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.22; max-width: 24ch; color: var(--paper); }
@@ -1109,7 +1109,7 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .card-media .add-btn { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 2; display: flex; align-items: center; justify-content: center; width: auto; padding: 15px 16px; border: 0; border-radius: 999px; background: #ffe9e6; color: var(--ink); font: inherit; font-size: 1.05rem; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
 .card-media .add-btn svg { display: none; }
 .card-media .add-btn:hover { background: #ffd8d3; }
-.card-media .add-btn.is-added { background: var(--ink); color: #fff; }
+.card-media .add-btn.is-added { background: var(--navy); color: #fff; }
 .card-body { padding: 12px 24px 0; gap: 2px; }
 .card-body h3 { font-family: var(--sans); font-size: .9rem; font-weight: 600; line-height: 1.35; text-transform: none; text-align: left; letter-spacing: 0; }
 .card-body .price { margin: 0; color: var(--ink-2); font-family: var(--sans); font-size: .9rem; font-weight: 400; }
@@ -1135,3 +1135,13 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
   .sig-link { color: var(--ink); font-size: .95rem; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
   .sig-link:hover { color: var(--brand); border-color: var(--brand); }
 }
+
+/* Hero: đoạn mô tả rộng hết cột chữ */
+.hero .lead { max-width: none; }
+/* Cẩm nang: ảnh bìa */
+.post-list { max-width: 900px; }
+.post-list article.has-thumb { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
+.post-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); background: var(--paper-2); }
+.post-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.post-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); margin: 0 0 20px; }
+@media (max-width: 560px) { .post-list article.has-thumb { grid-template-columns: 1fr; gap: 12px; } }

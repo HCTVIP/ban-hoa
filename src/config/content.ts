@@ -1,4 +1,7 @@
 import { formatPrice, site, type Branch, type Site } from './site'
+import { areas as defaultAreas, otherAreas as defaultOtherAreas } from '@/data/areas'
+import { posts as defaultPosts } from '@/data/posts'
+import { sectionsToBody, slugify } from '@/lib/richtext'
 import { defaultTheme, mergeTheme, type Theme } from './theme'
 
 /**
@@ -38,8 +41,6 @@ export interface SiteContent {
     imageId: number | null
   }
   sections: {
-    catsEyebrow: string
-    catsTitle: string
     featuredEyebrow: string
     featuredTitle: string
     uspEyebrow: string
@@ -47,12 +48,68 @@ export interface SiteContent {
   }
   /** 6 ô "Lời hứa của tiệm" (biểu tượng cố định theo thứ tự) */
   usps: { title: string; desc: string }[]
+  /** Khu vực giao: nội dung chỉnh được của từng trang khu vực (slug cố định) */
+  areas: AreaEdit[]
+  /** Các xã khác shop vẫn giao (không có trang riêng) */
+  otherAreas: string[]
+  /** Cẩm nang: toàn bộ bài viết (thêm / sửa / xoá được) */
+  posts: PostEdit[]
+  /** Trang Giới thiệu */
+  about: { eyebrow: string; title: string; body: string }
+  /** Trang Liên hệ: đoạn giới thiệu phía trên thông tin liên hệ (để trống thì ẩn) */
+  contact: { intro: string }
   /** Màu, font, bo góc, hình nền (tab "Giao diện") */
   theme: Theme
 }
 
+export interface AreaEdit {
+  slug: string
+  name: string
+  eta: string
+  highlight: string
+  intro: string
+  tip: string
+  places: string[]
+}
+
+export interface PostEdit {
+  slug: string
+  title: string
+  description: string
+  /** Nội dung: "## " = tiêu đề nhỏ, "- " = gạch đầu dòng, dòng trống tách đoạn */
+  body: string
+  /** Ảnh bìa tải lên; null = lấy ảnh sản phẩm liên quan */
+  imageId: number | null
+  publishedAt: string
+  updatedAt: string
+  /** Danh mục liên quan (liên kết nội bộ) */
+  related: string[]
+}
+
 export const defaultContent: SiteContent = {
   theme: defaultTheme,
+  areas: defaultAreas.map((a) => ({ slug: a.slug, name: a.name, eta: a.eta, highlight: a.highlight, intro: a.intro, tip: a.tip, places: a.places })),
+  otherAreas: defaultOtherAreas,
+  posts: defaultPosts.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    description: p.description,
+    body: sectionsToBody(p.sections),
+    imageId: null,
+    publishedAt: p.publishedAt,
+    updatedAt: p.updatedAt,
+    related: p.related
+  })),
+  about: {
+    eyebrow: 'Về tiệm',
+    title: `Giới thiệu ${site.name}`,
+    body: [
+      `${site.name} là tiệm hoa tươi tại ${site.address.street}, ${site.address.district}, ${site.address.city}, hoạt động từ năm ${site.foundingYear}. Chúng tôi tin rằng mỗi bó hoa là một lời nhắn gửi, vì vậy từng sản phẩm đều được chọn hoa và cắm thủ công.`,
+      '## Cam kết của chúng tôi',
+      '- Hoa nhập mới mỗi sáng, không dùng hoa tồn.\n- Gửi ảnh thực tế trước khi giao.\n- Giao đúng hẹn, hỗ trợ giao gấp trong khu vực Thăng Bình.\n- Giá niêm yết rõ ràng trên website.'
+    ].join('\n\n')
+  },
+  contact: { intro: '' },
   shop: {
     name: site.name,
     logoSub: `Atelier hoa tươi · từ ${site.foundingYear}`,
@@ -81,8 +138,6 @@ export const defaultContent: SiteContent = {
     imageId: null,
   },
   sections: {
-    catsEyebrow: 'Chọn theo dịp',
-    catsTitle: 'Hoa tươi & quà tặng',
     featuredEyebrow: 'Bộ sưu tập',
     featuredTitle: 'Mẫu hoa nổi bật',
     uspEyebrow: 'Lời hứa của tiệm',
@@ -106,6 +161,9 @@ const num = (v: unknown, fallback: number) => {
   const n = typeof v === 'number' ? v : Number(String(v ?? '').replace(/[^\d]/g, ''))
   return Number.isFinite(n) && n >= 0 && n <= 100_000_000 ? Math.round(n) : fallback
 }
+const bodyStr = (v: unknown, fallback: string) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, 12000) : fallback)
+const today = () => new Date().toISOString().slice(0, 10)
+const dateStr = (v: unknown, fallback: string) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : fallback)
 const imgId = (v: unknown, fallback: number | null) => (v === null ? null : typeof v === 'number' && Number.isInteger(v) && v > 0 ? v : fallback)
 const obj = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {})
 
@@ -145,8 +203,51 @@ function mergeRaw(input: unknown): SiteContent {
 
   const usps = Array.isArray(i.usps) ? i.usps : []
 
+  const about = obj(i.about)
+  const contact = obj(i.contact)
+  const storedAreas = Array.isArray(i.areas) ? i.areas : []
+  const seen = new Set<string>()
+  const posts: PostEdit[] = (Array.isArray(i.posts) ? i.posts : d.posts)
+    .map((x) => {
+      const o = obj(x)
+      const title = str(o.title, '', 200)
+      const slug = slugify(str(o.slug, '', 80)) || slugify(title)
+      return {
+        slug,
+        title,
+        description: str(o.description, '', 300),
+        body: bodyStr(o.body, ''),
+        imageId: imgId(o.imageId, null),
+        publishedAt: dateStr(o.publishedAt, today()),
+        updatedAt: dateStr(o.updatedAt, today()),
+        related: (Array.isArray(o.related) ? o.related : []).filter((r): r is string => typeof r === 'string').slice(0, 6)
+      }
+    })
+    .filter((p) => {
+      if (!p.slug || !p.title || seen.has(p.slug)) return false
+      seen.add(p.slug)
+      return true
+    })
+    .slice(0, 60)
+
   return {
     theme: mergeTheme(i.theme),
+    areas: d.areas.map((a) => {
+      const o = obj(storedAreas.find((x) => obj(x).slug === a.slug))
+      return {
+        slug: a.slug,
+        name: str(o.name, a.name, 60) || a.name,
+        eta: str(o.eta, a.eta, 40),
+        highlight: str(o.highlight, a.highlight, 200),
+        intro: str(o.intro, a.intro, LIMIT.long),
+        tip: str(o.tip, a.tip, LIMIT.long),
+        places: Array.isArray(o.places) ? o.places.map((t) => str(t, '', 160)).filter(Boolean).slice(0, 8) : a.places
+      }
+    }),
+    otherAreas: Array.isArray(i.otherAreas) ? i.otherAreas.map((t) => str(t, '', 60)).filter(Boolean).slice(0, 80) : d.otherAreas,
+    posts,
+    about: { eyebrow: str(about.eyebrow, d.about.eyebrow), title: str(about.title, d.about.title), body: bodyStr(about.body, d.about.body) },
+    contact: { intro: bodyStr(contact.intro, d.contact.intro) },
     shop: {
       ...pick(shop, d.shop, ['name', 'logoSub', 'topbarLeft', 'topbarMid', 'phone', 'zaloPhone', 'email', 'street', 'district', 'city', 'hoursDays', 'opens', 'closes']),
       footerQuote: str(shop.footerQuote, d.shop.footerQuote, LIMIT.long),

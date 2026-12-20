@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { formatPrice, site as defaultSite } from '@/config/site'
+import { site as defaultSite } from '@/config/site'
 import { uploadedImage } from '@/config/content'
 import { categories } from '@/data/categories'
-import { photoUrl, productImage } from '@/data/products'
+import { photoUrl } from '@/data/products'
 import { featuredProducts, getProducts } from '@/lib/catalog'
 import { getContent, getSite } from '@/lib/content'
 import { ProductCard } from '@/components/ProductCard'
@@ -40,7 +40,6 @@ export default async function HomePage() {
   const [featured, all, c, site] = await Promise.all([featuredProducts(), getProducts(), getContent(), getSite()])
   // Mẫu nổi bật trước, thêm mẫu khác cho chẵn hàng. Máy tính hiện 8 (lưới 4 cột), điện thoại hiện 16 (CSS .home-picks)
   const picks = [...featured, ...all.filter((p) => !featured.some((f) => f.slug === p.slug))].slice(0, 16)
-  const spotlight = featured[0]
   const heroSrc = c.hero.imageId ? uploadedImage(c.hero.imageId, 900) : photoUrl(site.heroPhoto, 760, 950)
   const s = c.sections
   return (
@@ -83,33 +82,6 @@ export default async function HomePage() {
           ))}
         </div>
       </div>
-
-      <section className='section container' aria-labelledby='cats'>
-        <div className='section-head'>
-          <div>
-            {s.catsEyebrow && <p className='eyebrow'>{s.catsEyebrow}</p>}
-            <h2 id='cats'>{s.catsTitle}</h2>
-          </div>
-          <Link href='/san-pham' className='link-arrow'>Tất cả mẫu hoa <Icon name='arrow' size={16} /></Link>
-        </div>
-        <ol className='cat-grid'>
-          {categories.map((cat, i) => {
-            const first = all.find((p) => p.category === cat.slug)
-            const count = all.filter((p) => p.category === cat.slug).length
-            return (
-              <li key={cat.slug}>
-                <Link href={`/${cat.slug}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {first && <img src={productImage(first, 600)} alt='' width={600} height={600} loading='lazy' />}
-                  <span className='cat-num'>{String(i + 1).padStart(2, '0')}</span>
-                  <span className='cat-name'>{cat.name}</span>
-                  <span className='cat-count'>{count} mẫu <Icon name='arrow' size={14} /></span>
-                </Link>
-              </li>
-            )
-          })}
-        </ol>
-      </section>
 
       <section className='section container' aria-labelledby='featured'>
         <div className='section-head sig-head'>

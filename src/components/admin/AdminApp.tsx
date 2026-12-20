@@ -7,7 +7,7 @@ import { ReviewsTab } from './ReviewsTab'
 import { ContentTab } from './ContentTab'
 import { ThemeTab } from './ThemeTab'
 
-type Tab = 'content' | 'theme' | 'products' | 'orders' | 'reviews'
+type Tab = 'content' | 'pages' | 'theme' | 'products' | 'orders' | 'reviews'
 
 /** fetch cho trang quản trị: gửi cookie phiên, ném lỗi có thông điệp tiếng Việt */
 export async function adminFetch<T = Record<string, unknown>>(url: string, init: RequestInit = {}): Promise<T> {
@@ -107,12 +107,14 @@ export function AdminApp() {
       <div className='admin-wrap'>
       <div className='tabs' role='tablist'>
         <button type='button' role='tab' aria-selected={tab === 'content'} onClick={() => setTab('content')}>Nội dung trang chủ</button>
+        <button type='button' role='tab' aria-selected={tab === 'pages'} onClick={() => setTab('pages')}>Trang &amp; cẩm nang</button>
         <button type='button' role='tab' aria-selected={tab === 'theme'} onClick={() => setTab('theme')}>Giao diện</button>
         <button type='button' role='tab' aria-selected={tab === 'products'} onClick={() => setTab('products')}>Sản phẩm</button>
         <button type='button' role='tab' aria-selected={tab === 'orders'} onClick={() => setTab('orders')}>Đơn hàng</button>
         <button type='button' role='tab' aria-selected={tab === 'reviews'} onClick={() => setTab('reviews')}>Đánh giá</button>
       </div>
       {tab === 'content' && <ContentTab onExpired={onExpired} />}
+      {tab === 'pages' && <ContentTab onExpired={onExpired} section='pages' />}
       {tab === 'theme' && <ThemeTab onExpired={onExpired} />}
       {tab === 'products' && <ProductsTab onExpired={onExpired} />}
       {tab === 'orders' && <OrdersTab onExpired={onExpired} />}
