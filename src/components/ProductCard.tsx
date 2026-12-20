@@ -11,6 +11,8 @@ export async function ProductCard({ p, priority = false, eager = false }: { p: C
   const list = (await getContent()).keywords[p.category] ?? []
   const hash = [...p.slug].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7)
   const kw = list.length ? list[hash % list.length] : ''
+  const raw = kw || p.name
+  const title = raw.charAt(0).toLocaleUpperCase('vi-VN') + raw.slice(1)
   return (
     <article className='card'>
       <div className='card-media'>
@@ -33,7 +35,7 @@ export async function ProductCard({ p, priority = false, eager = false }: { p: C
       </div>
       <div className='card-body'>
         <h3>
-          <Link href={`/san-pham/${p.slug}`} title={p.name}>{kw || p.name}</Link>
+          <Link href={`/san-pham/${p.slug}`} title={p.name}>{title}</Link>
         </h3>
         <p className='price'>
           {formatPrice(p.price)} {p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}

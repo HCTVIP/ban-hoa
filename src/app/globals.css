@@ -1298,3 +1298,23 @@ html, body { max-width: 100%; overflow-x: clip; }
 .card-body .price { color: #d4141c; font-weight: 700; font-size: 1.05rem; }
 .card-body .price del { color: #8a8a8a; font-weight: 400; font-size: .85rem; opacity: 1; }
 @media (max-width: 560px) { .card-body .price { font-size: .98rem; } }
+
+/* Thẻ sản phẩm: tên và giá canh giữa */
+.card-body { text-align: center; }
+.card-body .price { text-align: center; }
+
+/* Chân trang: bo tròn mép trên; tiêu đề cùng font với tên shop; mục 2 dòng (đậm / thường) */
+.footer { border-radius: 32px 32px 0 0; }
+.footer-title { font-family: var(--display); font-style: italic; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 1.35rem; line-height: 1.2; margin: 0 0 14px; }
+.footer-brand .logo-name { font-size: 1.35rem; }
+.footer .fi { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; line-height: 1.55; }
+.footer .fi:last-child { margin-bottom: 0; }
+.footer .fi strong, .footer .fi span { display: block; }
+.footer .fi strong { font-weight: 700; }
+.footer .fi-body { display: block; }
+.footer .fi-body > * { display: block; }
+.footer .fi .icon { top: 3px; }
+.footer-quote { display: block; }
+.footer-quote .fi { display: block; }
+.footer-brand .logo { margin-bottom: 14px; }
+.footer-contact .footer-title { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 0 0 14px; }

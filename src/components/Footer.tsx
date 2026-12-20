@@ -3,6 +3,23 @@ import { fullAddress, type Site } from '@/config/site'
 import { Logo } from './Header'
 import { Icon } from './Icon'
 
+/** Đoạn chữ bên trái: mỗi câu dạng "Tiêu đề: nội dung" thành 2 dòng (đậm / thường), giống cột địa chỉ */
+function QuoteItems({ text }: { text: string }) {
+  const items = text.split(/\n+|(?<=[.!?])\s+/).map((t) => t.trim()).filter(Boolean)
+  return (
+    <div className='footer-quote'>
+      {items.map((t, i) => {
+        const k = t.indexOf(':')
+        return k > 0 && k < 70 ? (
+          <p key={i} className='fi'><strong>{t.slice(0, k + 1)}</strong><span>{t.slice(k + 1).trim()}</span></p>
+        ) : (
+          <p key={i} className='fi'><span>{t}</span></p>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Footer({ site, quote, ctaTitle, ctaText, title, size, weight }: { site: Site; quote: string; ctaTitle: string; ctaText: string; title: string; size: string; weight: string }) {
   return (
     <>
@@ -25,18 +42,18 @@ export function Footer({ site, quote, ctaTitle, ctaText, title, size, weight }: 
             <Logo />
             <span className='logo-name'>{site.name}</span>
           </Link>
-          <p className='footer-quote'>{quote}</p>
+          <QuoteItems text={quote} />
         </div>
         <address className='footer-contact'>
           {title && <p className='footer-title'>{title}</p>}
-          {fullAddress(site.address) && <p><Icon name='pin' size={16} /> {fullAddress(site.address)}</p>}
+          {fullAddress(site.address) && <p className='fi'><Icon name='pin' size={16} /><span className='fi-body'><span>{fullAddress(site.address)}</span></span></p>}
           {site.branches.map((b, i) => (
-            <p key={i}><Icon name='pin' size={16} /> {b.name && <strong>{b.name}: </strong>}{[b.street, b.district, b.city].filter(Boolean).join(', ')}</p>
+            <p key={i} className='fi'><Icon name='pin' size={16} /><span className='fi-body'>{b.name && <strong>{b.name}:</strong>}<span>{[b.street, b.district, b.city].filter(Boolean).join(', ')}</span></span></p>
           ))}
         </address>
       </div>
       <p className='copyright container'>
-        <span>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.city}.</span>
+        <span>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.address.city || site.city}.</span>
       </p>
     </footer>
     </>
