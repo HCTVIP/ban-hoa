@@ -1175,3 +1175,8 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 
 :root { --ticker-text: #f6eee1; }
 .ticker, .ticker li { color: var(--ticker-text); }
+
+:root { --cta-text: #2a1b1f; --eyebrow-text: #2a1b1f; --btn-text: #ffffff; }
+.cta-band h2, .cta-band p { color: var(--cta-text); }
+.eyebrow, .usp-band .eyebrow { color: var(--eyebrow-text); }
+.btn-primary, .btn-primary:hover:not(:disabled) { color: var(--btn-text); }

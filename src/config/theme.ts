@@ -24,6 +24,14 @@ export interface Theme {
   footer: string
   /** Màu chữ dải chạy ngang (tên các danh mục) */
   ticker: string
+  /** Màu chữ dải kêu gọi "Đặt hoa hôm nay…" */
+  cta: string
+  /** Màu chữ phụ: mô tả nhỏ, chú thích, đường dẫn */
+  muted: string
+  /** Màu nhãn nhỏ in hoa phía trên tiêu đề */
+  eyebrow: string
+  /** Màu chữ trên nút chính */
+  buttonText: string
   /** Màu nút phụ (Giỏ hàng, Thêm) */
   teal: string
   /** Màu dải kêu gọi + điểm nhấn nhỏ */
@@ -62,6 +70,10 @@ export const defaultTheme: Theme = {
   topbar: '#f6eee1',
   footer: '#f6eee1',
   ticker: '#f6eee1',
+  cta: '#2a1b1f',
+  muted: '#756b6d',
+  eyebrow: '#2a1b1f',
+  buttonText: '#ffffff',
   teal: '#55704f',
   yellow: '#f0c75e',
   paper: '#f6eee1',
@@ -106,6 +118,11 @@ export function mergeTheme(input: unknown): Theme {
     topbar: color(i.topbar, d.topbar),
     footer: color(i.footer, d.footer),
     ticker: color(i.ticker, d.ticker),
+    cta: color(i.cta, color(i.navy, d.navy)),
+    // Bản lưu cũ chưa có màu chữ phụ / nhãn: giữ cách tính cũ theo màu chữ
+    muted: color(i.muted, mix(color(i.text, color(i.navy, d.navy)), '#ffffff', 0.35)),
+    eyebrow: color(i.eyebrow, color(i.text, color(i.navy, d.navy))),
+    buttonText: color(i.buttonText, d.buttonText),
     teal: color(i.teal, d.teal),
     yellow: color(i.yellow, d.yellow),
     paper: color(i.paper, d.paper),
@@ -144,9 +161,12 @@ export function themeVars(t: Theme): Record<string, string> {
     '--topbar-text': t.topbar,
     '--footer-text': t.footer,
     '--ticker-text': t.ticker,
+    '--cta-text': t.cta,
+    '--eyebrow-text': t.eyebrow,
+    '--btn-text': t.buttonText,
     '--ink': t.text,
     '--ink-2': mix(t.text, '#ffffff', 0.28),
-    '--muted': mix(t.text, '#ffffff', 0.35),
+    '--muted': t.muted,
     '--teal': t.teal,
     '--teal-dark': mix(t.teal, '#000000', 0.18),
     '--yellow': t.yellow,
