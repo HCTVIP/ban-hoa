@@ -61,17 +61,14 @@ export default async function HomePage() {
           <div className='hero-visual'>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={heroSrc} alt={`Hoa tươi cắm tại ${site.name}, ${site.city}`} width={760} height={950} fetchPriority='high' />
-            {spotlight && (
-              <Link href={`/san-pham/${spotlight.slug}`} className='hero-note'>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={productImage(spotlight, 160)} alt='' width={64} height={64} />
-                <span>
-                  <small>Mẫu của tuần</small>
-                  <strong>{spotlight.name}</strong>
-                  <span className='price'>Liên hệ</span>
-                </span>
-              </Link>
-            )}
+            <a href={site.zalo} target='_blank' rel='noopener noreferrer' className='hero-note hero-note-zalo'>
+              <span className='hero-note-ico' aria-hidden='true'><Icon name='chat' size={28} /></span>
+              <span>
+                <small>Zalo liên hệ</small>
+                <strong>{site.zaloPhone}</strong>
+                <span className='price'>Nhắn tin ngay</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
@@ -115,7 +112,7 @@ export default async function HomePage() {
       </section>
 
       <section className='section container' aria-labelledby='featured'>
-        <div className='section-head'>
+        <div className='section-head sig-head'>
           <div>
             {s.featuredEyebrow && <p className='eyebrow'>{s.featuredEyebrow}</p>}
             <h2 id='featured'>{s.featuredTitle}</h2>
@@ -123,6 +120,10 @@ export default async function HomePage() {
           <Link href='/san-pham' className='link-arrow'>Xem tất cả <Icon name='arrow' size={16} /></Link>
         </div>
         <div className='grid home-picks'>
+          <div className='sig-panel'>
+            <h2 aria-hidden='true'>{s.featuredTitle}</h2>
+            <Link href='/san-pham' className='sig-link'>Xem tất cả</Link>
+          </div>
           {picks.map((p) => <ProductCard key={p.slug} p={p} eager />)}
         </div>
         <div className='m-more'>

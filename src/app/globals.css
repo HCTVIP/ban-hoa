@@ -1123,3 +1123,15 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 }
 
 .card-img { border-radius: var(--radius-lg); }
+
+.hero-note-zalo .hero-note-ico { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #0068ff; color: #fff; }
+
+/* Khối Mẫu hoa nổi bật: ô hồng tiêu đề + thẻ ảnh dọc (máy tính) */
+.sig-panel { display: none; }
+@media (min-width: 561px) {
+  .sig-head { display: none; }
+  .sig-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; align-self: start; aspect-ratio: 4 / 5; padding: 24px; background: #ffe9e6; border-radius: var(--radius-lg); text-align: center; }
+  .sig-panel h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.1; }
+  .sig-link { color: var(--ink); font-size: .95rem; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .sig-link:hover { color: var(--brand); border-color: var(--brand); }
+}
