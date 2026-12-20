@@ -1318,3 +1318,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 .footer-quote .fi { display: block; }
 .footer-brand .logo { margin-bottom: 14px; }
 .footer-contact .footer-title { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 0 0 14px; }
+
+/* Thẻ sản phẩm: tên và giá mỗi thứ một dòng, canh giữa */
+.card-body h3, .card-body h3 a { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }
+.card-body .price { white-space: nowrap; text-align: center; }

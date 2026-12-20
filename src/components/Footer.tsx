@@ -20,7 +20,7 @@ function QuoteItems({ text }: { text: string }) {
   )
 }
 
-export function Footer({ site, quote, ctaTitle, ctaText, title, size, weight }: { site: Site; quote: string; ctaTitle: string; ctaText: string; title: string; size: string; weight: string }) {
+export function Footer({ site, quote, ctaTitle, ctaText, title, copyright, size, weight }: { site: Site; quote: string; ctaTitle: string; ctaText: string; title: string; copyright: string; size: string; weight: string }) {
   return (
     <>
     <div className='container cta-wrap'>
@@ -53,7 +53,7 @@ export function Footer({ site, quote, ctaTitle, ctaText, title, size, weight }: 
         </address>
       </div>
       <p className='copyright container'>
-        <span>© {new Date().getFullYear()} {site.name}. Hoa tươi giao tận nơi tại {site.address.city || site.city}.</span>
+        <span>{copyright.split('{year}').join(String(new Date().getFullYear())).split('{name}').join(site.name).split('{city}').join(site.address.city || site.city)}</span>
       </p>
     </footer>
     </>

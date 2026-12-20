@@ -93,6 +93,7 @@ const SECTIONS: Record<string, Def> = {
     fields: [
       { t: 'text', path: 'shop.footerQuote', label: 'Đoạn chữ bên trái', area: true },
       { t: 'text', path: 'shop.footerTitle', label: 'Tiêu đề cột địa chỉ (bên phải)', hint: 'Để trống = ẩn' },
+      { t: 'text', path: 'shop.footerCopyright', label: 'Dòng bản quyền (cuối trang)', hint: '{year} = năm, {name} = tên shop, {city} = tỉnh/thành phố. Để trống = dùng mẫu mặc định' },
       { t: 'select', path: 'shop.footerSize', label: 'Cỡ chữ chân trang', options: [['0.85', 'Nhỏ'], ['0.95', 'Vừa'], ['1', 'Lớn'], ['1.1', 'Rất lớn']] },
       { t: 'select', path: 'shop.footerWeight', label: 'Độ đậm chữ', options: [['400', 'Thường'], ['500', 'Vừa'], ['700', 'Đậm']] },
       { t: 'text', path: 'shop.street', label: 'Địa chỉ chính (thôn, đường)' },

@@ -7,6 +7,8 @@ export type LegacyCategorySlug = 'hoa-tinh-yeu' | 'hoa-cuoi' | 'lan-ho-diep' | '
 export interface Category {
   slug: CategorySlug
   name: string
+  /** Tiêu đề H1 trang danh mục (mặc định = name) */
+  heading?: string
   /** Tên ngắn trên thanh menu */
   navName: string
   /** Thẻ <title> nhắm từ khoá chính */
@@ -23,12 +25,13 @@ export const categories: Category[] = [
   {
     slug: 'hoa-khai-truong',
     name: 'Hoa khai trương',
+    heading: 'Hoa Khai Trương Đà Nẵng',
     navName: 'Khai trương',
     seoTitle: 'Kệ hoa khai trương đẹp, giao tận nơi Thăng Bình',
     metaDescription:
       'Kệ hoa khai trương 1 tầng, 2 tầng sang trọng, ghi băng rôn miễn phí. Giao và lắp đặt tận nơi tại Thăng Bình, đúng giờ khai trương.',
     intro:
-      'Kệ hoa khai trương là lời chúc “hồng phát, đại cát” gửi tới đối tác và bạn bè trong ngày trọng đại. Shop in băng rôn miễn phí, giao và dựng kệ đúng giờ hẹn.',
+      'Shop Hoa Tươi Đà Nẵng Ngọc Bích chuyên thiết kế hoa khai trương Đà Nẵng, kệ hoa khai trương, lẵng hoa chúc mừng khai trương đẹp, sang trọng với nhiều mẫu mã và mức giá phù hợp. Nhận đặt hoa online, thiết kế theo yêu cầu và giao hoa tận nơi tại Đà Nẵng. Liên hệ Zalo để được tư vấn mẫu hoa khai trương phù hợp ngân sách.',
     guide: [
       {
         heading: 'Màu sắc thường chọn cho hoa khai trương',

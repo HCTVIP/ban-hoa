@@ -31,6 +31,8 @@ export interface SiteContent {
     footerQuote: string
     /** Tiêu đề cột địa chỉ ở chân trang */
     footerTitle: string
+    /** Dòng bản quyền cuối trang. {year} {name} {city} được thay tự động */
+    footerCopyright: string
     /** Cỡ chữ (rem) và độ đậm chân trang */
     footerSize: string
     footerWeight: string
@@ -171,6 +173,7 @@ export const defaultContent: SiteContent = {
     shippingFee: site.shipping.fee,
     freeFrom: site.shipping.freeFrom,
     footerTitle: 'Ghé tiệm',
+    footerCopyright: '© {year} {name}. Hoa tươi giao tận nơi tại {city}.',
     footerSize: '0.95',
     footerWeight: '500',
     footerQuote: 'Mỗi bó hoa là một lời nhắn. Chúng tôi cắm nó thật chậm, và giao nó thật nhanh.'
@@ -319,6 +322,7 @@ function mergeRaw(input: unknown): SiteContent {
       messenger: str(shop.messenger, d.shop.messenger, 300),
       footerQuote: str(shop.footerQuote, d.shop.footerQuote, LIMIT.long),
       footerTitle: str(shop.footerTitle, d.shop.footerTitle, 40),
+      footerCopyright: str(shop.footerCopyright, d.shop.footerCopyright, 200),
       footerSize: FOOTER_SIZES.includes(String(shop.footerSize)) ? String(shop.footerSize) : d.shop.footerSize,
       footerWeight: FOOTER_WEIGHTS.includes(String(shop.footerWeight)) ? String(shop.footerWeight) : d.shop.footerWeight,
       shippingFee: num(shop.shippingFee, d.shop.shippingFee),
