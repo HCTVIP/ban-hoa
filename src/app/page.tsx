@@ -57,11 +57,6 @@ export default async function HomePage() {
               <Link href='/san-pham' className='btn btn-primary btn-lg'>{c.hero.ctaLabel} <Icon name='arrow' size={18} /></Link>
               <a href={`tel:${site.phoneE164}`} className='btn btn-outline btn-lg'><Icon name='phone' size={18} /> {site.phone}</a>
             </div>
-            <dl className='hero-facts'>
-              {c.hero.facts.map((f, i) => (
-                <div key={i}><dt>{f.value}</dt><dd>{f.label}</dd></div>
-              ))}
-            </dl>
           </div>
           <div className='hero-visual'>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,7 +68,7 @@ export default async function HomePage() {
                 <span>
                   <small>Mẫu của tuần</small>
                   <strong>{spotlight.name}</strong>
-                  <span className='price'>{formatPrice(spotlight.price)}</span>
+                  <span className='price'>Liên hệ</span>
                 </span>
               </Link>
             )}

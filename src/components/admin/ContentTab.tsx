@@ -214,15 +214,6 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
           </div>
           <ImagePick label='Ảnh lớn đầu trang' value={c.hero.imageId} onChange={(id) => set('hero.imageId', id)} onExpired={onExpired} />
         </div>
-        <p className='content-sub'>3 số liệu dưới nút</p>
-        <div className='content-grid content-grid-3'>
-          {c.hero.facts.map((_, i) => (
-            <div key={i} className='content-pair'>
-              {field(`hero.facts.${i}.value`, `Số liệu ${i + 1}`)}
-              {field(`hero.facts.${i}.label`, 'Chú thích')}
-            </div>
-          ))}
-        </div>
       </fieldset>
 
       <fieldset>

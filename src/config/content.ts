@@ -36,7 +36,6 @@ export interface SiteContent {
     ctaLabel: string
     /** Ảnh tải lên (id trong bảng images); null = ảnh mặc định */
     imageId: number | null
-    facts: { value: string; label: string }[]
   }
   sections: {
     catsEyebrow: string
@@ -80,11 +79,6 @@ export const defaultContent: SiteContent = {
     lead: `${site.name} cắm hoa mới mỗi ngày cho sinh nhật, khai trương, kỷ niệm, cưới hỏi và chia buồn. Đặt online trong 1 phút, shop gọi xác nhận và gửi ảnh thật trước khi giao.`,
     ctaLabel: 'Chọn mẫu hoa',
     imageId: null,
-    facts: [
-      { value: 'Trong ngày', label: 'giao tận nơi' },
-      { value: formatPrice(site.shipping.freeFrom).replace(/\.000₫$/, 'k'), label: 'miễn phí giao từ' },
-      { value: 'Ảnh thật', label: 'gửi trước khi giao' }
-    ]
   },
   sections: {
     catsEyebrow: 'Chọn theo dịp',
@@ -149,7 +143,6 @@ function mergeRaw(input: unknown): SiteContent {
   const pick = <K extends string>(src: Record<string, unknown>, def: Record<K, string>, keys: K[], max?: number) =>
     Object.fromEntries(keys.map((k) => [k, str(src[k], def[k], max)])) as Record<K, string>
 
-  const facts = Array.isArray(hero.facts) ? hero.facts : []
   const usps = Array.isArray(i.usps) ? i.usps : []
 
   return {
@@ -173,8 +166,7 @@ function mergeRaw(input: unknown): SiteContent {
     hero: {
       ...pick(hero, d.hero as unknown as Record<'kicker' | 'title' | 'highlight' | 'ctaLabel', string>, ['kicker', 'title', 'highlight', 'ctaLabel']),
       lead: str(hero.lead, d.hero.lead, LIMIT.long),
-      imageId: imgId(hero.imageId, d.hero.imageId),
-      facts: d.hero.facts.map((f, k) => ({ value: str(obj(facts[k]).value, f.value, 30), label: str(obj(facts[k]).label, f.label, 40) }))
+      imageId: imgId(hero.imageId, d.hero.imageId)
     },
     sections: {
       ...pick(sec, d.sections, Object.keys(d.sections) as (keyof SiteContent['sections'])[])
