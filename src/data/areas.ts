@@ -36,7 +36,7 @@ export const areas: Area[] = [
       'Hà Lam là trung tâm Thăng Bình và cũng là nơi tiệm đặt cửa hàng, nên đơn ở đây được giao nhanh nhất. Bạn có thể ghé tiệm xem hoa tận nơi, hoặc đặt online để shop giao đến nhà, cơ quan, cửa hàng.',
     places: ['Cơ quan, trường học, cửa hàng trong trung tâm Hà Lam', 'Nhà riêng dọc Quốc lộ 1A và các tuyến đường nội thị', 'Cửa hàng mới khai trương, tiệc cưới, tiệc sinh nhật tại gia'],
     tip: 'Ở gần tiệm nên bạn có thể đến xem và chọn hoa trực tiếp. Đơn gấp trong ngày, gọi hotline để shop ưu tiên cắm và giao ngay.',
-    popular: ['hoa-khai-truong', 'hoa-sinh-nhat', 'hoa-chia-buon', 'hoa-tinh-yeu', 'banh-sinh-nhat', 'mam-qua-cuoi'],
+    popular: ['hoa-khai-truong', 'hoa-sinh-nhat', 'hoa-chia-buon', 'gio-trai-cay'],
     nearby: ['binh-tu', 'binh-nguyen', 'binh-quy', 'tam-ky']
   },
   {
@@ -48,7 +48,7 @@ export const areas: Area[] = [
       'Bình Tú là một trong những nơi tiệm giao hoa nhiều nhất. Khách ở đây hay đặt kệ hoa chia buồn gửi tư gia, giỏ hoa sinh nhật và bánh kem giao cùng lúc.',
     places: ['Nhà riêng trong các thôn của xã', 'Tư gia có tang lễ', 'Trường học, trạm y tế, UBND xã'],
     tip: 'Địa chỉ ở xã thường theo thôn. Bạn ghi rõ tên thôn, tên chủ nhà và một mốc dễ thấy (chợ, trường, nhà thờ họ) để shipper tìm nhanh.',
-    popular: ['hoa-chia-buon', 'hoa-sinh-nhat', 'banh-sinh-nhat', 'hoa-khai-truong', 'hoa-tinh-yeu', 'mam-qua-cuoi'],
+    popular: ['hoa-chia-buon', 'hoa-sinh-nhat', 'hoa-khai-truong', 'gio-trai-cay'],
     nearby: ['ha-lam', 'binh-quy', 'binh-nguyen']
   },
   {
@@ -60,7 +60,7 @@ export const areas: Area[] = [
       'Ở Bình Nguyên, ngoài hoa sinh nhật, tiệm thường nhận mâm quả cưới, hoa cưới và kệ hoa chúc mừng cho các đám cưới, lễ ăn hỏi tổ chức tại nhà.',
     places: ['Nhà gái, nhà trai tổ chức lễ ăn hỏi, đám cưới', 'Nhà riêng trong các thôn', 'Cửa hàng, quán mới khai trương'],
     tip: 'Mâm quả cưới nên đặt trước 3–7 ngày. Bạn báo giờ rước dâu, số mâm và người liên hệ tại nhà để shop giao và bày mâm đúng giờ.',
-    popular: ['mam-qua-cuoi', 'hoa-sinh-nhat', 'hoa-cuoi', 'hoa-khai-truong', 'hoa-chia-buon', 'banh-sinh-nhat'],
+    popular: ['hoa-sinh-nhat', 'hoa-khai-truong', 'hoa-chia-buon', 'gio-trai-cay'],
     nearby: ['ha-lam', 'binh-tu', 'binh-quy']
   },
   {
@@ -72,7 +72,7 @@ export const areas: Area[] = [
       'Bình Quý có nhiều cửa hàng, quán ăn mới mở, nên kệ hoa khai trương là đơn hàng phổ biến. Tiệm cũng thường giao giỏ hoa sinh nhật và kệ hoa chia buồn trong xã.',
     places: ['Cửa hàng, quán ăn, đại lý mới khai trương', 'Nhà riêng trong các thôn', 'Tư gia có tang lễ'],
     tip: 'Kệ hoa khai trương nên giao trước giờ khai trương 30–60 phút. Bạn báo shop giờ khai trương và nội dung băng rôn để in sẵn.',
-    popular: ['hoa-khai-truong', 'hoa-sinh-nhat', 'hoa-chia-buon', 'banh-sinh-nhat', 'hoa-tinh-yeu', 'mam-qua-cuoi'],
+    popular: ['hoa-khai-truong', 'hoa-sinh-nhat', 'hoa-chia-buon', 'gio-trai-cay'],
     nearby: ['ha-lam', 'binh-tu', 'binh-nguyen']
   },
   {
@@ -84,7 +84,7 @@ export const areas: Area[] = [
       'Bình Dương là xã ven biển của Thăng Bình. Tiệm giao hoa sinh nhật, hoa chia buồn, mâm quả cưới đến nhà riêng và kệ hoa khai trương cho quán, nhà hàng ven biển.',
     places: ['Nhà riêng trong các thôn ven biển', 'Quán ăn, nhà hàng, homestay ven biển', 'Tư gia có tang lễ, tiệc cưới'],
     tip: 'Gần biển gió mạnh, kệ hoa đặt ngoài trời cần được cố định chân kệ. Bạn báo shop nếu kệ đặt ngoài sân để shop gia cố khi lắp.',
-    popular: ['hoa-sinh-nhat', 'hoa-chia-buon', 'hoa-khai-truong', 'mam-qua-cuoi', 'banh-sinh-nhat', 'hoa-tinh-yeu'],
+    popular: ['hoa-sinh-nhat', 'hoa-chia-buon', 'hoa-khai-truong', 'gio-trai-cay'],
     nearby: ['binh-minh', 'ha-lam']
   },
   {
@@ -96,7 +96,7 @@ export const areas: Area[] = [
       'Bình Minh nằm ven biển, có nhiều nhà hàng, khu nghỉ dưỡng và tiệc ngoài trời. Khách ở đây hay đặt hoa tình yêu cho dịp kỷ niệm, hoa trang trí tiệc và kệ hoa khai trương cho quán ven biển.',
     places: ['Nhà hàng, quán ăn ven biển', 'Khu nghỉ dưỡng, homestay', 'Nhà riêng trong các thôn'],
     tip: 'Giao hoa cho khách đang nghỉ ở khu nghỉ dưỡng: bạn ghi tên khu, số phòng và tên người nhận; shop gửi lễ tân và chụp ảnh lúc bàn giao.',
-    popular: ['hoa-tinh-yeu', 'hoa-sinh-nhat', 'hoa-khai-truong', 'banh-sinh-nhat', 'hoa-chia-buon', 'mam-qua-cuoi'],
+    popular: ['hoa-sinh-nhat', 'hoa-khai-truong', 'hoa-chia-buon', 'gio-trai-cay'],
     nearby: ['binh-duong', 'ha-lam']
   },
   {
@@ -108,7 +108,7 @@ export const areas: Area[] = [
       'Tiệm giao hoa sang Quế Sơn, gồm khu Hương An và các xã lân cận. Đường xa hơn nên bạn nên đặt sớm, nhất là kệ hoa khai trương và kệ hoa chia buồn cần giao đúng giờ.',
     places: ['Khu Hương An và dọc tuyến đường chính', 'Cửa hàng, cơ sở kinh doanh mới mở', 'Tư gia có tang lễ, tiệc cưới'],
     tip: 'Nên đặt trước ít nhất nửa ngày. Với đơn gấp, gọi hotline để shop báo thời gian giao chính xác trước khi bạn chuyển khoản.',
-    popular: ['hoa-khai-truong', 'hoa-chia-buon', 'hoa-sinh-nhat', 'mam-qua-cuoi', 'banh-sinh-nhat', 'hoa-tinh-yeu'],
+    popular: ['hoa-khai-truong', 'hoa-chia-buon', 'hoa-sinh-nhat', 'gio-trai-cay'],
     nearby: ['ha-lam', 'binh-nguyen']
   },
   {
@@ -120,7 +120,7 @@ export const areas: Area[] = [
       'Tiệm giao hoa vào Tam Kỳ cho các đơn khai trương văn phòng, chúc mừng đối tác, hoa sinh nhật đồng nghiệp và kệ hoa chia buồn. Đường xa hơn nên bạn nên đặt trước để giao đúng giờ.',
     places: ['Cơ quan, văn phòng, ngân hàng', 'Bệnh viện, phòng khám', 'Cửa hàng, nhà hàng mới khai trương'],
     tip: 'Giao đến cơ quan, văn phòng: ghi rõ tên người nhận, phòng ban và số điện thoại; nhiều nơi chỉ nhận hoa tại bảo vệ hoặc lễ tân.',
-    popular: ['hoa-khai-truong', 'hoa-sinh-nhat', 'hoa-chia-buon', 'hoa-tinh-yeu', 'banh-sinh-nhat', 'mam-qua-cuoi'],
+    popular: ['hoa-khai-truong', 'hoa-sinh-nhat', 'hoa-chia-buon', 'gio-trai-cay'],
     nearby: ['ha-lam', 'binh-tu']
   }
 ]

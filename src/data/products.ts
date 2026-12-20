@@ -1,10 +1,10 @@
-import type { CategorySlug } from './categories'
+import type { CategorySlug, LegacyCategorySlug } from './categories'
 import { shopProducts } from './shop-products'
 
 export interface Product {
   slug: string
   name: string
-  category: CategorySlug
+  category: CategorySlug | LegacyCategorySlug
   price: number
   oldPrice?: number
   short: string
@@ -280,7 +280,7 @@ const sampleProducts: Product[] = [
 ]
 
 /** Danh mục shop chưa có ảnh thật → tạm giữ sản phẩm mẫu */
-const KEEP_SAMPLE_CATEGORIES: CategorySlug[] = ['hoa-cuoi', 'lan-ho-diep']
+const KEEP_SAMPLE_CATEGORIES: Product['category'][] = ['hoa-cuoi', 'lan-ho-diep']
 
 /** Sản phẩm mẫu sẽ bị ẩn (active = false) trên DB đang chạy khi chuyển sang sản phẩm thật */
 export const retiredSampleSlugs = sampleProducts.filter((p) => !KEEP_SAMPLE_CATEGORIES.includes(p.category)).map((p) => p.slug)

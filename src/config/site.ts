@@ -20,7 +20,7 @@ export const site = {
   province: 'Quảng Nam',
   tagline: 'Shop hoa tươi Hà Lam, Thăng Bình – giao hoa tận nơi',
   description:
-    'Tiệm Hoa Ban Mai – shop hoa tươi Hà Lam, Thăng Bình, Quảng Nam: hoa sinh nhật, khai trương, chia buồn, hoa cưới, mâm quả. Ảnh thật, giao tận nơi.',
+    'Tiệm Hoa Ban Mai – shop hoa tươi Hà Lam, Thăng Bình, Quảng Nam: hoa khai trương, hoa tang, hoa sinh nhật, giỏ trái cây. Ảnh thật, giao tận nơi.',
   phone: '0919 518 298',
   phoneE164: '+84919518298',
   /** Zalo nhận đơn của shop */

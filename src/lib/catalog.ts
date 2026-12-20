@@ -1,4 +1,5 @@
 import { cache } from 'react'
+import { isActiveCategory } from '@/data/categories'
 import { seedProducts, type Product } from '@/data/products'
 import { retryDuringBuild } from './build-retry'
 import { dbListProducts, hasDb, isBuildPhase } from './db'

@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({
     siteName: site.name,
     title: `Tất cả mẫu hoa tươi – Bảng giá hoa ${site.city}`,
-    description: `Xem tất cả mẫu hoa tươi tại ${site.name}: hoa sinh nhật, khai trương, tình yêu, hoa cưới, chia buồn, lan hồ điệp. Giá rõ ràng, giao tận nơi ${site.city}.`,
+    description: `Xem tất cả mẫu hoa tươi tại ${site.name}: hoa khai trương, hoa tang, hoa sinh nhật, giỏ trái cây. Giá rõ ràng, giao tận nơi ${site.city}.`,
     path: '/san-pham'
   })
 }
