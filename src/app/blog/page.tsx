@@ -32,7 +32,7 @@ export default async function BlogIndex() {
         {posts.map((p) => {
           const img = postImage(p, products, 480)
           return (
-            <article key={p.slug} className={img ? 'has-thumb' : undefined}>
+            <article key={p.slug} className={img ? 'has-thumb' : undefined} data-edit={`post:${p.slug}`}>
               {img && (
                 <Link href={`/blog/${p.slug}`} className='post-thumb' tabIndex={-1} aria-hidden='true'>
                   {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -23,7 +23,7 @@ export default async function ContactPage() {
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Liên hệ', path: '/lien-he' }]} />
       <div className='section cart-layout'>
-        <div className='prose'>
+        <div className='prose' data-edit='contact'>
           <p className='eyebrow'>Hỗ trợ khách hàng</p>
           <h1>Liên hệ {site.name}</h1>
           {content.contact.intro && <RichText text={content.contact.intro} />}

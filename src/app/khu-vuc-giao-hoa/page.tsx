@@ -30,7 +30,7 @@ export default async function AreasPage() {
       </header>
       <ul className='area-grid'>
         {areas.map((a) => (
-          <li key={a.slug}>
+          <li key={a.slug} data-edit={`area:${a.slug}`}>
             <Link href={areaPath(a)}>
               <strong>Shop hoa tươi {a.name}</strong>
               <span className='muted'>Giao dự kiến {a.eta}</span>
@@ -38,7 +38,7 @@ export default async function AreasPage() {
           </li>
         ))}
       </ul>
-      <div className='section prose'>
+      <div className='section prose' data-edit='otherareas'>
         <h2>Các xã, khu vực khác shop vẫn giao</h2>
         <p>{otherAreas.join(' · ')}</p>
         <p className='muted'>Không thấy nơi bạn cần? Gọi hotline hoặc nhắn Zalo, shop báo thời gian và phí giao ngay.</p>

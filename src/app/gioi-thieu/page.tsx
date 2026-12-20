@@ -36,7 +36,7 @@ export default async function AboutPage() {
       <div className='container'>
         <Breadcrumbs items={[{ name: 'Giới thiệu', path: '/gioi-thieu' }]} />
       </div>
-      <section className='container about-hero'>
+      <section className='container about-hero' data-edit='about-top'>
         <div className='about-pair'>
           {img1 && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -51,19 +51,19 @@ export default async function AboutPage() {
         {a.lead && <p className='lead'>{a.lead}</p>}
       </section>
       {wide && (
-        <div className='container'>
+        <div className='container' data-edit='about-wide'>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className='about-wide' src={wide} alt='' width={1200} height={560} loading='lazy' />
         </div>
       )}
-      <section className='container about-story'>
+      <section className='container about-story' data-edit='about-story'>
         <h2>{a.storyTitle}</h2>
         <div className='prose'>
           <RichText text={a.storyBody} />
         </div>
         <Link href='/san-pham' className='btn btn-primary btn-lg'>{a.ctaLabel} <Icon name='arrow' size={18} /></Link>
       </section>
-      <section className='container about-features' aria-label='Điểm nổi bật'>
+      <section className='container about-features' data-edit='about-features' aria-label='Điểm nổi bật'>
         {a.features.map((f, i) => (
           <div key={i}>
             <span className='about-ico'><Icon name={FEATURE_ICONS[i]} size={26} /></span>

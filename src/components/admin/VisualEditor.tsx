@@ -12,9 +12,10 @@ type F =
   | { t: 'text'; path: string; label: string; area?: boolean; hint?: string }
   | { t: 'color'; key: string; label: string }
   | { t: 'image'; path: string; label: string }
+  | { t: 'lines'; path: string; label: string; hint?: string }
   | { t: 'note'; text: string }
 
-const SECTIONS: Record<string, { title: string; label: string; fields: F[] }> = {
+const SECTIONS: Record<string, Def> = {
   topbar: {
     title: 'Thanh trên cùng',
     label: 'Sửa thanh trên',
@@ -96,6 +97,105 @@ const SECTIONS: Record<string, { title: string; label: string; fields: F[] }> = 
   }
 }
 
+type Def = { title: string; label: string; fields: F[] }
+
+const PAGES = [
+  { href: '/', label: 'Trang chủ' },
+  { href: '/khu-vuc-giao-hoa', label: 'Khu vực giao' },
+  { href: '/blog', label: 'Cẩm nang' },
+  { href: '/gioi-thieu', label: 'Giới thiệu' },
+  { href: '/lien-he', label: 'Liên hệ' }
+]
+
+const PAGE_SECTIONS: Record<string, Def> = {
+  otherareas: { title: 'Các xã, khu vực khác', label: 'Sửa danh sách', fields: [{ t: 'lines', path: 'otherAreas', label: 'Mỗi dòng một khu vực' }] },
+  'about-top': {
+    title: 'Giới thiệu – đầu trang',
+    label: 'Sửa đầu trang',
+    fields: [
+      { t: 'text', path: 'about.title', label: 'Tiêu đề' },
+      { t: 'text', path: 'about.lead', label: 'Mô tả ngắn', area: true },
+      { t: 'image', path: 'about.image1', label: 'Ảnh 1' },
+      { t: 'image', path: 'about.image2', label: 'Ảnh 2' }
+    ]
+  },
+  'about-wide': { title: 'Giới thiệu – ảnh rộng', label: 'Đổi ảnh', fields: [{ t: 'image', path: 'about.imageWide', label: 'Ảnh rộng' }] },
+  'about-story': {
+    title: 'Giới thiệu – câu chuyện',
+    label: 'Sửa câu chuyện',
+    fields: [
+      { t: 'text', path: 'about.storyTitle', label: 'Tiêu đề' },
+      { t: 'text', path: 'about.storyBody', label: 'Nội dung', area: true, hint: 'Dòng trống tách đoạn; "## " = tiêu đề nhỏ; "- " = gạch đầu dòng' },
+      { t: 'text', path: 'about.ctaLabel', label: 'Chữ nút' }
+    ]
+  },
+  'about-features': {
+    title: 'Giới thiệu – 4 điểm nổi bật',
+    label: 'Sửa 4 điểm',
+    fields: [0, 1, 2, 3].flatMap((i): F[] => [
+      { t: 'text', path: `about.features.${i}.title`, label: `Điểm ${i + 1} – tiêu đề` },
+      { t: 'text', path: `about.features.${i}.desc`, label: `Điểm ${i + 1} – mô tả`, area: true }
+    ])
+  },
+  contact: {
+    title: 'Liên hệ',
+    label: 'Sửa liên hệ',
+    fields: [
+      { t: 'text', path: 'contact.intro', label: 'Lời giới thiệu', area: true },
+      { t: 'text', path: 'shop.street', label: 'Địa chỉ (thôn, đường)' },
+      { t: 'text', path: 'shop.district', label: 'Huyện / thị xã' },
+      { t: 'text', path: 'shop.city', label: 'Tỉnh / thành phố' },
+      { t: 'text', path: 'shop.phone', label: 'Hotline' },
+      { t: 'text', path: 'shop.zaloPhone', label: 'Số Zalo' },
+      { t: 'text', path: 'shop.email', label: 'Email' },
+      { t: 'text', path: 'shop.hoursDays', label: 'Ngày mở cửa' },
+      { t: 'text', path: 'shop.opens', label: 'Giờ mở (07:00)' },
+      { t: 'text', path: 'shop.closes', label: 'Giờ đóng (23:00)' },
+      { t: 'note', text: 'Chi nhánh sửa ở tab "Nội dung trang chủ".' }
+    ]
+  }
+}
+
+/** Cụm có chỉ số theo mã bài/khu vực (data-edit="area:<slug>" / "post:<slug>") */
+function defFor(name: string, c: SiteContent): Def | null {
+  if (SECTIONS[name]) return SECTIONS[name]
+  if (PAGE_SECTIONS[name]) return PAGE_SECTIONS[name]
+  const [kind, slug] = name.split(':')
+  if (kind === 'area') {
+    const i = c.areas.findIndex((a) => a.slug === slug)
+    if (i < 0) return null
+    const p = `areas.${i}.`
+    return {
+      title: `Khu vực: ${c.areas[i].name}`,
+      label: 'Sửa khu vực',
+      fields: [
+        { t: 'text', path: p + 'name', label: 'Tên khu vực' },
+        { t: 'text', path: p + 'eta', label: 'Thời gian giao dự kiến' },
+        { t: 'text', path: p + 'highlight', label: 'Điểm nhấn' },
+        { t: 'text', path: p + 'intro', label: 'Giới thiệu', area: true },
+        { t: 'text', path: p + 'tip', label: 'Lưu ý', area: true },
+        { t: 'lines', path: p + 'places', label: 'Địa điểm giao (mỗi dòng một nơi)' }
+      ]
+    }
+  }
+  if (kind === 'post') {
+    const i = c.posts.findIndex((a) => a.slug === slug)
+    if (i < 0) return null
+    const p = `posts.${i}.`
+    return {
+      title: `Bài: ${c.posts[i].title}`,
+      label: 'Sửa bài',
+      fields: [
+        { t: 'text', path: p + 'title', label: 'Tiêu đề' },
+        { t: 'text', path: p + 'description', label: 'Mô tả ngắn', area: true },
+        { t: 'image', path: p + 'imageId', label: 'Ảnh bìa' },
+        { t: 'text', path: p + 'body', label: 'Nội dung', area: true, hint: 'Dòng trống tách đoạn; "## " = tiêu đề nhỏ; "- " = gạch đầu dòng' }
+      ]
+    }
+  }
+  return null
+}
+
 const getPath = (o: unknown, path: string): unknown => path.split('.').reduce<unknown>((a, k) => (a == null ? a : (a as Record<string, unknown>)[k]), o)
 const setPath = (o: SiteContent, path: string, v: unknown): SiteContent => {
   const copy = structuredClone(o) as unknown as Record<string, unknown>
@@ -113,7 +213,7 @@ const OVERLAY_CSS = `
 .ve-btn{position:absolute;top:8px;right:8px;z-index:9999;background:#e11d48;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.92}
 .ve-btn:hover{opacity:1}
 .header-bar[data-edit] .ve-btn,.topbar[data-edit] .ve-btn{top:50%;transform:translateY(-50%);right:6px}
-.float-call,.float-msg{display:none!important}
+.float-call,.float-msg,.float-zalo{display:none!important}
 `
 
 export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; openTab: (t: 'products' | 'content') => void }) {
@@ -124,7 +224,9 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [src, setSrc] = useState('/')
+  const [page, setPage] = useState('/')
+  const [stamp, setStamp] = useState(0)
+  const src = `${page}?_=${stamp}`
   const frame = useRef<HTMLIFrameElement>(null)
   const contentRef = useRef<SiteContent | null>(null)
   contentRef.current = content
@@ -168,7 +270,7 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
     doc.head.appendChild(st)
     doc.querySelectorAll<HTMLElement>('[data-edit]').forEach((el) => {
       const name = el.dataset.edit as string
-      const def = SECTIONS[name]
+      const def = contentRef.current ? defFor(name, contentRef.current) : null
       if (!def) return
       const b = doc.createElement('button')
       b.type = 'button'
@@ -189,11 +291,20 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
         if (a) {
           e.preventDefault()
           e.stopPropagation()
+          const href = a.getAttribute('href')
+          const path = href ? new URL(href, 'http://x').pathname.replace(/\/$/, '') || '/' : ''
+          const hit = PAGES.find((p) => p.href === path)
+          if (hit) goPage(hit.href)
         }
       },
       true
     )
     applyTheme(contentRef.current)
+  }
+
+  const goPage = (href: string) => {
+    setActive(null)
+    setPage(href)
   }
 
   const change = (path: string, v: unknown) => {
@@ -223,7 +334,7 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
       setContent(j.content)
       setSaved(j.content)
       setNotice('Đã lưu. Trang bên trái đã tải lại bản mới.')
-      setSrc(`/?_=${Date.now()}`)
+      setStamp(Date.now())
     } catch (err) {
       if (isExpired(err)) return onExpired()
       setError((err as Error).message)
@@ -236,17 +347,22 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
     setContent(saved)
     setNotice('')
     setError('')
-    setSrc(`/?_=${Date.now()}`)
+    setStamp(Date.now())
   }
 
   if (!content) return <p>{error || 'Đang tải…'}</p>
-  const def = active ? SECTIONS[active] : null
+  const def = active ? defFor(active, content) : null
 
   return (
     <div className='ve'>
       <div className='ve-stage'>
+        <div className='ve-pages' role='tablist' aria-label='Chọn trang để sửa'>
+          {PAGES.map((p) => (
+            <button key={p.href} type='button' role='tab' aria-selected={page === p.href} className={`btn btn-sm ${page === p.href ? 'btn-primary' : 'btn-outline'}`} onClick={() => goPage(p.href)}>{p.label}</button>
+          ))}
+        </div>
         <div className='ve-toolbar'>
-          <span className='muted'>Bấm nút đỏ “✎ Sửa …” trên từng cụm để chỉnh nội dung cụm đó.</span>
+          <span className='muted'>Chọn trang ở trên, rồi bấm nút đỏ “✎ Sửa …” trên từng cụm.</span>
           <span>
             <button type='button' className={`btn btn-sm ${mobile ? 'btn-outline' : 'btn-primary'}`} onClick={() => setMobile(false)}>Máy tính</button>{' '}
             <button type='button' className={`btn btn-sm ${mobile ? 'btn-primary' : 'btn-outline'}`} onClick={() => setMobile(true)}>Điện thoại</button>
@@ -277,6 +393,15 @@ export function VisualEditor({ onExpired, openTab }: { onExpired: () => void; op
                   <span>{f.label}</span>
                   {f.area ? <textarea rows={3} value={v} onChange={(e) => change(f.path, e.target.value)} /> : <input value={v} onChange={(e) => change(f.path, e.target.value)} />}
                   {f.hint && <small className='muted'>{f.hint}</small>}
+                </label>
+              )
+            }
+            if (f.t === 'lines') {
+              const arr = (getPath(content, f.path) as string[] | undefined) ?? []
+              return (
+                <label className='field' key={f.path}>
+                  <span>{f.label}</span>
+                  <textarea rows={6} value={arr.join('\n')} onChange={(e) => change(f.path, e.target.value.split('\n'))} />
                 </label>
               )
             }
