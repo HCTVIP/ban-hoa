@@ -1213,3 +1213,19 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
   .cta-band p { font-size: .92rem; }
   .footer-quote { font-size: .95rem; }
 }
+
+/* Responsive điện thoại: không để tên shop dài làm tràn ngang đầu trang */
+html, body { max-width: 100%; overflow-x: clip; }
+.header-main > * { min-width: 0; }
+.logo { flex: 0 1 auto; min-width: 0; }
+.logo-text { min-width: 0; }
+.header-actions, .menu-toggle, .logo-mark { flex: none; }
+@media (max-width: 960px) {
+  .logo-name { white-space: normal; overflow-wrap: anywhere; font-size: 1.02rem; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .header-main { gap: 10px; }
+}
+@media (max-width: 400px) {
+  .logo-name { font-size: .95rem; }
+  .cart-link { padding: 8px 10px; }
+  .cart-link span:not(.cart-count) { display: none; }
+}
