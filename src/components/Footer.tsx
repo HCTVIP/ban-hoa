@@ -30,6 +30,9 @@ export function Footer({ site, quote }: { site: Site; quote: string }) {
         <address className='footer-contact'>
           <p className='footer-title'>Ghé tiệm</p>
           <p><Icon name='pin' size={16} /> {site.address.street}, {site.address.district}, {site.address.city}</p>
+          {site.branches.map((b, i) => (
+            <p key={i}><Icon name='pin' size={16} /> {b.name && <strong>{b.name}: </strong>}{[b.street, b.district, b.city].filter(Boolean).join(', ')}</p>
+          ))}
           <p><Icon name='clock' size={16} /> {site.openingHours.days}, {site.openingHours.opens} – {site.openingHours.closes}</p>
           <p><Icon name='card' size={16} /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
         </address>

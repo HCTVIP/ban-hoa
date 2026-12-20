@@ -48,6 +48,22 @@ export function floristJsonLd(site: Site = defaultSite) {
       addressRegion: site.address.city,
       addressCountry: site.address.country
     },
+    ...(site.branches.length
+      ? {
+          location: site.branches.map((b) => ({
+            '@type': 'Place',
+            name: b.name || site.name,
+            ...(b.phone ? { telephone: b.phone } : {}),
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: b.street,
+              addressLocality: b.district,
+              addressRegion: b.city,
+              addressCountry: site.address.country
+            }
+          }))
+        }
+      : {}),
     ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
     openingHoursSpecification: [
       {

@@ -174,6 +174,33 @@ export function ContentTab({ onExpired }: { onExpired: () => void }) {
       </fieldset>
 
       <fieldset>
+        <legend>Chi nhánh / địa chỉ khác</legend>
+        <p className='muted'>Ngoài địa chỉ chính ở trên. Hiện ở chân trang, trang Liên hệ và dữ liệu Google. Dòng không có địa chỉ sẽ bị bỏ khi lưu. Tối đa 10.</p>
+        {c.branches.length === 0 && <p className='muted'>Chưa có chi nhánh nào.</p>}
+        <ol className='content-faqs'>
+          {c.branches.map((_, i) => (
+            <li key={i}>
+              <div className='content-grid'>
+                {field(`branches.${i}.name`, `Chi nhánh ${i + 1} – tên`)}
+                {field(`branches.${i}.phone`, 'Số điện thoại riêng', { inputMode: 'tel', hint: 'Để trống = dùng hotline chung' })}
+                {field(`branches.${i}.street`, 'Địa chỉ (thôn, đường)')}
+                {field(`branches.${i}.district`, 'Huyện / thị xã')}
+                {field(`branches.${i}.city`, 'Tỉnh / thành phố')}
+              </div>
+              <div className='content-faq-actions'>
+                <button type='button' className='link-btn' disabled={i === 0} onClick={() => set('branches', move(c.branches, i, i - 1))}>Lên</button>
+                <button type='button' className='link-btn' disabled={i === c.branches.length - 1} onClick={() => set('branches', move(c.branches, i, i + 1))}>Xuống</button>
+                <button type='button' className='link-btn danger' onClick={() => set('branches', c.branches.filter((__, k) => k !== i))}>Xoá chi nhánh</button>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {c.branches.length < 10 && (
+          <button type='button' className='btn btn-outline btn-sm' onClick={() => set('branches', [...c.branches, { name: '', street: '', district: '', city: '', phone: '' }])}>+ Thêm chi nhánh</button>
+        )}
+      </fieldset>
+
+      <fieldset>
         <legend>Đầu trang chủ (hero)</legend>
         <div className='content-grid content-grid-img'>
           <div>

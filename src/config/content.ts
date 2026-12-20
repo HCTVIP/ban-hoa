@@ -1,4 +1,4 @@
-import { formatPrice, site, type Site } from './site'
+import { formatPrice, site, type Branch, type Site } from './site'
 import { defaultTheme, mergeTheme, type Theme } from './theme'
 
 /**
@@ -22,6 +22,8 @@ export interface SiteContent {
     freeFrom: number
     footerQuote: string
   }
+  /** Chi nhánh / địa chỉ khác ngoài địa chỉ chính */
+  branches: Branch[]
   hero: {
     kicker: string
     title: string
@@ -74,6 +76,7 @@ export const defaultContent: SiteContent = {
     freeFrom: site.shipping.freeFrom,
     footerQuote: 'Mỗi bó hoa là một lời nhắn. Chúng tôi cắm nó thật chậm, và giao nó thật nhanh.'
   },
+  branches: [],
   hero: {
     kicker: `Shop hoa tươi ${site.address.street} · ${site.city}`,
     title: 'Hoa cắm mỗi sáng, giao tận tay trong ngày.',
@@ -185,6 +188,16 @@ function mergeRaw(input: unknown): SiteContent {
       shippingFee: num(shop.shippingFee, d.shop.shippingFee),
       freeFrom: num(shop.freeFrom, d.shop.freeFrom)
     },
+    branches: (Array.isArray(i.branches) ? i.branches : [])
+      .map((b) => ({
+        name: str(obj(b).name, '', 80),
+        street: str(obj(b).street, ''),
+        district: str(obj(b).district, ''),
+        city: str(obj(b).city, ''),
+        phone: str(obj(b).phone, '', 30)
+      }))
+      .filter((b) => b.street)
+      .slice(0, 10),
     hero: {
       ...pick(hero, d.hero as unknown as Record<'kicker' | 'title' | 'highlight' | 'ctaLabel', string>, ['kicker', 'title', 'highlight', 'ctaLabel']),
       lead: str(hero.lead, d.hero.lead, LIMIT.long),
@@ -230,6 +243,9 @@ export function validateContent(c: SiteContent): Record<string, string> {
   if (c.shop.zaloPhone && digits(c.shop.zaloPhone).length < 9) errors['shop.zaloPhone'] = 'Số Zalo chưa đúng'
   if (c.shop.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.shop.email)) errors['shop.email'] = 'Email chưa đúng'
   for (const k of ['opens', 'closes'] as const) if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(c.shop[k])) errors[`shop.${k}`] = 'Giờ theo dạng 07:00'
+  c.branches.forEach((b, i) => {
+    if (b.phone && digits(b.phone).length < 9) errors[`branches.${i}.phone`] = 'Số điện thoại chưa đúng'
+  })
   return errors
 }
 
@@ -252,6 +268,7 @@ export function siteFrom(c: SiteContent): Site {
     zaloPhone: c.shop.zaloPhone,
     email: c.shop.email,
     address: { ...site.address, street: c.shop.street, district: c.shop.district, city: c.shop.city, region: c.shop.city },
+    branches: c.branches,
     openingHours: { days: c.shop.hoursDays, opens: c.shop.opens, closes: c.shop.closes },
     shipping: { fee: c.shop.shippingFee, freeFrom: c.shop.freeFrom }
   }

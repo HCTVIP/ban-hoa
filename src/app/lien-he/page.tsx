@@ -26,6 +26,12 @@ export default async function ContactPage() {
           <h1>Liên hệ {site.name}</h1>
           <address style={{ fontStyle: 'normal' }}>
             <p><strong>Địa chỉ:</strong> {site.address.street}, {site.address.district}, {site.address.city}</p>
+            {site.branches.map((b, i) => (
+              <p key={i}>
+                <strong>{b.name || `Chi nhánh ${i + 1}`}:</strong> {[b.street, b.district, b.city].filter(Boolean).join(', ')}
+                {b.phone && <> · <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></>}
+              </p>
+            ))}
             <p><strong>Hotline:</strong> <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
             <p><strong>Zalo:</strong> <a href={site.zalo} target='_blank' rel='noopener noreferrer'>{site.zaloPhone}</a></p>
             <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>

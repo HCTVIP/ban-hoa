@@ -2,6 +2,15 @@
  * THÔNG TIN SHOP — DỮ LIỆU MẪU, HÃY SỬA TRƯỚC KHI CHẠY THẬT.
  * Tên, địa chỉ, SĐT phải khớp 100% với Google Business Profile để SEO local tốt (NAP nhất quán).
  */
+export interface Branch {
+  name: string
+  street: string
+  district: string
+  city: string
+  /** Để trống = dùng hotline chung */
+  phone: string
+}
+
 export const site = {
   name: 'Tiệm Hoa Ban Mai',
   shortName: 'Hoa Ban Mai',
@@ -25,6 +34,8 @@ export const site = {
     region: 'Quảng Nam',
     country: 'VN'
   },
+  /** Chi nhánh khác (chỉnh trong trang quản trị) */
+  branches: [] as Branch[],
   /** Toạ độ cửa hàng – chưa có số chính xác nên để null (không đưa vào dữ liệu Google). Lấy từ Google Maps rồi điền { lat, lng } */
   geo: null as { lat: number; lng: number } | null,
   openingHours: { days: 'Thứ 2 – Chủ nhật', opens: '07:00', closes: '21:00' },
