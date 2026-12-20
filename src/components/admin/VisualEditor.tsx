@@ -145,6 +145,22 @@ const PAGE_SECTIONS: Record<string, Def> = {
       { t: 'text', path: 'areasPage.otherNote', label: 'Ghi chú cuối', area: true }
     ]
   },
+  contactbox: {
+    title: 'Khung "Đặt hoa nhanh"',
+    label: 'Sửa khung liên hệ',
+    fields: [
+      { t: 'text', path: 'sections.boxEyebrow', label: 'Nhãn nhỏ phía trên', hint: 'Để trống = ẩn' },
+      { t: 'text', path: 'sections.boxTitle', label: 'Tiêu đề', hint: '{area} = "giao <tên khu vực>" ở trang khu vực, để trống ở trang khác' },
+      { t: 'text', path: 'shop.street', label: 'Địa chỉ (thôn, đường)' },
+      { t: 'text', path: 'shop.district', label: 'Huyện / thị xã' },
+      { t: 'text', path: 'shop.city', label: 'Tỉnh / thành phố' },
+      { t: 'text', path: 'shop.hoursDays', label: 'Ngày mở cửa' },
+      { t: 'text', path: 'shop.opens', label: 'Giờ mở (07:00)' },
+      { t: 'text', path: 'shop.closes', label: 'Giờ đóng (23:00)' },
+      { t: 'text', path: 'shop.phone', label: 'Hotline' },
+      { t: 'text', path: 'shop.zaloPhone', label: 'Số Zalo' }
+    ]
+  },
   'areas-bottom': {
     title: 'Khu vực giao – nội dung cuối trang',
     label: 'Sửa nội dung cuối',

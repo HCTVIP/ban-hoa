@@ -54,6 +54,9 @@ export interface SiteContent {
   sections: {
     uspEyebrow: string
     uspTitle: string
+    /** Khung "Đặt hoa nhanh" ở trang khu vực. {area} = "giao <khu vực>" (trống nếu không có khu vực) */
+    boxEyebrow: string
+    boxTitle: string
     /** Dải kêu gọi cuối trang */
     ctaTitle: string
     ctaText: string
@@ -221,6 +224,8 @@ export const defaultContent: SiteContent = {
   sections: {
     uspEyebrow: 'Lời hứa của tiệm',
     uspTitle: `Vì sao nên đặt hoa tại ${site.name}?`,
+    boxEyebrow: 'Đặt hoa nhanh',
+    boxTitle: 'Đặt hoa {area} – liên hệ ngay',
     ctaTitle: 'Đặt hoa hôm nay, giao tận nơi trong ngày',
     ctaText: `Gọi hoặc nhắn Zalo cho ${site.name}, tiệm tư vấn mẫu hoa và báo giá ngay, giao ${site.city} và các xã lân cận.`
   },

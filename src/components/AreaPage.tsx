@@ -17,14 +17,15 @@ import type { ReviewRecord } from '@/lib/db'
 const USP_ICONS: IconName[] = ['truck', 'wallet', 'gift', 'camera', 'leaf', 'card']
 
 export async function ContactBox({ areaName }: { areaName?: string }) {
-  const site = await getSite()
+  const [site, content] = await Promise.all([getSite(), getContent()])
   const mapQuery = encodeURIComponent(`${fullAddress(site.address)}`)
+  const boxTitle = content.sections.boxTitle.split('{area}').join(areaName ? `giao ${areaName}` : '').replace(/\s+/g, ' ').trim()
   return (
-    <aside className='contact-box' aria-label='Thông tin liên hệ'>
+    <aside className='contact-box' aria-label='Thông tin liên hệ' data-edit='contactbox'>
       <div>
-        <p className='eyebrow'>Đặt hoa nhanh</p>
-        <p className='contact-title'>Đặt hoa {areaName ? `giao ${areaName}` : ''} – liên hệ ngay</p>
-        <p><Icon name='pin' size={16} /> {fullAddress(site.address)}</p>
+        {content.sections.boxEyebrow && <p className='eyebrow'>{content.sections.boxEyebrow}</p>}
+        <p className='contact-title'>{boxTitle}</p>
+        {fullAddress(site.address) && <p><Icon name='pin' size={16} /> {fullAddress(site.address)}</p>}
         <p><Icon name='clock' size={16} /> {site.openingHours.days}: {site.openingHours.opens} – {site.openingHours.closes}</p>
       </div>
       <div className='buy-actions'>
