@@ -22,6 +22,8 @@ export interface Theme {
   topbar: string
   /** Màu chữ chân trang */
   footer: string
+  /** Màu chữ dải chạy ngang (tên các danh mục) */
+  ticker: string
   /** Màu nút phụ (Giỏ hàng, Thêm) */
   teal: string
   /** Màu dải kêu gọi + điểm nhấn nhỏ */
@@ -59,6 +61,7 @@ export const defaultTheme: Theme = {
   nav: '#4a3d41',
   topbar: '#f6eee1',
   footer: '#f6eee1',
+  ticker: '#f6eee1',
   teal: '#55704f',
   yellow: '#f0c75e',
   paper: '#f6eee1',
@@ -102,6 +105,7 @@ export function mergeTheme(input: unknown): Theme {
     nav: color(i.nav, d.nav),
     topbar: color(i.topbar, d.topbar),
     footer: color(i.footer, d.footer),
+    ticker: color(i.ticker, d.ticker),
     teal: color(i.teal, d.teal),
     yellow: color(i.yellow, d.yellow),
     paper: color(i.paper, d.paper),
@@ -139,6 +143,7 @@ export function themeVars(t: Theme): Record<string, string> {
     '--nav-text': t.nav,
     '--topbar-text': t.topbar,
     '--footer-text': t.footer,
+    '--ticker-text': t.ticker,
     '--ink': t.text,
     '--ink-2': mix(t.text, '#ffffff', 0.28),
     '--muted': mix(t.text, '#ffffff', 0.35),

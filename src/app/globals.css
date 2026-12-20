@@ -1172,3 +1172,6 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 :root { --heading: #2a1b1f; --hero-title: #111111; --nav-text: #4a3d41; --topbar-text: #f6eee1; --footer-text: #f6eee1; }
 .about-pair img { aspect-ratio: 1 / 1; }
 @media (max-width: 560px) { .about-pair img { aspect-ratio: 4 / 5; } }
+
+:root { --ticker-text: #f6eee1; }
+.ticker, .ticker li { color: var(--ticker-text); }
