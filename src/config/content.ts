@@ -41,8 +41,6 @@ export interface SiteContent {
     imageId: number | null
   }
   sections: {
-    featuredEyebrow: string
-    featuredTitle: string
     uspEyebrow: string
     uspTitle: string
   }
@@ -161,8 +159,6 @@ export const defaultContent: SiteContent = {
     imageId: null,
   },
   sections: {
-    featuredEyebrow: 'Bộ sưu tập',
-    featuredTitle: 'Mẫu hoa nổi bật',
     uspEyebrow: 'Lời hứa của tiệm',
     uspTitle: `Vì sao nên đặt hoa tại ${site.name}?`
   },

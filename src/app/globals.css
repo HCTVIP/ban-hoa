@@ -1229,3 +1229,17 @@ html, body { max-width: 100%; overflow-x: clip; }
   .cart-link { padding: 8px 10px; }
   .cart-link span:not(.cart-count) { display: none; }
 }
+
+/* Chân trang gọn hơn */
+.footer { padding-top: 36px; }
+.footer-top { padding: 24px 0 22px; gap: 32px; }
+.copyright { padding: 12px 0 16px; }
+.footer-contact p:last-child { margin-bottom: 0; }
+@media (max-width: 560px) { .copyright { padding-bottom: 72px; } }
+
+/* Trang chủ: mỗi danh mục một hàng (ô tiêu đề + 3 thẻ trên máy tính, 4 thẻ 2 cột trên điện thoại) */
+@media (min-width: 561px) { .home-cat-grid > :nth-child(n + 5) { display: none; } }
+.home-cat + .home-cat { margin-top: 0; }
+/* Chân trang: chừa chỗ dưới dải kêu gọi */
+.footer { padding-top: 48px; }
+.footer-top { padding: 28px 0 22px; }

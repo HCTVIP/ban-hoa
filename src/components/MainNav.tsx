@@ -19,7 +19,7 @@ const pages = [
 
 /**
  * Menu chính.
- * - Máy tính: các danh mục sản phẩm và các trang chính nằm thẳng trên thanh menu (không dropdown).
+ * - Máy tính: chỉ các trang chính (các danh mục hiển thị ngay trên trang chủ).
  * - Điện thoại, máy tính bảng (≤960px): nút ☰ mở bảng menu đầy đủ.
  */
 export function MainNav({ categories, phone, phoneE164, zalo }: { categories: NavCategory[]; phone: string; phoneE164: string; zalo: string }) {
@@ -69,11 +69,6 @@ export function MainNav({ categories, phone, phoneE164, zalo }: { categories: Na
     <>
       <nav aria-label='Menu chính' className='nav'>
         <ul>
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <Link href={`/${c.slug}`} aria-current={current(`/${c.slug}`)}>{c.navName}</Link>
-            </li>
-          ))}
           {pages.map((p) => (
             <li key={p.href}>
               <Link href={p.href} aria-current={current(p.href)}>{p.label}</Link>

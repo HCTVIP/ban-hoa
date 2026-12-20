@@ -241,8 +241,6 @@ export function ContentTab({ onExpired, section = 'home' }: { onExpired: () => v
         <legend>Tiêu đề các khối</legend>
         <p className='muted'>Nhãn nhỏ (chữ in hoa phía trên) để trống thì ẩn.</p>
         <div className='content-grid'>
-          {field('sections.featuredEyebrow', 'Mẫu nổi bật – nhãn nhỏ')}
-          {field('sections.featuredTitle', 'Mẫu nổi bật – tiêu đề')}
           {field('sections.uspEyebrow', 'Lời hứa (trang khu vực) – nhãn nhỏ')}
           {field('sections.uspTitle', 'Lời hứa (trang khu vực) – tiêu đề')}
         </div>

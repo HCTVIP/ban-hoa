@@ -4,7 +4,7 @@ import { site as defaultSite } from '@/config/site'
 import { uploadedImage } from '@/config/content'
 import { categories } from '@/data/categories'
 import { photoUrl } from '@/data/products'
-import { featuredProducts, getProducts } from '@/lib/catalog'
+import { getProducts } from '@/lib/catalog'
 import { getContent, getSite } from '@/lib/content'
 import { ProductCard } from '@/components/ProductCard'
 import { Icon } from '@/components/Icon'
@@ -37,11 +37,8 @@ function HeroTitle({ title, highlight }: { title: string; highlight: string }) {
 }
 
 export default async function HomePage() {
-  const [featured, all, c, site] = await Promise.all([featuredProducts(), getProducts(), getContent(), getSite()])
-  // Mẫu nổi bật trước, thêm mẫu khác cho chẵn hàng. Máy tính hiện 8 (lưới 4 cột), điện thoại hiện 16 (CSS .home-picks)
-  const picks = [...featured, ...all.filter((p) => !featured.some((f) => f.slug === p.slug))].slice(0, 16)
+  const [all, c, site] = await Promise.all([getProducts(), getContent(), getSite()])
   const heroSrc = c.hero.imageId ? uploadedImage(c.hero.imageId, 900) : photoUrl(site.heroPhoto, 760, 950)
-  const s = c.sections
   return (
     <>
       <section className='hero'>
@@ -83,25 +80,31 @@ export default async function HomePage() {
         </div>
       </div>
 
-      <section className='section container' aria-labelledby='featured'>
-        <div className='section-head sig-head'>
-          <div>
-            {s.featuredEyebrow && <p className='eyebrow'>{s.featuredEyebrow}</p>}
-            <h2 id='featured'>{s.featuredTitle}</h2>
-          </div>
-          <Link href='/san-pham' className='link-arrow'>Xem tất cả <Icon name='arrow' size={16} /></Link>
-        </div>
-        <div className='grid home-picks'>
-          <div className='sig-panel'>
-            <h2 aria-hidden='true'>{s.featuredTitle}</h2>
-            <Link href='/san-pham' className='sig-link'>Xem tất cả</Link>
-          </div>
-          {picks.map((p) => <ProductCard key={p.slug} p={p} eager />)}
-        </div>
-        <div className='m-more'>
-          <Link href='/san-pham' className='btn btn-outline btn-block'>Xem tất cả {all.length} mẫu hoa <Icon name='arrow' size={16} /></Link>
-        </div>
-      </section>
+      {/* Mỗi danh mục một khối: ô tiêu đề + các thẻ sản phẩm (không cần vào menu) */}
+      {categories.map((cat) => {
+        const items = all.filter((p) => p.category === cat.slug)
+        if (items.length === 0) return null
+        return (
+          <section key={cat.slug} className='section container home-cat' aria-labelledby={`h-${cat.slug}`}>
+            <div className='section-head sig-head'>
+              <div>
+                <h2 id={`h-${cat.slug}`}>{cat.name}</h2>
+              </div>
+              <Link href={`/${cat.slug}`} className='link-arrow'>Xem tất cả <Icon name='arrow' size={16} /></Link>
+            </div>
+            <div className='grid home-cat-grid'>
+              <div className='sig-panel'>
+                <h2 aria-hidden='true'>{cat.name}</h2>
+                <Link href={`/${cat.slug}`} className='sig-link'>Xem tất cả {items.length} mẫu</Link>
+              </div>
+              {items.slice(0, 4).map((p) => <ProductCard key={p.slug} p={p} eager />)}
+            </div>
+            <div className='m-more'>
+              <Link href={`/${cat.slug}`} className='btn btn-outline btn-block'>Xem tất cả {items.length} mẫu {cat.name.toLowerCase()} <Icon name='arrow' size={16} /></Link>
+            </div>
+          </section>
+        )
+      })}
     </>
   )
 }
