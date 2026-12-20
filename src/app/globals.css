@@ -1380,3 +1380,9 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Trang chủ: 29 ảnh mỗi danh mục. ≥1100px: ô tiêu đề + 29 thẻ = 6 hàng × 5; máy tính bảng: 27 thẻ (9 hàng × 3); điện thoại: 28 thẻ (14 hàng × 2) */
 @media (min-width: 561px) and (max-width: 1099px) { .home-cat-grid > :nth-child(n + 29) { display: none; } }
 @media (max-width: 560px) { .home-cat-grid > :nth-child(n + 30) { display: none; } }
+
+/* Trang Giới thiệu: khối câu chuyện rộng hơn (bài dài, có ảnh) */
+.about-story { max-width: 1120px; }
+.about-story .prose { max-width: none; }
+.about-story .prose p, .about-story .prose li { font-size: 1.04rem; line-height: 1.7; }
+.about-story .prose .post-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
