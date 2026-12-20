@@ -1105,18 +1105,19 @@ blockquote::before { content: '\201C'; display: block; font-size: 3.4rem; line-h
 .card-media { position: relative; }
 .card-img { aspect-ratio: 4 / 5; border-radius: 0; background: var(--paper-2); }
 .card:hover .card-img img { transform: scale(1.03); }
-.card .badge { position: absolute; top: 0; bottom: auto; border: 0; right: 12px; left: auto; padding: 10px 6px; border-radius: 0; background: #e8453c; color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; writing-mode: vertical-rl; line-height: 1; z-index: 2; }
-.card-media .add-btn { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; display: flex; align-items: center; justify-content: center; width: auto; padding: 14px 16px; border: 0; border-radius: 999px; background: #ffe9e6; color: var(--ink); font: inherit; font-size: .95rem; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+.card .badge { position: absolute; top: 24px; bottom: auto; border: 0; right: 24px; left: auto; padding: 10px 6px; border-radius: 0; background: #e8453c; color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; writing-mode: vertical-rl; line-height: 1; z-index: 2; }
+.card-media .add-btn { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 2; display: flex; align-items: center; justify-content: center; width: auto; padding: 15px 16px; border: 0; border-radius: 999px; background: #ffe9e6; color: var(--ink); font: inherit; font-size: 1.05rem; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
 .card-media .add-btn svg { display: none; }
 .card-media .add-btn:hover { background: #ffd8d3; }
 .card-media .add-btn.is-added { background: var(--ink); color: #fff; }
-.card-body { padding: 12px 0 0; gap: 2px; }
-.card-body h3 { font-family: var(--sans); font-size: .95rem; font-weight: 500; line-height: 1.35; text-transform: none; text-align: left; letter-spacing: 0; }
-.card-body .price { margin: 0; color: var(--ink-2); font-family: var(--sans); font-size: .95rem; font-weight: 400; }
+.card-body { padding: 12px 24px 0; gap: 2px; }
+.card-body h3 { font-family: var(--sans); font-size: .9rem; font-weight: 600; line-height: 1.35; text-transform: none; text-align: left; letter-spacing: 0; }
+.card-body .price { margin: 0; color: var(--ink-2); font-family: var(--sans); font-size: .9rem; font-weight: 400; }
 .card-body .price del { margin-left: 8px; color: var(--ink-2); opacity: .8; }
 @media (max-width: 560px) {
-  .card-media .add-btn { left: 8px; right: 8px; bottom: 8px; padding: 10px 8px; font-size: .78rem; }
-  .card .badge { right: 8px; padding: 8px 5px; font-size: .62rem; }
+  .card-media .add-btn { left: 10px; right: 10px; bottom: 10px; padding: 10px 8px; font-size: .78rem; }
+  .card-body { padding: 10px 10px 0; }
+  .card .badge { top: 12px; right: 12px; padding: 8px 5px; font-size: .62rem; }
   .card-body h3 { font-size: .88rem; }
   .card-body .price { font-size: .88rem; }
 }
