@@ -1601,3 +1601,10 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border
   .hero-note { left: 10px; right: auto; bottom: -16px; max-width: calc(100% - 24px); }
 }
 @media (max-width: 560px) { .hero-visual::after { width: 84px; height: 84px; top: -18px; right: -8px; } }
+
+/* Mô tả đầu trang: trải đủ chiều rộng, khung nền nhạt có vạch màu, chữ thoáng */
+.page-head, .page-head.prose, .bl-head { max-width: none; }
+.page-head > p:not(.eyebrow), .page-head > .lead { max-width: none; margin: 18px 0 0; padding: 22px 28px; background: var(--brand-soft); border-left: 4px solid var(--brand); border-radius: 4px var(--radius-lg) var(--radius-lg) 4px; font-size: clamp(1.02rem, 1.3vw, 1.18rem); line-height: 1.75; color: var(--ink-2); text-wrap: pretty; }
+.bl-head .lead { max-width: none; font-size: clamp(1.05rem, 1.4vw, 1.22rem); line-height: 1.7; }
+.section-head .lead { max-width: none; line-height: 1.7; }
+@media (max-width: 560px) { .page-head > p:not(.eyebrow), .page-head > .lead { padding: 16px 18px; line-height: 1.65; } }
