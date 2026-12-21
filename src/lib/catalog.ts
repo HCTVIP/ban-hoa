@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { isActiveCategory } from '@/data/categories'
 import { seedProducts, type Product } from '@/data/products'
 import { retryDuringBuild } from './build-retry'
+import { rankProducts } from './best-images'
 import { dbListProducts, hasDb, isBuildPhase } from './db'
 
 /**
@@ -17,7 +18,14 @@ function buildProducts() {
 }
 
 /** Chỉ bán 4 danh mục hiện tại; sản phẩm thuộc danh mục cũ bị ẩn khỏi web */
-const sellable = (list: Product[]) => list.filter((p) => isActiveCategory(p.category))
+const sellable = (list: Product[]) => showcase(list.filter((p) => isActiveCategory(p.category)))
+
+/** Hoa khai trương: mẫu đẹp nhất (nổi bật, ảnh thật, giá cao) xếp lên đầu ở mọi trang; các danh mục khác giữ nguyên thứ tự */
+function showcase(list: Product[]): Product[] {
+  const best = rankProducts(list, ['hoa-khai-truong'])
+  let i = 0
+  return list.map((p) => (p.category === 'hoa-khai-truong' ? best[i++] : p))
+}
 
 export const getProducts = cache(async (): Promise<Product[]> => {
   if (isBuildPhase() && hasDb()) return sellable(await buildProducts())

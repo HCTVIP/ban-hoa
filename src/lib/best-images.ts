@@ -1,7 +1,7 @@
 import type { Product } from '@/data/products'
 
-/** Điểm "ảnh đẹp": ảnh thật của shop (đã tải lên) trước, rồi mẫu giá cao (thường cắm cầu kỳ hơn) */
-const score = (p: Product) => (p.imageId ? 1e9 : 0) + p.price
+/** Điểm "ảnh đẹp": mẫu đánh dấu nổi bật trước, rồi ảnh thật của shop (đã tải lên), rồi mẫu giá cao (thường cắm cầu kỳ hơn) */
+const score = (p: Product) => (p.featured ? 2e9 : 0) + (p.imageId ? 1e9 : 0) + p.price
 
 /** Sản phẩm xếp từ đẹp nhất xuống, có thể giới hạn theo danh mục */
 export function rankProducts(products: Product[], categories?: string[]): Product[] {
