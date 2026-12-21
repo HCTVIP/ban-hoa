@@ -35,7 +35,7 @@ export async function ProductCard({ p, priority = false, eager = false }: { p: C
       </div>
       <div className='card-body'>
         <h3>
-          <Link href={`/san-pham/${p.slug}`} title={p.name}>{title}</Link>
+          <Link href={`/san-pham/${p.slug}`} title={title}>{title}</Link>
         </h3>
         <p className='price'>
           {formatPrice(p.price)} {p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}
