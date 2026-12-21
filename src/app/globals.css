@@ -1417,3 +1417,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Nút "Đặt ngay" trên ảnh: khi rê chuột đổi sang màu nút Giỏ hàng ở header */
 .card-media .add-btn:hover { background: var(--navy); color: var(--paper); }
+
+/* Nút "Đặt ngay" trên ảnh: rê chuột đổi sang màu thanh trên cùng (topbar) của trang */
+.card-media .add-btn:hover { background: var(--topbar-bg); color: var(--topbar-text); }
