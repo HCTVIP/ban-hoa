@@ -1699,3 +1699,17 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border
 .ft .footer-contact p.ft-head { font-family: var(--display); font-style: italic; font-size: 1.15rem; font-weight: 500; line-height: 1.3; color: var(--yellow); margin: 0 0 16px; }
 @media (max-width: 560px) { .ft { padding-top: 64px; } }
 @media (max-width: 560px) { .ft-grid > nav.ft-col { grid-column: auto; } .ft-grid > address.ft-col { grid-column: 1 / -1; } }
+
+/* Chân trang gọn hơn */
+.ft { padding-top: 72px; }
+.ft-grid { gap: 24px 40px; padding: 0 0 26px; }
+.ft-brand .logo-name { font-size: 1.3rem; }
+.ft .footer-quote { margin-top: 10px; line-height: 1.5; }
+.ft .footer-quote p { margin-bottom: 4px; }
+.ft-social { margin-top: 14px; gap: 8px; }
+.ft-social a { padding: 7px 14px; }
+.ft-head, .ft .footer-contact p.ft-head { margin-bottom: 10px; }
+.ft-col ul { gap: 6px; }
+.ft .footer-contact p { margin-bottom: 6px; line-height: 1.45; }
+.ft-bottom { padding: 12px 0 16px; }
+@media (max-width: 560px) { .ft { padding-top: 56px; } .ft-grid { gap: 20px 16px; padding-bottom: 20px; } }

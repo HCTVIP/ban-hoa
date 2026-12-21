@@ -73,8 +73,6 @@ export function Footer({ site, quote, ctaTitle, ctaText, title, copyright, size,
           {site.branches.map((b, i) => (
             <p key={i} className='fi'><Icon name='pin' size={16} /><span className='fi-body'>{b.name && <strong>{b.name}:</strong>}<span>{[b.street, b.district, b.city].filter(Boolean).join(', ')}</span></span></p>
           ))}
-          <p className='fi'><Icon name='phone' size={16} /><span className='fi-body'><a href={`tel:${site.phoneE164}`}>{site.phone}</a></span></p>
-          <p className='fi'><Icon name='chat' size={16} /><span className='fi-body'><a href={`mailto:${site.email}`}>{site.email}</a></span></p>
           <p className='fi'><Icon name='clock' size={16} /><span className='fi-body'><span>{site.openingHours.days}, {site.openingHours.opens} – {site.openingHours.closes}</span></span></p>
         </address>
       </div>
