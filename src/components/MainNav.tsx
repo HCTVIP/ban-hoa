@@ -3,12 +3,16 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { Icon, type IconName } from './Icon'
 
 export interface NavCategory {
   slug: string
   name: string
   navName: string
 }
+
+const CAT_ICONS: IconName[] = ['gift', 'leaf', 'bag', 'check']
+const PAGE_ICONS: Record<string, IconName> = { '/khu-vuc-giao-hoa': 'truck', '/blog': 'leaf', '/gioi-thieu': 'gift', '/lien-he': 'chat' }
 
 const pages = [
   { href: '/khu-vuc-giao-hoa', label: 'Khu vực giao' },
@@ -91,27 +95,39 @@ export function MainNav({ categories, phone, phoneE164, zalo }: { categories: Na
         <span className='burger' aria-hidden='true'><i /><i /><i /></span>
       </button>
 
+      {mobileOpen && <div className='mobile-backdrop' onClick={() => setMobileOpen(false)} aria-hidden='true' />}
       <div id='mobile-menu' className='mobile-menu' hidden={!mobileOpen}>
         <nav aria-label='Menu điện thoại' className='container'>
-          <p className='mobile-menu-title'>Sản phẩm</p>
+          <p className='mobile-menu-title'>Mẫu hoa theo dịp</p>
           <ul className='mobile-menu-cats'>
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/${c.slug}`} aria-current={current(`/${c.slug}`)}>{c.navName}</Link>
+            {categories.map((c, i) => (
+              <li key={c.slug} style={{ ['--i' as string]: i }}>
+                <Link href={`/${c.slug}`} aria-current={current(`/${c.slug}`)} className={`mm-tile mm-t${i % 4}`}>
+                  <span className='mm-ico'><Icon name={CAT_ICONS[i % CAT_ICONS.length]} size={22} /></span>
+                  <span>{c.navName}</span>
+                </Link>
               </li>
             ))}
-            <li><Link href='/san-pham' aria-current={current('/san-pham')}>Tất cả sản phẩm</Link></li>
+            <li style={{ ['--i' as string]: categories.length }}>
+              <Link href='/san-pham' aria-current={current('/san-pham')} className='mm-all'>Xem tất cả mẫu hoa <Icon name='arrow' size={16} /></Link>
+            </li>
           </ul>
+          <p className='mobile-menu-title'>Khám phá</p>
           <ul className='mobile-menu-pages'>
-            {pages.map((p) => (
-              <li key={p.href}>
-                <Link href={p.href} aria-current={current(p.href)}>{p.label}</Link>
+            {pages.map((p, i) => (
+              <li key={p.href} style={{ ['--i' as string]: categories.length + 1 + i }}>
+                <Link href={p.href} aria-current={current(p.href)}>
+                  <span className='mm-ico mm-ico-sm'><Icon name={PAGE_ICONS[p.href] ?? 'check'} size={18} /></span>
+                  <span>{p.label}</span>
+                  <Icon name='arrow' size={16} />
+                </Link>
               </li>
             ))}
           </ul>
           <div className='mobile-menu-contact'>
-            <a href={`tel:${phoneE164}`} className='btn btn-primary' aria-label={`Gọi ${phone}`}>Gọi ngay</a>
-            <a href={zalo} target='_blank' rel='noopener noreferrer' className='btn btn-zalo'>Nhắn Zalo</a>
+            <p>Cần tư vấn chọn hoa? <strong>{phone}</strong></p>
+            <a href={`tel:${phoneE164}`} className='btn btn-primary' aria-label={`Gọi ${phone}`}><Icon name='phone' size={18} /> Gọi ngay</a>
+            <a href={zalo} target='_blank' rel='noopener noreferrer' className='btn btn-zalo'><Icon name='chat' size={18} /> Nhắn Zalo</a>
           </div>
         </nav>
       </div>
