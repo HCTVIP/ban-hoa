@@ -1386,3 +1386,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 .about-story .prose { max-width: none; }
 .about-story .prose p, .about-story .prose li { font-size: 1.04rem; line-height: 1.7; }
 .about-story .prose .post-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+/* Trang chi tiết sản phẩm: ảnh bo góc theo cài đặt "bo góc" trong quản trị (không còn hình vòm cố định) */
+.pdp > img { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow); }
+@media (max-width: 560px) { .pdp > img { box-shadow: var(--shadow); } }
