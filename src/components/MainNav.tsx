@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export interface NavCategory {
   slug: string
@@ -19,45 +19,34 @@ const pages = [
 
 /**
  * Menu chính.
- * - Máy tính: "Sản phẩm ▾" thả xuống danh sách danh mục + các trang chính.
+ * - Máy tính: hiện thẳng từng danh mục sản phẩm và các trang chính trên thanh menu.
  * - Điện thoại, máy tính bảng (≤960px): nút ☰ mở bảng menu đầy đủ.
  */
 export function MainNav({ categories, phone, phoneE164, zalo }: { categories: NavCategory[]; phone: string; phoneE164: string; zalo: string }) {
   const pathname = usePathname()
-  const [productsOpen, setProductsOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const productsRef = useRef<HTMLLIElement>(null)
-  const productsBtn = useRef<HTMLButtonElement>(null)
   const mobileBtn = useRef<HTMLButtonElement>(null)
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
-  const productActive = pathname === '/san-pham' || categories.some((c) => isActive(`/${c.slug}`))
+  const desktopItems = [...categories.map((c) => ({ href: `/${c.slug}`, label: c.navName })), ...pages]
 
   // Đổi trang thì đóng menu
   useEffect(() => {
-    setProductsOpen(false)
     setMobileOpen(false)
   }, [pathname])
 
-  // Esc đóng menu; bấm ra ngoài đóng dropdown
+  // Esc đóng menu điện thoại
   useEffect(() => {
-    if (!productsOpen && !mobileOpen) return
+    if (!mobileOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      if (productsOpen) { setProductsOpen(false); productsBtn.current?.focus() }
-      if (mobileOpen) { setMobileOpen(false); mobileBtn.current?.focus() }
-    }
-    const onClick = (e: MouseEvent) => {
-      if (productsOpen && productsRef.current && !productsRef.current.contains(e.target as Node)) setProductsOpen(false)
+      setMobileOpen(false)
+      mobileBtn.current?.focus()
     }
     document.addEventListener('keydown', onKey)
-    document.addEventListener('click', onClick)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.removeEventListener('click', onClick)
-    }
-  }, [productsOpen, mobileOpen])
+    return () => document.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
 
   // Menu điện thoại mở: khoá cuộn trang phía sau
   useEffect(() => {
@@ -76,51 +65,13 @@ export function MainNav({ categories, phone, phoneE164, zalo }: { categories: Na
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  // Rê chuột mở/đóng; cú bấm ngay sau khi rê chuột mở thì giữ menu mở
-  const openedByHover = useRef(false)
-  const hoverOpen = useCallback((open: boolean) => (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse') return
-    openedByHover.current = open
-    setProductsOpen(open)
-  }, [])
-  const toggleProducts = () => {
-    if (openedByHover.current) {
-      openedByHover.current = false
-      setProductsOpen(true)
-      return
-    }
-    setProductsOpen((v) => !v)
-  }
-
   const current = (href: string) => (isActive(href) ? ('page' as const) : undefined)
 
   return (
     <>
       <nav aria-label='Menu chính' className='nav'>
         <ul>
-          <li ref={productsRef} className='nav-dd' onPointerEnter={hoverOpen(true)} onPointerLeave={hoverOpen(false)}>
-            <button
-              ref={productsBtn}
-              type='button'
-              className={`nav-dd-btn${productActive ? ' is-active' : ''}`}
-              aria-expanded={productsOpen}
-              aria-controls='nav-products'
-              onClick={toggleProducts}
-            >
-              Sản phẩm <span className='caret' aria-hidden='true' />
-            </button>
-            <div id='nav-products' className='nav-dd-panel' hidden={!productsOpen}>
-              <ul>
-                {categories.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/${c.slug}`} aria-current={current(`/${c.slug}`)}>{c.name}</Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href='/san-pham' className='nav-dd-all' aria-current={current('/san-pham')}>Xem tất cả sản phẩm →</Link>
-            </div>
-          </li>
-          {pages.map((p) => (
+          {desktopItems.map((p) => (
             <li key={p.href}>
               <Link href={p.href} aria-current={current(p.href)}>{p.label}</Link>
             </li>
