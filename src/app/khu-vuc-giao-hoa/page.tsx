@@ -26,11 +26,19 @@ export default async function AreasPage() {
   const p = content.areasPage
   const cards = content.areas
   const others = content.otherAreas
-  // Ảnh dự phòng: lấy ảnh sản phẩm (xen kẽ các danh mục) khi chưa tải ảnh riêng
-  const pool = products
-  const fallback = (k: number, w: number) => (pool.length ? productImage(pool[(k * 5 + 2) % pool.length], w) : null)
+  // Ảnh dự phòng khi chưa tải ảnh riêng: ưu tiên ảnh thật của shop, chỉ lấy hoa sinh nhật/khai trương (tươi vui, hợp trang giao hoa),
+  // mẫu giá cao (cắm cầu kỳ hơn) lên trước, xen kẽ hai danh mục, mỗi vị trí một ảnh khác nhau
+  const cheer = products.filter((x) => x.category === 'hoa-sinh-nhat' || x.category === 'hoa-khai-truong')
+  const rank = (x: (typeof products)[number]) => (x.imageId ? 1e9 : 0) + x.price
+  const byCat = (c: string) => cheer.filter((x) => x.category === c).sort((a, b) => rank(b) - rank(a))
+  const [bd, op] = [byCat('hoa-sinh-nhat'), byCat('hoa-khai-truong')]
+  const pool = Array.from({ length: Math.max(bd.length, op.length) }, (_, i) => [bd[i], op[i]]).flat().filter(Boolean)
+  const fallback = (k: number, w: number) => {
+    const list = pool.length ? pool : products
+    return list.length ? productImage(list[k % list.length], w) : null
+  }
   const heroImg = p.image ? uploadedImage(p.image, 900) : fallback(0, 900)
-  const heroImg2 = fallback(7, 600)
+  const heroImg2 = fallback(1, 600)
   return (
     <div className='container'>
       <Breadcrumbs items={[{ name: 'Khu vực giao hoa', path: '/khu-vuc-giao-hoa' }]} />
@@ -64,7 +72,7 @@ export default async function AreasPage() {
         </div>
         <ul className='area-cards'>
           {cards.map((a, i) => {
-            const img = a.imageId ? uploadedImage(a.imageId, 700) : fallback(i + 1, 700)
+            const img = a.imageId ? uploadedImage(a.imageId, 700) : fallback(i + 2, 700)
             return (
               <li key={a.slug} data-edit={`area:${a.slug}`}>
                 <Link href={`/${AREA_PREFIX}${a.slug}`} className='area-card'>

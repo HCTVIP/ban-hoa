@@ -1420,3 +1420,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Nút "Đặt ngay" trên ảnh: rê chuột đổi sang màu thanh trên cùng (topbar) của trang */
 .card-media .add-btn:hover { background: var(--topbar-bg); color: var(--topbar-text); }
+
+/* Nút "Đặt ngay" trên ảnh (liên kết Zalo): kiểu chữ riêng, không in hoa */
+.card-media a.add-btn { text-decoration: none; font-family: var(--display, var(--sans)); font-style: italic; font-weight: 600; font-size: 1.15rem; letter-spacing: .01em; text-transform: none; }
+@media (max-width: 560px) { .card-media a.add-btn { font-size: .95rem; } }

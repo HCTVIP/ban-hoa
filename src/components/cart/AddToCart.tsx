@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Icon } from '../Icon'
 import { useCart } from './CartProvider'
+import { useSite } from '../SiteContext'
 
 export function AddToCart({ slug, compact = false, priceLabel }: { slug: string; compact?: boolean; priceLabel?: string }) {
   const { add } = useCart()
+  const site = useSite()
   const router = useRouter()
   const [added, setAdded] = useState(false)
   const actionsRef = useRef<HTMLDivElement>(null)
@@ -32,9 +34,9 @@ export function AddToCart({ slug, compact = false, priceLabel }: { slug: string;
 
   if (compact) {
     return (
-      <button type='button' className='add-btn' onClick={orderNow} aria-label='Đặt ngay'>
+      <a className='add-btn' href={site.zalo} target='_blank' rel='noopener noreferrer' aria-label='Đặt ngay qua Zalo'>
         <span>Đặt ngay</span>
-      </button>
+      </a>
     )
   }
 
