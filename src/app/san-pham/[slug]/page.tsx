@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getSite } from '@/lib/content'
+import { getContent, getSite } from '@/lib/content'
+import { keywordFor } from '@/lib/keywords'
 import Link from 'next/link'
 import { formatPrice, site } from '@/config/site'
 import { getCategory } from '@/data/categories'
@@ -28,12 +29,13 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   const p = await getProduct((await params).slug)
   if (!p) return {}
+  const kw = keywordFor(p.slug, (await getContent()).keywords[p.category])
   const meta = pageMeta({ siteName: (await getSite()).name,
     title: `${p.name} – ${formatPrice(p.price)}`,
-    description: `${p.short} Giá ${formatPrice(p.price)}, giao tận nơi ${site.city}, ${site.province}.`.slice(0, 160),
+    description: `${p.short} ${kw ? `${kw[0].toLocaleUpperCase('vi-VN')}${kw.slice(1)}` : 'Giao tận nơi'}, giá ${formatPrice(p.price)}, giao tận nơi ${site.city}.`.slice(0, 160),
     path: `/san-pham/${p.slug}`
   })
-  return { ...meta, other: { 'product:price:amount': String(p.price), 'product:price:currency': 'VND' } }
+  return { ...meta, ...(kw ? { keywords: [kw] } : {}), other: { 'product:price:amount': String(p.price), 'product:price:currency': 'VND' } }
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -42,6 +44,7 @@ export default async function ProductPage({ params }: Props) {
   const p = await getProduct((await params).slug)
   if (!p) notFound()
   const c = getCategory(p.category)!
+  const kw = keywordFor(p.slug, (await getContent()).keywords[p.category])
   const related = (await productsByCategory(p.category)).filter((x) => x.slug !== p.slug).slice(0, 8)
   const [reviews, stats] = await Promise.all([approvedReviews(p.slug), reviewStats(p.slug)])
 
@@ -55,7 +58,7 @@ export default async function ProductPage({ params }: Props) {
       />
       <article className='pdp'>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={productImage(p, 900)} srcSet={`${productImage(p, 600)} 600w, ${productImage(p, 900)} 900w`} sizes='(max-width: 860px) 100vw, 560px' alt={`${p.name} – ${c.name} ${site.city}`} width={600} height={600} fetchPriority='high' />
+        <img src={productImage(p, 900)} srcSet={`${productImage(p, 600)} 600w, ${productImage(p, 900)} 900w`} sizes='(max-width: 860px) 100vw, 560px' alt={kw ? `${p.name} – ${kw}` : `${p.name} – ${c.name} ${site.city}`} width={600} height={600} fetchPriority='high' />
         <div>
           <p className='eyebrow'>{c.name}</p>
           <h1>{p.name}</h1>

@@ -27,9 +27,9 @@ export const categories: Category[] = [
     name: 'Hoa khai trương',
     heading: 'Hoa Khai Trương Đà Nẵng',
     navName: 'Khai trương',
-    seoTitle: 'Kệ hoa khai trương đẹp, giao tận nơi Thăng Bình',
+    seoTitle: 'Hoa khai trương Đà Nẵng – Kệ hoa đẹp, giao tận nơi',
     metaDescription:
-      'Kệ hoa khai trương 1 tầng, 2 tầng sang trọng, ghi băng rôn miễn phí. Giao và lắp đặt tận nơi tại Thăng Bình, đúng giờ khai trương.',
+      'Đặt hoa khai trương Đà Nẵng: kệ hoa 1 tầng, 2 tầng, lẵng hoa chúc mừng sang trọng, giá tốt. Ghi băng rôn miễn phí, giao và dựng tận nơi đúng giờ khai trương.',
     intro:
       'Shop Hoa Tươi Đà Nẵng Ngọc Bích chuyên thiết kế hoa khai trương Đà Nẵng, kệ hoa khai trương, lẵng hoa chúc mừng khai trương đẹp, sang trọng với nhiều mẫu mã và mức giá phù hợp. Nhận đặt hoa online, thiết kế theo yêu cầu và giao hoa tận nơi tại Đà Nẵng. Liên hệ Zalo để được tư vấn mẫu hoa khai trương phù hợp ngân sách.',
     guide: [
@@ -54,9 +54,9 @@ export const categories: Category[] = [
     name: 'Hoa chia buồn',
     heading: 'Hoa Chia Buồn Đà Nẵng',
     navName: 'Chia buồn',
-    seoTitle: 'Kệ hoa chia buồn, vòng hoa tang lễ Thăng Bình',
+    seoTitle: 'Hoa tang lễ Đà Nẵng – Vòng hoa đám tang, hoa chia buồn',
     metaDescription:
-      'Kệ hoa chia buồn, vòng hoa viếng tang lễ trang nghiêm, tông trắng – tím. Ghi băng rôn miễn phí, giao nhanh đến tư gia, nhà tang lễ tại Thăng Bình.',
+      'Đặt hoa tang lễ Đà Nẵng, vòng hoa đám tang, hoa viếng, kệ hoa chia buồn trang nghiêm. Ghi băng rôn miễn phí, giao nhanh đến tư gia và nhà tang lễ tại Đà Nẵng.',
     intro:
       'Shop Hoa Tươi Ngọc Bích chuyên thiết kế hoa chia buồn Đà Nẵng, vòng hoa đám tang, hoa viếng và kệ hoa tang lễ trang trọng, tinh tế. Đa dạng mẫu hoa kính viếng, thành kính phân ưu với nhiều mức giá phù hợp. Nhận đặt hoa online, thiết kế theo yêu cầu và giao hoa tận nơi tại Đà Nẵng. Liên hệ Zalo để được tư vấn mẫu hoa chia buồn phù hợp.',
     guide: [
@@ -75,9 +75,9 @@ export const categories: Category[] = [
     name: 'Hoa sinh nhật',
     heading: 'Hoa Sinh Nhật Đà Nẵng',
     navName: 'Sinh nhật',
-    seoTitle: 'Hoa sinh nhật đẹp, giao tận nơi Thăng Bình',
+    seoTitle: 'Hoa sinh nhật Đà Nẵng – Bó hoa, giỏ hoa đẹp giao tận nơi',
     metaDescription:
-      'Đặt hoa sinh nhật đẹp tại Hà Lam, Thăng Bình: bó hoa hướng dương, giỏ hoa hồng, hoa cắm theo yêu cầu. Tặng thiệp viết tay, giao tận nơi.',
+      'Đặt hoa sinh nhật Đà Nẵng: bó hoa hồng, hoa hướng dương, giỏ hoa tặng mẹ, vợ, người yêu, bạn bè. Thiết kế theo yêu cầu, tặng thiệp viết tay, giao tận nơi.',
     intro:
       'Khám phá các mẫu hoa sinh nhật Đà Nẵng, bó hoa sinh nhật, giỏ hoa chúc mừng sinh nhật đẹp, tinh tế tại Shop Hoa Tươi Ngọc Bích. Đa dạng mẫu hoa tặng mẹ, người yêu, bạn bè và đối tác. Nhận thiết kế theo yêu cầu, đặt hoa online và giao tận nơi tại Đà Nẵng. Nhắn Zalo để được tư vấn và chọn mẫu hoa phù hợp ngân sách.',
     guide: [
@@ -93,7 +93,7 @@ export const categories: Category[] = [
       }
     ],
     faqs: [
-      { q: 'Đặt hoa sinh nhật bao lâu thì giao?', a: 'Khu vực Hà Lam giao trong khoảng 1–2 giờ, các xã xa hơn giao trong ngày, từ 7:00 đến 21:00.' },
+      { q: 'Đặt hoa sinh nhật bao lâu thì giao?', a: 'Nội thành Đà Nẵng giao trong khoảng 1–2 giờ, các khu vực xa hơn giao trong ngày, từ 7:00 đến 21:00.' },
       { q: 'Có viết thiệp chúc mừng không?', a: 'Có. Bạn ghi lời chúc ở bước đặt hàng, shop viết tay miễn phí và gửi kèm hoa.' }
     ]
   },
@@ -102,9 +102,9 @@ export const categories: Category[] = [
     name: 'Giỏ trái cây',
     heading: 'Giỏ Trái Cây Đà Nẵng',
     navName: 'Giỏ trái cây',
-    seoTitle: 'Giỏ trái cây tươi đẹp, giao tận nơi Thăng Bình',
+    seoTitle: 'Giỏ trái cây Đà Nẵng – Giỏ quà tặng tươi, giao tận nơi',
     metaDescription:
-      'Giỏ trái cây tươi tặng sinh nhật, thăm bệnh, biếu tặng, lễ Tết. Chọn trái cây theo mùa, trang trí đẹp, giao tận nơi tại Hà Lam, Thăng Bình.',
+      'Giỏ trái cây Đà Nẵng làm quà tặng sinh nhật, thăm bệnh, biếu tặng, lễ Tết. Trái cây tươi theo mùa, trang trí đẹp, đặt online và giao tận nơi tại Đà Nẵng.',
     intro:
       'Khám phá các mẫu giỏ trái cây Đà Nẵng, giỏ trái cây quà tặng, giỏ trái cây nhập khẩu và giỏ trái cây cao cấp đẹp, sang trọng tại Shop Hoa Tươi Ngọc Bích. Phù hợp làm quà tặng sinh nhật, thăm bệnh, chúc mừng và tri ân đối tác. Nhận thiết kế giỏ quà theo yêu cầu, đặt hàng online và giao tận nơi tại Đà Nẵng. Nhắn Zalo để được tư vấn mẫu giỏ trái cây phù hợp ngân sách.',
     guide: [
@@ -116,7 +116,7 @@ export const categories: Category[] = [
     ],
     faqs: [
       { q: 'Giỏ trái cây có thể đổi loại trái không?', a: 'Có. Bạn ghi loại trái muốn có hoặc cần tránh ở ghi chú đơn hàng, shop sẽ báo lại nếu cần thay loại tương đương theo mùa.' },
-      { q: 'Có giao giỏ trái cây trong ngày không?', a: 'Có. Khu vực Hà Lam giao trong khoảng 1–2 giờ, các xã xa hơn giao trong ngày, từ 7:00 đến 21:00.' }
+      { q: 'Có giao giỏ trái cây trong ngày không?', a: 'Có. Nội thành Đà Nẵng giao trong khoảng 1–2 giờ, các khu vực xa hơn giao trong ngày, từ 7:00 đến 21:00.' }
     ]
   }
 ]

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { formatPrice } from '@/config/site'
 import { productImage, type Product } from '@/data/products'
 import { getContent } from '@/lib/content'
+import { keywordFor } from '@/lib/keywords'
 import { AddToCart } from './cart/AddToCart'
 
 /** priority: ảnh đầu trang (ưu tiên cao). eager: tải ngay không chờ cuộn tới (dùng cho lưới đã giới hạn số thẻ) */
@@ -9,8 +10,7 @@ export type CardProduct = Pick<Product, 'slug' | 'name' | 'category' | 'price' |
 
 export async function ProductCard({ p, priority = false, eager = false }: { p: CardProduct; priority?: boolean; eager?: boolean }) {
   const list = (await getContent()).keywords[p.category] ?? []
-  const hash = [...p.slug].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7)
-  const kw = list.length ? list[hash % list.length] : ''
+  const kw = keywordFor(p.slug, list)
   const raw = kw || p.name
   const title = raw.charAt(0).toLocaleUpperCase('vi-VN') + raw.slice(1)
   return (

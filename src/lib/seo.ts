@@ -73,7 +73,7 @@ export function floristJsonLd(site: Site = defaultSite) {
         closes: site.openingHours.closes
       }
     ],
-    areaServed: site.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, ${site.address.city}` })),
+    areaServed: site.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, ${site.province}` })),
     sameAs: site.sameAs
   }
 }

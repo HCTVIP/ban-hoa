@@ -16,11 +16,11 @@ export const site = {
   shortName: 'Hoa Ban Mai',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   /** Địa danh chính dùng trong tiêu đề, nội dung SEO */
-  city: 'Thăng Bình',
-  province: 'Quảng Nam',
-  tagline: 'Shop hoa tươi Hà Lam, Thăng Bình – giao hoa tận nơi',
+  city: 'Đà Nẵng',
+  province: 'Đà Nẵng',
+  tagline: 'Shop hoa tươi Đà Nẵng – hoa khai trương, hoa tang lễ, hoa sinh nhật, giao tận nơi',
   description:
-    'Tiệm Hoa Ban Mai – shop hoa tươi Hà Lam, Thăng Bình, Quảng Nam: hoa khai trương, hoa tang, hoa sinh nhật, giỏ trái cây. Ảnh thật, giao tận nơi.',
+    'Tiệm Hoa Ban Mai – shop hoa tươi Đà Nẵng: hoa khai trương Đà Nẵng, hoa tang lễ Đà Nẵng, hoa sinh nhật Đà Nẵng, giỏ trái cây. Đặt hoa online, ảnh thật, giao tận nơi.',
   phone: '0919 518 298',
   phoneE164: '+84919518298',
   /** Zalo nhận đơn của shop */
@@ -42,11 +42,7 @@ export const site = {
   geo: null as { lat: number; lng: number } | null,
   openingHours: { days: 'Thứ 2 – Chủ nhật', opens: '07:00', closes: '21:00' },
   /** Nơi shop giao hoa (theo web cũ của shop) – dùng cho ô chọn khu vực khi đặt hàng và dữ liệu Google */
-  areaServed: [
-    'Hà Lam', 'Bình An', 'Bình Chánh', 'Bình Dương', 'Bình Đào', 'Bình Định Bắc', 'Bình Giang', 'Bình Hải',
-    'Bình Lãnh', 'Bình Minh', 'Bình Nam', 'Bình Nguyên', 'Bình Phú', 'Bình Phục', 'Bình Quế', 'Bình Quý',
-    'Bình Sa', 'Bình Tịnh', 'Bình Triều', 'Bình Trung', 'Bình Tú', 'Quế Sơn', 'Duy Xuyên', 'Tam Kỳ'
-  ],
+  areaServed: ['Hải Châu', 'Thanh Khê', 'Sơn Trà', 'Ngũ Hành Sơn', 'Cẩm Lệ', 'Liên Chiểu', 'Hòa Cường', 'An Khê'],
   sameAs: [] as string[], // link Facebook, Instagram, Google Maps... của shop
   shipping: { fee: 30000, freeFrom: 500000 },
   foundingYear: 2020,

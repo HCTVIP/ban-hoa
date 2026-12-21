@@ -13,7 +13,7 @@ import { pageMeta } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSite()
   return pageMeta({
-    title: `Bán hoa tươi ${defaultSite.city}, ${defaultSite.province} – Shop hoa giao tận nơi | ${s.name}`,
+    title: `Shop hoa tươi ${defaultSite.city} – Hoa khai trương, hoa tang lễ, hoa sinh nhật | ${s.name}`,
     description: s.description,
     siteName: s.name,
     path: '/',

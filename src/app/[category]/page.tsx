@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { findArea, getPosts, getSite } from '@/lib/content'
+import { findArea, getContent, getPosts, getSite } from '@/lib/content'
+import { EXTRA_KEYWORDS } from '@/lib/keywords'
 import Link from 'next/link'
 import { categories, getCategory } from '@/data/categories'
 import { getProducts, productsByCategory } from '@/lib/catalog'
@@ -39,7 +40,8 @@ export async function generateMetadata({ params }: Props) {
   }
   const c = getCategory(param)
   if (!c) return {}
-  return pageMeta({ siteName: (await getSite()).name, title: c.seoTitle, description: c.metaDescription, path: `/${c.slug}` })
+  const kws = [...((await getContent()).keywords[c.slug] ?? []).slice(0, 12), ...(EXTRA_KEYWORDS[c.slug] ?? [])]
+  return { ...pageMeta({ siteName: (await getSite()).name, title: c.seoTitle, description: c.metaDescription, path: `/${c.slug}` }), keywords: kws }
 }
 
 export default async function CategoryPage({ params }: Props) {
