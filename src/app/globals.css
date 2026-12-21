@@ -1414,3 +1414,6 @@ html, body { max-width: 100%; overflow-x: clip; }
   .hero-note { bottom: 18px; }
   .hero-visual::after { top: -10px; }
 }
+
+/* Nút "Đặt ngay" trên ảnh: khi rê chuột đổi sang màu nút Giỏ hàng ở header */
+.card-media .add-btn:hover { background: var(--navy); color: var(--paper); }
