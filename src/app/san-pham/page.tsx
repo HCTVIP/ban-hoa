@@ -21,29 +21,34 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 600
 
 /** Mỗi danh mục chỉ hiện mẫu đầu trên trang tổng hợp; xem hết ở trang danh mục */
-const PER_CATEGORY = 8
+const PER_CATEGORY = 10
 
 export default async function ProductsPage() {
   const all = await getProducts()
+  const groups = categories.map((c) => ({ c, items: all.filter((p) => p.category === c.slug) })).filter((g) => g.items.length > 0)
   return (
-    <div className='container'>
+    <div className='container all-page'>
       <Breadcrumbs items={[{ name: 'Tất cả mẫu hoa', path: '/san-pham' }]} />
-      <header className='page-head'>
-        <p className='eyebrow'>Bảng giá · {all.length} mẫu</p>
-        <h1>Tất cả mẫu hoa tươi</h1>
+      <header className='all-head'>
+        <div>
+          <p className='eyebrow'>Bảng giá · {all.length} mẫu</p>
+          <h1>Tất cả mẫu hoa tươi</h1>
+        </div>
+        <nav className='all-tabs' aria-label='Chọn loại hoa'>
+          {groups.map(({ c, items }) => (
+            <a key={c.slug} href={`#h-${c.slug}`}>{c.name} <span>{items.length}</span></a>
+          ))}
+        </nav>
       </header>
-      {categories.map((c) => (
-        <section key={c.slug} className='section-tight' aria-labelledby={`h-${c.slug}`}>
-          <div className='section-head'>
+      {groups.map(({ c, items }) => (
+        <section key={c.slug} className='all-section' aria-labelledby={`h-${c.slug}`}>
+          <div className='all-section-head'>
             <h2 id={`h-${c.slug}`}>{c.name}</h2>
-            <Link href={`/${c.slug}`} className='link-arrow'>Xem danh mục</Link>
+            <Link href={`/${c.slug}`} className='link-arrow'>Xem tất cả {items.length} mẫu</Link>
           </div>
           <div className='grid'>
-            {all.filter((p) => p.category === c.slug).slice(0, PER_CATEGORY).map((p) => <ProductCard key={p.slug} p={p} eager />)}
+            {items.slice(0, PER_CATEGORY).map((p) => <ProductCard key={p.slug} p={p} eager />)}
           </div>
-          {all.filter((p) => p.category === c.slug).length > PER_CATEGORY && (
-            <p className='see-more'><Link href={`/${c.slug}`} className='link-arrow'>Xem tất cả {all.filter((p) => p.category === c.slug).length} mẫu {c.name.toLowerCase()}</Link></p>
-          )}
         </section>
       ))}
     </div>
