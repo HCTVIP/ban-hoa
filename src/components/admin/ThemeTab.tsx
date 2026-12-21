@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { uploadedImage, type SiteContent } from '@/config/content'
-import { defaultTheme, FONTS, RADII, THEME_PRESETS, themeVars, type FontKey, type RadiusKey, type Theme } from '@/config/theme'
+import { defaultTheme, FONTS, presetPatch, RADII, THEME_PRESETS, themeVars, type FontKey, type RadiusKey, type Theme } from '@/config/theme'
 import { adminFetch, isExpired } from './AdminApp'
 
 const HEX = /^#[0-9a-f]{6}$/i
@@ -139,7 +139,7 @@ export function ThemeTab({ onExpired }: { onExpired: () => void }) {
         <legend>Bộ màu dựng sẵn</legend>
         <div className='preset-list'>
           {THEME_PRESETS.map((p) => (
-            <button key={p.name} type='button' className='preset' onClick={() => patch({ ...p.colors, text: p.colors.navy, heading: p.colors.navy, ...(p.font ? { font: p.font } : {}), ...(p.radius ? { radius: p.radius } : {}) })}>
+            <button key={p.name} type='button' className='preset' onClick={() => patch(presetPatch(p))}>
               <i style={{ background: p.colors.brand }} />
               <i style={{ background: p.colors.navy }} />
               <i style={{ background: p.colors.teal }} />

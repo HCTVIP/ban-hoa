@@ -102,8 +102,45 @@ export const THEME_PRESETS: {
   { name: 'Xanh lá tươi', colors: { brand: '#2f9e5f', navy: '#14322a', teal: '#3aa6a0', yellow: '#f2c94c', paper: '#fbfefb' } },
   { name: 'Tím lavender', colors: { brand: '#8b5cf6', navy: '#25193f', teal: '#b08bd8', yellow: '#f5d56b', paper: '#fcfaff' } },
   { name: 'Đỏ rượu vang', colors: { brand: '#b3263f', navy: '#2a1218', teal: '#d27a5c', yellow: '#e9b949', paper: '#fffbf9' } },
-  { name: 'Ban Mai cũ (cam – xanh)', colors: { brand: '#ff7a22', navy: '#132742', teal: '#2fb5d2', yellow: '#f5d326', paper: '#ffffff' } }
+  { name: 'Ban Mai cũ (cam – xanh)', colors: { brand: '#ff7a22', navy: '#132742', teal: '#2fb5d2', yellow: '#f5d326', paper: '#ffffff' } },
+  { name: 'Hồng sen', colors: { brand: '#d6457f', navy: '#4a1730', teal: '#e08aa9', yellow: '#f9d36a', paper: '#fff4f8' }, radius: 'round' },
+  { name: 'Hồng khói tối giản', colors: { brand: '#b4577a', navy: '#2f2430', teal: '#8e9aaf', yellow: '#e7c27d', paper: '#f7f1f3' }, font: 'inter', radius: 'round' },
+  { name: 'Đào cam ấm', colors: { brand: '#e8653a', navy: '#3b2118', teal: '#7a9e7e', yellow: '#f7c873', paper: '#fff6ef' } },
+  { name: 'Vàng nắng', colors: { brand: '#b56d00', navy: '#3a2a05', teal: '#7b8f3f', yellow: '#ffd23f', paper: '#fffbec' } },
+  { name: 'Xanh mint tươi mát', colors: { brand: '#1f9d8a', navy: '#12332e', teal: '#7fbf9d', yellow: '#f1d06b', paper: '#f3fbf8' } },
+  { name: 'Xanh biển', colors: { brand: '#0f7fb5', navy: '#0d2b45', teal: '#2bb3a3', yellow: '#f4c95d', paper: '#f4fafd' }, font: 'montserrat' },
+  { name: 'Xanh rêu – đất', colors: { brand: '#5b7c3a', navy: '#232b1a', teal: '#8c6a4a', yellow: '#e0b84c', paper: '#f6f3e8' }, font: 'lora' },
+  { name: 'Tím mận', colors: { brand: '#7b2d8e', navy: '#2a1030', teal: '#b565c4', yellow: '#f2c14e', paper: '#faf3fb' } },
+  { name: 'Đỏ Tết', colors: { brand: '#c8102e', navy: '#4a0a12', teal: '#d9a441', yellow: '#ffd24d', paper: '#fff4e6' }, font: 'playfair' },
+  { name: 'Đen – vàng sang trọng', colors: { brand: '#b8862b', navy: '#14110f', teal: '#8a6d3b', yellow: '#e6c35c', paper: '#faf7f0' }, font: 'playfair', radius: 'sharp' },
+  { name: 'Trắng – đen tối giản', colors: { brand: '#111111', navy: '#111111', teal: '#666666', yellow: '#f0c75e', paper: '#ffffff' }, font: 'inter', radius: 'sharp' }
 ]
+
+/**
+ * Giá trị áp khi chọn một bộ màu: ngoài 5 màu chính còn đổi đồng bộ chữ, thanh trên cùng, chân trang, dải chạy,
+ * dải kêu gọi... để cả web đổi theo (không còn màu cũ lẫn vào).
+ */
+export function presetPatch(p: (typeof THEME_PRESETS)[number]): Partial<Theme> {
+  const { brand, navy, teal, yellow, paper } = p.colors
+  return {
+    brand, navy, teal, yellow, paper,
+    text: navy,
+    heading: navy,
+    heroTitle: navy,
+    nav: mix(navy, paper, 0.18),
+    muted: mix(navy, '#ffffff', 0.4),
+    eyebrow: navy,
+    buttonText: '#ffffff',
+    topbarBg: navy,
+    footerBg: navy,
+    topbar: paper,
+    footer: paper,
+    ticker: paper,
+    cta: navy,
+    ...(p.font ? { font: p.font } : {}),
+    ...(p.radius ? { radius: p.radius } : {})
+  }
+}
 
 const HEX = /^#[0-9a-f]{6}$/i
 
