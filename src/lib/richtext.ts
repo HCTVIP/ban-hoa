@@ -4,14 +4,14 @@
  *  - dòng bắt đầu bằng "- " là gạch đầu dòng
  *  - dòng bắt đầu bằng "### " là tiêu đề cấp nhỏ hơn
  *  - dòng "![mô tả](id)" chèn ảnh đã tải lên (id trong quản trị)
- *  - dòng "[[hinh:slug-danh-muc]]" chèn 3 ảnh sản phẩm của danh mục đó
+ *  - dòng "[[hinh:slug-danh-muc]]" chèn 3 ảnh sản phẩm đẹp nhất của danh mục đó ("[[hinh:slug-danh-muc:3]]" = bỏ qua 3 ảnh đầu, lấy 3 ảnh kế tiếp)
  *  - các dòng còn lại là đoạn văn (cách nhau bằng dòng trống)
  */
 export type Block =
   | { type: 'h2'; text: string }
   | { type: 'h3'; text: string }
   | { type: 'img'; id: number; alt: string }
-  | { type: 'gallery'; category: string }
+  | { type: 'gallery'; category: string; offset: number }
   | { type: 'p'; text: string } | { type: 'ul'; items: string[] }
 
 export function parseBlocks(text: string): Block[] {
@@ -31,9 +31,10 @@ export function parseBlocks(text: string): Block[] {
       flush()
       const m = /^!\[([^\]]*)\]\((\d+)\)$/.exec(line)!
       blocks.push({ type: 'img', id: Number(m[2]), alt: m[1] })
-    } else if (/^\[\[hinh:[a-z0-9-]+\]\]$/.test(line)) {
+    } else if (/^\[\[hinh:[a-z0-9-]+(:\d+)?\]\]$/.test(line)) {
       flush()
-      blocks.push({ type: 'gallery', category: line.slice(7, -2) })
+      const [category, off] = line.slice(7, -2).split(':')
+      blocks.push({ type: 'gallery', category, offset: Number(off) || 0 })
     } else if (line.startsWith('## ')) {
       flush()
       blocks.push({ type: 'h2', text: line.slice(3).trim() })

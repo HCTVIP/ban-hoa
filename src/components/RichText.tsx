@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { parseBlocks } from '@/lib/richtext'
 import { uploadedImage } from '@/config/content'
 import { productImage, type Product } from '@/data/products'
+import { rankProducts } from '@/lib/best-images'
 
 /** products: để chèn ảnh sản phẩm bằng dòng [[hinh:slug-danh-muc]] (bỏ qua nếu không truyền) */
 export function RichText({ text, products }: { text: string; products?: Product[] }) {
@@ -21,7 +22,7 @@ export function RichText({ text, products }: { text: string; products?: Product[
           )
         }
         if (b.type === 'gallery') {
-          const items = (products ?? []).filter((p) => p.category === b.category).slice(0, 3)
+          const items = rankProducts(products ?? [], [b.category]).slice(b.offset, b.offset + 3)
           if (!items.length) return null
           return (
             <div key={i} className='post-gallery'>

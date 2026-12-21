@@ -2,7 +2,10 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { findPost, getPosts, getSite } from '@/lib/content'
 import { RichText } from '@/components/RichText'
-import { postImage } from '@/lib/post-image'
+import { postCovers } from '@/lib/post-image'
+import { rankProducts } from '@/lib/best-images'
+import { readingMinutes } from '@/lib/reading'
+import { Icon } from '@/components/Icon'
 import Link from 'next/link'
 import { absoluteUrl, site } from '@/config/site'
 import { getCategory } from '@/data/categories'
@@ -21,6 +24,22 @@ export async function generateStaticParams() {
 
 type Props = { params: Promise<{ slug: string }> }
 
+/** Bài chưa có ảnh nào trong nội dung: tự chèn ảnh mẫu hoa của danh mục liên quan trước tiêu đề thứ 2 và thứ 4 */
+function withGalleries(body: string, cats: string[]) {
+  if (!cats.length || /\[\[hinh:|^!\[/m.test(body)) return body
+  const parts = body.replace(/\r\n/g, '\n').split('\n\n')
+  const h2 = parts.map((t, i) => (t.startsWith('## ') ? i : -1)).filter((i) => i >= 0)
+  const at = [h2[1], h2[3]]
+  let out = parts.slice()
+  let n = 0
+  for (const i of at.filter((x): x is number => x !== undefined).reverse()) {
+    const cat = cats[(at.indexOf(i) === 0 ? 0 : 1) % cats.length]
+    out.splice(i, 0, `[[hinh:${cat}${cats.length === 1 && at.indexOf(i) === 1 ? ':3' : ''}]]`)
+    n++
+  }
+  return n ? out.join('\n\n') : body
+}
+
 export async function generateMetadata({ params }: Props) {
   const p = await findPost((await params).slug)
   if (!p) return {}
@@ -38,35 +57,53 @@ export default async function PostPage({ params }: Props) {
   if (!p) notFound()
   const url = absoluteUrl(`/blog/${p.slug}`)
   const all = await getProducts()
-  const cover = postImage(p, all, 1200)
-  const picks = p.related.flatMap((slug) => all.filter((x) => x.category === slug).slice(0, 2)).slice(0, 4)
-  const more = posts.filter((x) => x.slug !== p.slug && x.related.some((r) => p.related.includes(r))).slice(0, 3)
+  const covers = postCovers(posts, all, 1200)
+  const cover = covers[p.slug]
+  const picks = p.related.flatMap((slug) => rankProducts(all, [slug]).slice(0, 2)).slice(0, 4)
+  const more = posts.filter((x) => x.slug !== p.slug).sort((x, y) => Number(y.related.some((r) => p.related.includes(r))) - Number(x.related.some((r) => p.related.includes(r)))).slice(0, 3)
+  const cats = p.related.map((slug) => getCategory(slug)).filter((c): c is NonNullable<typeof c> => Boolean(c))
+  const body = withGalleries(p.body, p.related.filter((c) => all.some((x) => x.category === c)))
 
   return (
-    <div className='container'>
+    <div className='container ps'>
       <Breadcrumbs items={[{ name: 'Cẩm nang', path: '/blog' }, { name: p.title, path: `/blog/${p.slug}` }]} />
-      <article className='section prose'>
-        <p className='eyebrow'>Cẩm nang</p>
-        <h1>{p.title}</h1>
-        <p className='muted'>
-          {site.name} · Cập nhật <time dateTime={p.updatedAt}>{new Date(p.updatedAt).toLocaleDateString('vi-VN')}</time>
-        </p>
+      <header className='ps-hero'>
+        <div className='ps-hero-copy'>
+          <p className='ps-tags'>
+            <Link href='/blog'>Cẩm nang</Link>
+            {cats.map((c) => <Link key={c.slug} href={`/${c.slug}`}>{c.navName}</Link>)}
+          </p>
+          <h1>{p.title}</h1>
+          <p className='ps-lead'>{p.description}</p>
+          <p className='ps-meta'>
+            <span>{site.name}</span>
+            <span>Cập nhật <time dateTime={p.updatedAt}>{new Date(p.updatedAt).toLocaleDateString('vi-VN')}</time></span>
+            <span>{readingMinutes(p.body)} phút đọc</span>
+          </p>
+        </div>
         {cover && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className='post-cover' src={cover} alt={p.title} width={900} height={560} fetchPriority='high' />
+          <img className='ps-cover' src={cover} alt={p.title} width={900} height={640} fetchPriority='high' />
         )}
-        <p><strong>{p.description}</strong></p>
-        <RichText text={p.body} products={all} />
-        <aside>
-          <h2>Đặt hoa tại {site.name}</h2>
-          <ul>
-            {p.related.map((slug) => {
-              const c = getCategory(slug)
-              return c ? <li key={slug}><Link href={`/${c.slug}`}>{c.name} – xem mẫu và giá</Link></li> : null
-            })}
-          </ul>
+      </header>
+
+      <div className='ps-layout'>
+        <article className='ps-body prose'>
+          <RichText text={body} products={all} />
+        </article>
+        <aside className='ps-aside'>
+          <div className='ps-card'>
+            <p className='eyebrow'>Đặt hoa tại {site.name}</p>
+            <p>Nhắn Zalo để được tư vấn mẫu hoa phù hợp dịp và ngân sách, giao tận nơi.</p>
+            <a className='btn btn-primary' href={site.zalo} target='_blank' rel='noopener noreferrer'>Nhắn Zalo <Icon name='chat' size={18} /></a>
+            <a className='btn btn-outline' href={`tel:${site.phoneE164}`}><Icon name='phone' size={18} /> {site.phone}</a>
+            <ul>
+              {cats.map((c) => <li key={c.slug}><Link href={`/${c.slug}`}>{c.name} – xem mẫu và giá <Icon name='arrow' size={14} /></Link></li>)}
+            </ul>
+          </div>
         </aside>
-      </article>
+      </div>
+
       {picks.length > 0 && (
         <section className='section' aria-labelledby='post-picks'>
           <h2 id='post-picks'>Mẫu hoa gợi ý</h2>
@@ -74,10 +111,27 @@ export default async function PostPage({ params }: Props) {
         </section>
       )}
       {more.length > 0 && (
-        <nav className='section prose' aria-labelledby='post-more'>
-          <h2 id='post-more'>Bài viết liên quan</h2>
-          <ul>{more.map((x) => <li key={x.slug}><Link href={`/blog/${x.slug}`}>{x.title}</Link></li>)}</ul>
-        </nav>
+        <section className='section' aria-labelledby='post-more'>
+          <h2 id='post-more'>Bài viết khác</h2>
+          <ul className='bl-grid'>
+            {more.map((x) => (
+              <li key={x.slug}>
+                <article className='bl-card'>
+                  <Link href={`/blog/${x.slug}`} className='bl-card-img' tabIndex={-1} aria-hidden='true'>
+                    {covers[x.slug] && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={covers[x.slug]!} alt='' width={600} height={450} loading='lazy' />
+                    )}
+                  </Link>
+                  <div className='bl-card-body'>
+                    <h3><Link href={`/blog/${x.slug}`}>{x.title}</Link></h3>
+                    <Link href={`/blog/${x.slug}`} className='bl-more'>Đọc tiếp <Icon name='arrow' size={16} /></Link>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       <JsonLd
         data={{
