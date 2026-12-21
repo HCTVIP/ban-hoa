@@ -324,25 +324,45 @@ export function VisualEditor({ onExpired, openTab, page, onPage }: { onExpired: 
   const onLoad = () => {
     const doc = frame.current?.contentDocument
     if (!doc) return
-    const st = doc.createElement('style')
-    st.textContent = OVERLAY_CSS
-    doc.head.appendChild(st)
-    doc.querySelectorAll<HTMLElement>('[data-edit]').forEach((el) => {
-      const name = el.dataset.edit as string
-      const def = contentRef.current ? defFor(name, contentRef.current) : null
-      if (!def) return
-      const b = doc.createElement('button')
-      b.type = 'button'
-      b.className = 've-btn'
-      b.textContent = `✎ ${def.label}`
-      b.addEventListener('click', (e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        setActive(name)
-        markActive(name)
+    const hydrated = (el: HTMLElement) => Object.keys(el).some((k) => k.startsWith('__reactFiber') || k.startsWith('__reactProps'))
+    /** Gắn nút "Sửa" vào các cụm còn thiếu. Chỉ gắn sau khi trang đã hydrate xong: gắn sớm sẽ bị React xoá mất (lúc có lúc không). */
+    const inject = () => {
+      if (!doc.getElementById('ve-style')) {
+        const st = doc.createElement('style')
+        st.id = 've-style'
+        st.textContent = OVERLAY_CSS
+        doc.head.appendChild(st)
+      }
+      doc.querySelectorAll<HTMLElement>('[data-edit]').forEach((el) => {
+        if (el.querySelector(':scope > .ve-btn') || !hydrated(el)) return
+        const name = el.dataset.edit as string
+        const def = contentRef.current ? defFor(name, contentRef.current) : null
+        if (!def) return
+        const b = doc.createElement('button')
+        b.type = 'button'
+        b.className = 've-btn'
+        b.textContent = `✎ ${def.label}`
+        b.addEventListener('click', (e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          setActive(name)
+          markActive(name)
+        })
+        el.appendChild(b)
       })
-      el.appendChild(b)
-    })
+    }
+    // Thử lại đến khi trang hydrate xong; sau đó theo dõi để gắn lại nếu React vẽ lại làm mất nút
+    let tries = 0
+    const timer = window.setInterval(() => {
+      if (frame.current?.contentDocument !== doc || ++tries > 40) return window.clearInterval(timer)
+      inject()
+    }, 250)
+    let raf = 0
+    new MutationObserver(() => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(inject)
+    }).observe(doc.body, { childList: true, subtree: true })
+    inject()
     doc.addEventListener(
       'click',
       (e) => {
